@@ -95,7 +95,17 @@ def source_card(c: Chunk, lang: str, n: int | None = None, quotes: list[str] | N
         "text": c.text, "quotes": [q for q in (quotes or []) if q and q.strip()],
         "region": (s.meta or {}).get("location", ""), "period": (s.meta or {}).get("period", ""),
         "video": videos().get(s.id, {}).get("youtube"),
+        "parallel": parallel_for(c, lang, quotes),
     }
+
+
+def parallel_for(c: Chunk, lang: str, quotes: list[str] | None) -> dict | None:
+    """Цитата из фрагмента на другом языке → та же фраза из этой же статьи на языке сайта (перевод издателя)."""
+    q = next((x for x in (quotes or []) if x and x.strip()), None)
+    if not q or c.lang == lang or not _ret:
+        return None
+    text = retriever().parallel(q, c.source_id, lang)
+    return {"lang": lang, "text": text} if text else None
 
 
 @lru_cache(maxsize=1)

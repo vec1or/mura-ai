@@ -145,3 +145,14 @@ def test_answer_language_follows_question_not_interface(client, monkeypatch):
     q = "What was the significance of the Battle of Anyrakai?"
     ans = read_stream(client.post("/api/ask", json={"q": q, "lang": "ru"}))[-1]["answer"]
     assert calls[-1]["lang"] == "en" and ans["lang"] == "en"
+
+
+def test_parallel_sentence_from_same_article():
+    r = server.retriever()
+    ru = r.parallel("On both sides of the battle, which lasted several days, about 80,000 people fought.", "arch_99", "ru")
+    assert ru and "80 000" in ru
+    kk = r.parallel("Chinese sources say that the contemporaries of the Kangyu tribes - the Saks, Uysuns - were engaged "
+                    "in cattle breeding, hunting and agriculture.", "arch_251", "kk")
+    assert kk and "Қытай" in kk
+    # фраза, которой в статье нет, — ничего не показываем
+    assert r.parallel("The mausoleum was built by order of Timur in 1389.", "arch_99", "ru") is None

@@ -50,6 +50,7 @@ window.I18N = {
   legend: { kk: "Аңыз", ru: "Предание", en: "Legend" },
   t1: { kk: "ЮНЕСКО", ru: "ЮНЕСКО", en: "UNESCO" },
   t2: { kk: "Ғылыми · музей", ru: "Научный · музей", en: "Scholarly · museum" },
+  parallel: { kk: "Осы мақаланың қазақша нұсқасында:", ru: "В русской версии этой же статьи:", en: "In the English version of the same article:" },
   t3: { kk: "Энциклопедия", ru: "Энциклопедия", en: "Encyclopedia" },
   open_full: { kk: "Толық үзінді", ru: "Весь фрагмент", en: "Full fragment" },
   open_src: { kk: "Түпнұсқа ↗", ru: "Оригинал ↗", en: "Original ↗" },

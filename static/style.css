@@ -188,3 +188,6 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .warming { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--gold); margin: 8px 2px 0; }
 
 .era-area { margin-top: 6px; color: var(--legend); font-weight: 600; }
+
+.ev .par { margin-top: 8px; font-size: .8rem; color: var(--muted, #6b6b6b); }
+.ev .par blockquote { margin-top: 4px; border-left-color: #1F7A73; background: #EEF6F5; }

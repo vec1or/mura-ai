@@ -187,6 +187,7 @@
         <span class="tag ${c.type === "legend" ? "tl" : "tf"}">${esc(t(c.type))}</span><span class="tag tlang">${esc(c.lang.toUpperCase())}</span></div>
       <div class="title">${esc(c.title)}</div><div class="author">${esc(c.author)}</div>
       <blockquote>${esc(quote)}</blockquote>
+      ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc(t("parallel"))}<blockquote>${esc(c.parallel.text)}</blockquote></div>` : ""}
       <div class="full">${highlight(c.text, c.quotes || [])}</div>
       <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
     </div>`;

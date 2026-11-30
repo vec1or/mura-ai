@@ -114,6 +114,9 @@ TITLE_BONUS = 0.02  # источник, о котором прямо спраш�
 
 
 PER_SOURCE = 2
+# Параллельная фраза на языке интерфейса: пороги подобраны на парах en→ru/kk (итерация 25)
+PARALLEL_MIN = 0.85
+PARALLEL_MARGIN = 0.03
 
 
 def _diversify(cands: list) -> list:
@@ -195,6 +198,26 @@ class Retriever:
             idf = math.log(n / max(1, len(ids))) / math.log(max(2, n)) if ids else 0.0
             self._idf[key] = (ids, idf)
         return self._idf[key]
+
+    def parallel(self, quote: str, source_id: str, lang: str) -> str | None:
+        """Та же фраза из той же статьи на другом языке (статьи каталога переведены самим издателем).
+
+        Возвращает предложение, только если сходство с цитатой высокое, заметно выше следующего кандидата
+        и числа совпадают — иначе None (лучше не показать, чем показать не то место).
+        """
+        from app.verify import numbers  # локально: verify не зависит от поиска
+        sents = [x for i in self._by_src.get(source_id, []) if self.chunks[i].lang == lang
+                 for x in re.split(r"(?<=[.!?…])\s+", self.chunks[i].text) if len(x) > 20]
+        if not sents or not quote.strip():
+            return None
+        sims = embed(sents, "passage") @ embed([quote], "passage")[0]
+        order = np.argsort(-sims)
+        best = float(sims[order[0]])
+        second = float(sims[order[1]]) if len(order) > 1 else 0.0
+        cand = sents[int(order[0])].strip()
+        if best < PARALLEL_MIN or best - second < PARALLEL_MARGIN or numbers(cand) != numbers(quote):
+            return None
+        return cand
 
     def lexical_bonus(self, query: str) -> dict[int, float]:
         """Гибридный поиск: прибавка к смысловому сходству за редкие термины вопроса, найденные в тексте фрагмента.
