@@ -134,6 +134,7 @@
         ? `<div class="check warn">⚠ ${esc(t("verify_bad", { n: a.verify.bad }))}</div>`
         : `<div class="check ok">✓ ${esc(t("verify_ok"))}</div>`);
     }
+    addListen(left, a.segments.map((x) => x.text).join(" "));
     if (a.cached) left.insertAdjacentHTML("beforeend", `<div class="hint" style="margin-top:8px">${esc(t("cached"))}</div>`);
     if (a.truncated) left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t("truncated"))}</div>`);
     right.innerHTML = videoBlock(a.video) + `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
@@ -142,6 +143,29 @@
       const el = $(`.ev[data-n="${b.dataset.n}"]`, right); if (!el) return;
       el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash", "open"); setTimeout(() => el.classList.remove("flash"), 1600);
     });
+  }
+
+  // ---------------- озвучка (аудиогид) ----------------
+  const LOCALES = { kk: ["kk-KZ", "kk"], ru: ["ru-RU", "ru"], en: ["en-US", "en-GB", "en"] };
+  function voiceFor(lang) {
+    if (!("speechSynthesis" in window)) return null;
+    const vs = speechSynthesis.getVoices();
+    return vs.find((v) => LOCALES[lang].some((l) => v.lang.toLowerCase().startsWith(l.toLowerCase()))) || null;
+  }
+  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+  function addListen(el, text) {
+    const v = voiceFor(st.lang);
+    if (!v || !text.trim()) return;  // нет голоса для языка — не читаем чужим голосом
+    const clean = text.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, "");
+    const b = document.createElement("button");
+    b.className = "btn ghost listen"; b.textContent = "🔊 " + t("listen");
+    b.onclick = () => {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = "🔊 " + t("listen"); return; }
+      const u = new SpeechSynthesisUtterance(clean); u.voice = v; u.lang = v.lang; u.rate = 0.97;
+      u.onend = () => { b.textContent = "🔊 " + t("listen"); };
+      speechSynthesis.speak(u); b.textContent = "⏹ " + t("stop");
+    };
+    el.appendChild(b);
   }
 
   function highlight(text, quotes) {

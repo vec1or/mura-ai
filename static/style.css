@@ -162,3 +162,4 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .video { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; } .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 #map.ancient .leaflet-tile-pane { filter: sepia(.35) saturate(.8) brightness(1.03); }
 .era-note { font-size: .8rem; color: var(--ink2); margin-top: 6px; }
+.listen { margin-top: 12px; padding: 7px 12px; font-size: .85rem; }

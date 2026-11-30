@@ -34,6 +34,8 @@ window.I18N = {
     en: "The Mausoleum of Khoja Ahmed Yasawi was built by Genghis Khan in the 13th century and was fully completed. It was inscribed on the UNESCO list in 2003. Arystan Bab lived for 600 years.",
   },
   video: { kk: "ЮНЕСКО бейнесі", ru: "Видео ЮНЕСКО", en: "UNESCO video" },
+  listen: { kk: "Тыңдау", ru: "Слушать", en: "Listen" },
+  stop: { kk: "Тоқтату", ru: "Стоп", en: "Stop" },
   dyk: { kk: "Білесіз бе?", ru: "А вы знали?", en: "Did you know?" },
   start_here: { kk: "Неден бастаймыз?", ru: "С чего начать", en: "Where to start" },
   evidence: { kk: "Дәлелдер", ru: "Доказательства", en: "Evidence" },
