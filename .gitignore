@@ -11,3 +11,7 @@ data/raw_cache/
 # Тексты каталога Archaeology.kz («Все права защищены») не распространяются через git;
 # собираются локально: python scripts/fetch_archaeology.py catalog && details && select
 data/sources/arch_*.txt
+
+# PDF учебников (права издательств) — только локально
+data/raw_textbooks/
+data/sources/tb_*.txt
