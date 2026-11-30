@@ -84,22 +84,25 @@ def expand_query(query: str) -> str:
     words = re.findall(r"\w+", low)
     out: list[str] = []
     for term in _load_glossary():
-        forms = [f for lang_forms in term.values() for f in lang_forms]
+        forms = [f for lg in ("kk", "ru", "en") for f in term.get(lg, [])]
         hit = any((" " in f and f in low) or any(w.startswith(f) for w in words) for f in forms)
         if hit:
-            for lang_forms in term.values():
+            for lang_forms in (term.get(lg, []) for lg in ("kk", "ru", "en")):
                 if lang_forms[0] not in out and lang_forms[0] not in low:
                     out.append(lang_forms[0])
     return " ".join(out)
 
 
-def matched_concepts(query: str) -> list[list[str]]:
-    """Понятия словаря, упомянутые в вопросе: для каждого — все формы на трёх языках."""
+def matched_concepts(query: str, entities_only: bool = False) -> list[list[str]]:
+    """Понятия словаря, упомянутые в вопросе: для каждого — все формы на трёх языках.
+    entities_only — только имена собственные (памятники, места, личности), помеченные entity: true."""
     low = query.lower()
     words = re.findall(r"\w+", low)
     out = []
     for term in _load_glossary():
-        forms = [f for lang_forms in term.values() for f in lang_forms]
+        if entities_only and not term.get("entity"):
+            continue
+        forms = [f for lg in ("kk", "ru", "en") for f in term.get(lg, [])]
         if any((" " in f and f in low) or any(w.startswith(f) for w in words) for f in forms):
             out.append(forms)
     return out
@@ -122,6 +125,34 @@ def _diversify(cands: list) -> list:
             out.append(h)
             seen[h.chunk.source_id] = n + 1
     return out
+
+
+def split_claims(text: str, max_claims: int = 6) -> list[str]:
+    """Делит текст на утверждения (по предложениям) для проверки факта."""
+    sents = [x.strip() for x in re.split(r"(?<=[.!?…])\s+|\n+", text) if x.strip()]
+    # предмет разговора — понятия первого предложения («мавзолей Ясави»); добавляем их к утверждениям,
+    # где предмета нет («It was inscribed in 2003», «строительство завершено»), формами на всех языках
+    topic = matched_concepts(sents[0], entities_only=True) if sents else []
+
+    def with_topic(claim: str, extra: list[list[str]] | None = None) -> str:
+        # у утверждения есть своё имя собственное («Арыстан баб прожил…») — контекст не нужен
+        if matched_concepts(claim, entities_only=True):
+            return claim
+        have = matched_concepts(claim)
+        ctx = [*topic, *[c for c in (extra or []) if c not in topic]]
+        miss = [f for forms in ctx if forms not in have for f in forms[:1] + forms[-1:]]
+        return f"{claim} ({' '.join(dict.fromkeys(miss))})" if miss else claim
+
+    parts: list[str] = []
+    for i, sent in enumerate(sents):
+        # «…построил Чингисхан, и строительство завершено» — два утверждения через запятую
+        sub = [s.strip() for s in re.split(r",\s+(?:и\s+|және\s+|and\s+)?", sent)]
+        if len(sub) > 1 and all(len(s) >= 20 for s in sub):
+            parts.append(sub[0] if i == 0 else with_topic(sub[0]))
+            parts.extend(with_topic(s, matched_concepts(sent)) for s in sub[1:])
+        elif len(sent) > 12:
+            parts.append(sent if i == 0 else with_topic(sent))
+    return parts[:max_claims] or [text.strip()]
 
 
 @dataclass
@@ -208,3 +239,17 @@ class Retriever:
         picked = picked[: k + 3]
         picked.sort(key=lambda h: -h.score)
         return picked
+
+
+def search_claims(r: "Retriever", text: str, lang: str | None, per_claim: int = 4, limit: int = 12) -> list[Hit]:
+    """Проверка факта: каждое утверждение ищется отдельно (смесь утверждений в одном запросе размывает выдачу),
+    результаты объединяются без дублей; сначала лучшие фрагменты каждого утверждения по очереди."""
+    lists = [r.search(c, lang=lang, k=per_claim) for c in split_claims(text)]
+    out: list[Hit] = []
+    seen: set[int] = set()
+    for rank in range(max((len(x) for x in lists), default=0)):
+        for hits in lists:
+            if rank < len(hits) and hits[rank].chunk.id not in seen:
+                seen.add(hits[rank].chunk.id)
+                out.append(hits[rank])
+    return out[:limit]

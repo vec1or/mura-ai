@@ -78,3 +78,14 @@ def test_legendary_epithet_is_not_a_legend_marker():
 def test_bibliography_on_same_line_is_cut():
     chunks = chunk_text("Описание памятника.\nИсточники Байпаков К.М. Урбанизация. – Алматы, 2012.", make_src())
     assert "Байпаков" not in " ".join(c[1] for c in chunks)
+
+
+def test_split_claims_adds_subject_only_when_missing():
+    from app.retriever import split_claims
+
+    parts = split_claims("Мавзолей Ходжи Ахмеда Ясави построил Чингисхан в XIII веке, и его строительство было "
+                         "полностью завершено. В 2003 году мавзолей внесли в список ЮНЕСКО. Арыстан Баб прожил 600 лет.")
+    assert parts[0].startswith("Мавзолей Ходжи Ахмеда Ясави построил Чингисхан")
+    assert len(parts) == 4
+    assert "yassawi" in parts[1] and "yassawi" in parts[2]  # подлежащее восстановлено (формы kk + en)
+    assert parts[3] == "Арыстан Баб прожил 600 лет."  # своё имя собственное — без чужого контекста

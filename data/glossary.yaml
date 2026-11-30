@@ -5,19 +5,19 @@
 terms:
   - {kk: [кесене, мазар], ru: [мавзоле, мазар], en: [mausoleum, shrine]}
   - {kk: [күмбез], ru: [купол], en: [dome]}
-  - {kk: [ясауи, яссауи, ясауидің], ru: [ясави, яссави], en: [yasawi, yassawi]}
-  - {kk: [темір], ru: [тимур, тамерлан], en: [timur, tamerlane]}
+  - {kk: [ясауи, яссауи, ясауидің], ru: [ясави, яссави], en: [yasawi, yassawi], entity: true}
+  - {kk: [темір], ru: [тимур, тамерлан], en: [timur, tamerlane], entity: true}
   - {kk: [биіктіг, биік], ru: [высот], en: [height, tall]}
   - {kk: [салдыр, салын, тұрғыз], ru: [построи, построе, строил, возвед], en: [built, construction]}
   - {kk: [юнеско, тізім], ru: [юнеско, список], en: [unesco, world heritage list]}
   - {kk: [кірпіш, неден], ru: [кирпич, материал], en: [brick, material]}
   - {kk: [аңыз], ru: [легенд, предани], en: [legend]}
-  - {kk: [отырар], ru: [отрар], en: [otrar]}
-  - {kk: [түркістан], ru: [туркестан], en: [turkestan]}
-  - {kk: [арыстанбаб, арыстан баб], ru: [арыстанбаб, арыстан баб, арслан баб], en: [arystan bab, arystanbab]}
+  - {kk: [отырар], ru: [отрар], en: [otrar], entity: true}
+  - {kk: [түркістан], ru: [туркестан], en: [turkestan], entity: true}
+  - {kk: [арыстанбаб, арыстан баб], ru: [арыстанбаб, арыстан баб, арслан баб], en: [arystan bab, arystanbab], entity: true}
   - {kk: [мешіт], ru: [мечет], en: [mosque]}
   - {kk: [ғасыр], ru: [век], en: [century]}
-  - {kk: [аяқталма], ru: [незаверш, недостро], en: [unfinished, never completed]}
+  - {kk: [аяқталма, аяқтал], ru: [незаверш, недостро, заверш, достро], en: [unfinished, never completed, completed]}
   - {kk: [ұстаз], ru: [учител, наставник], en: [teacher, mentor]}
   - {kk: [өзен], ru: [река, реки, рек], en: [river]}
   - {kk: [сарай], ru: [дворц, дворец], en: [palace]}
@@ -28,9 +28,9 @@ terms:
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}
   - {kk: [күй], ru: [кюй], en: [kuy]}
   - {kk: [домбыра], ru: [домбр], en: [dombra, dombyra]}
-  - {kk: [қорқыт], ru: [коркыт, коркут], en: [korkyt, qorqud, korkut]}
+  - {kk: [қорқыт], ru: [коркыт, коркут], en: [korkyt, qorqud, korkut], entity: true}
   - {kk: [қобыз], ru: [кобыз], en: [kobyz]}
-  - {kk: [наурыз], ru: [наурыз, навруз], en: [nauryz, nowruz]}
+  - {kk: [наурыз], ru: [наурыз, навруз], en: [nauryz, nowruz], entity: true}
   - {kk: [асық], ru: [асык], en: [assyk]}
   - {kk: [күрес], ru: [курес], en: [kuresi, wrestling]}
   - {kk: [тоғызқұмалақ], ru: [тогызкумалак], en: [togyzqumalaq]}
@@ -38,26 +38,26 @@ terms:
   - {kk: [құсбегі, бүркіт], ru: [соколин, беркут], en: [falconry, eagle]}
   - {kk: [қымыз, жылқы], ru: [кумыс, коневод, лошад], en: [koumiss, horse]}
   - {kk: [ортеке], ru: [ортеке], en: [orteke, puppet]}
-  - {kk: [қожанасыр], ru: [насреддин, кожанасыр], en: [nasreddin]}
+  - {kk: [қожанасыр], ru: [насреддин, кожанасыр], en: [nasreddin], entity: true}
   - {kk: [ақын], ru: [акын], en: [akyn]}
   - {kk: [эпос, жыр], ru: [эпос], en: [epic]}
-  - {kk: [жібек жолы], ru: [шёлков, шелков], en: [silk road]}
+  - {kk: [жібек жолы], ru: [шёлков, шелков], en: [silk road], entity: true}
   - {kk: [петроглиф, таңбалы], ru: [петроглиф], en: [petroglyph, rock art]}
   - {kk: [обасы, оба, қорған], ru: [курган], en: [kurgan, barrow]}
   - {kk: [қалашық, қала орны], ru: [городищ], en: [settlement, hillfort]}
   # --- топонимы памятников (для гибридного поиска важны редкие имена) ---
-  - {kk: [құйрықтөбе], ru: [куйрыктоб, куйруктоб], en: [kuyryktobe, kuiryktobe]}
-  - {kk: [сауран], ru: [сауран], en: [sauran]}
-  - {kk: [сығанақ], ru: [сыганак, сығанак], en: [syganak, sighnaq]}
-  - {kk: [тараз], ru: [тараз], en: [taraz]}
-  - {kk: [ақыртас], ru: [акыртас], en: [akyrtas]}
-  - {kk: [талғар], ru: [талгар], en: [talgar]}
-  - {kk: [қаялық], ru: [каялык], en: [kayalyk]}
-  - {kk: [тамғалы], ru: [тамгалы], en: [tamgaly]}
-  - {kk: [бесшатыр], ru: [бесшатыр], en: [besshatyr]}
-  - {kk: [беғазы], ru: [бегазы], en: [begazy]}
-  - {kk: [есік], ru: [есик, иссык], en: [issyk, esik]}
-  - {kk: [берел], ru: [берел], en: [berel]}
-  - {kk: [сарайшық], ru: [сарайчик, сарайшык], en: [saraishyk, saraichik]}
-  - {kk: [жанкент], ru: [жанкент, янгикент], en: [zhankent, yangikent]}
-  - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy]}
+  - {kk: [құйрықтөбе], ru: [куйрыктоб, куйруктоб], en: [kuyryktobe, kuiryktobe], entity: true}
+  - {kk: [сауран], ru: [сауран], en: [sauran], entity: true}
+  - {kk: [сығанақ], ru: [сыганак, сығанак], en: [syganak, sighnaq], entity: true}
+  - {kk: [тараз], ru: [тараз], en: [taraz], entity: true}
+  - {kk: [ақыртас], ru: [акыртас], en: [akyrtas], entity: true}
+  - {kk: [талғар], ru: [талгар], en: [talgar], entity: true}
+  - {kk: [қаялық], ru: [каялык], en: [kayalyk], entity: true}
+  - {kk: [тамғалы], ru: [тамгалы], en: [tamgaly], entity: true}
+  - {kk: [бесшатыр], ru: [бесшатыр], en: [besshatyr], entity: true}
+  - {kk: [беғазы], ru: [бегазы], en: [begazy], entity: true}
+  - {kk: [есік], ru: [есик, иссык], en: [issyk, esik], entity: true}
+  - {kk: [берел], ru: [берел], en: [berel], entity: true}
+  - {kk: [сарайшық], ru: [сарайчик, сарайшык], en: [saraishyk, saraichik], entity: true}
+  - {kk: [жанкент], ru: [жанкент, янгикент], en: [zhankent, yangikent], entity: true}
+  - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy], entity: true}

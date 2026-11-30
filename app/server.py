@@ -25,7 +25,7 @@ from app.cache import AnswerCache
 from app.corpus import Chunk, load_sources
 from app.geo import places
 from app.llm import Answer, generate, offline_answer
-from app.retriever import Retriever
+from app.retriever import Retriever, search_claims
 from app.verify import check_answer
 
 log = logging.getLogger("mura.server")
@@ -166,7 +166,7 @@ def ask(body: AskIn):
     if mode == "factcheck":
         history = []
     r = retriever()
-    hits = r.search(q, lang=lang, k=8 if mode == "factcheck" else 6)
+    hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
     cache_q = q if mode == "answer" else f"[{mode}] {q}"
 
     def stream():
