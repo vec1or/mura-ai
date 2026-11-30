@@ -156,3 +156,15 @@ def test_parallel_sentence_from_same_article():
     assert kk and "Қытай" in kk
     # фраза, которой в статье нет, — ничего не показываем
     assert r.parallel("The mausoleum was built by order of Timur in 1389.", "arch_99", "ru") is None
+
+
+def test_localize_swaps_to_question_language_without_losing_numbers():
+    from app.verify import numbers
+    r = server.retriever()
+    hits = r.search("Где произошла Аныракайская битва и какое значение она имела?", lang="ru", k=6)
+    loc = r.localize(hits, "ru")
+    assert sum(h.chunk.lang == "ru" for h in loc) >= sum(h.chunk.lang == "ru" for h in hits)
+    assert {h.chunk.source_id for h in loc} <= {h.chunk.source_id for h in hits}
+    before = set().union(*(numbers(h.chunk.text) for h in hits))
+    after = set().union(*(numbers(h.chunk.text) for h in loc))
+    assert before <= after

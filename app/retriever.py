@@ -116,6 +116,9 @@ TITLE_BONUS = 0.02  # источник, о котором прямо спраш�
 PER_SOURCE = 2
 # Параллельная фраза на языке интерфейса: пороги подобраны на парах en→ru/kk (итерация 25)
 PARALLEL_MIN = 0.85
+# Замена фрагмента на версию статьи на языке вопроса (сходство целых фрагментов ниже, чем у предложений)
+LOCALIZE_MIN = 0.85
+LOCALIZE_MARGIN = 0.03
 PARALLEL_MARGIN = 0.03
 
 
@@ -180,8 +183,10 @@ class Retriever:
         self._titles = {sid: " ".join(s.title.values()).lower() for sid, s in srcs.items()}
         self._tier = {sid: s.tier for sid, s in srcs.items()}
         self._by_src: dict[str, list[int]] = {}
+        self._pos: dict[int, int] = {}
         for i, c in enumerate(self.chunks):
             self._by_src.setdefault(c.source_id, []).append(i)
+            self._pos[c.id] = i
 
     def title_sources(self, query: str) -> set[str]:
         """Источники, в названии которых есть имя собственное из вопроса («Коркыт ата» → «Наследие Коркыт ата»)."""
@@ -201,6 +206,34 @@ class Retriever:
             idf = math.log(n / max(1, len(ids))) / math.log(max(2, n)) if ids else 0.0
             self._idf[key] = (ids, idf)
         return self._idf[key]
+
+    def localize(self, hits: list[Hit], lang: str | None) -> list[Hit]:
+        """Фрагменты на другом языке → тот же фрагмент из версии статьи на языке вопроса (перевод издателя),
+        чтобы и ответ, и цитаты-доказательства были на одном языке. Замена только при уверенном совпадении
+        (по сохранённым векторам, без вызова модели); иначе фрагмент остаётся как есть."""
+        if not lang:
+            return hits
+        out: list[Hit] = []
+        seen: set[int] = set()
+        for h in hits:
+            c = h.chunk
+            if c.lang != lang:
+                i = self._pos[c.id]
+                cands = [j for j in self._by_src.get(c.source_id, []) if self.chunks[j].lang == lang]
+                if cands:
+                    v = self.index.reconstruct(i)
+                    sims = sorted(((float(np.dot(v, self.index.reconstruct(j))), j) for j in cands), reverse=True)
+                    best, j = sims[0]
+                    second = sims[1][0] if len(sims) > 1 else 0.0
+                    # даты/числа оригинала должны быть и в замене — иначе факт мог остаться в соседнем абзаце
+                    from app.verify import numbers
+                    if (best >= LOCALIZE_MIN and best - second >= LOCALIZE_MARGIN
+                            and numbers(c.text) <= numbers(self.chunks[j].text)):
+                        h = Hit(self.chunks[j], h.score)
+            if h.chunk.id not in seen:
+                seen.add(h.chunk.id)
+                out.append(h)
+        return out
 
     def parallel(self, quote: str, source_id: str, lang: str) -> str | None:
         """Та же фраза из той же статьи на другом языке (статьи каталога переведены самим издателем).

@@ -205,7 +205,7 @@ def ask(body: AskIn):
     ui = body.lang if body.lang in config.LANGS else "ru"
     mode = body.mode if body.mode in MODES else "answer"
     q = body.q.strip()
-    # отвечаем на языке вопроса (спросили по-английски на русском сайте — ответ по-английски); подписи — на языке сайта
+    # отвечаем на языке вопроса (спросили по-русски на казахском сайте — ответ и доказательства по-русски)
     lang = detect_lang(q, ui)
     history = [{"role": h.get("role"), "content": str(h.get("content", ""))[:4000]}
                for h in body.history if h.get("role") in ("user", "assistant") and h.get("content")]
@@ -213,6 +213,8 @@ def ask(body: AskIn):
         history = []
     r = retriever()
     hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
+    # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
+    hits = r.localize(hits, lang)
     cache_q = q if mode == "answer" else f"[{mode}] {q}"
 
     def stream():
@@ -220,7 +222,8 @@ def ask(body: AskIn):
             return json.dumps(obj, ensure_ascii=False) + "\n"
 
         def final(ans):
-            return line({"type": "final", "answer": {**answer_json(ans, ui), "lang": lang}})
+            # ответ, карточки и параллельная фраза — на языке вопроса; подписи интерфейса — на языке сайта
+            return line({"type": "final", "answer": {**answer_json(ans, lang), "lang": lang}})
 
         if not hits:
             yield final(Answer([], []))
@@ -284,7 +287,7 @@ def api_place(source_id: str, lang: str = "ru"):
     q = {"kk": "«{t}» туралы айтып беріңізші: бұл не, қай кезең, неге маңызды?",
          "ru": "Расскажи о памятнике «{t}»: что это, какой период и чем он важен?",
          "en": "Tell me about “{t}”: what is it, which period, and why does it matter?"}[lang].format(t=s.title_for(lang))
-    hits = retriever().search(q, lang=lang, source_ids={source_id}, min_score=0.0, k=6)
+    hits = retriever().localize(retriever().search(q, lang=lang, source_ids={source_id}, min_score=0.0, k=6), lang)
     key = f"[place:{source_id}] {q}"
     ans = cache().get(key, lang, None)
     if not ans:

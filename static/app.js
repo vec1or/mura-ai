@@ -27,6 +27,15 @@
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", route);
+  // логотип «Mura AI» — назад к стартовому экрану, как при первом входе: диалог очищается
+  function goHome() {
+    $("#thread").innerHTML = ""; st.history = [];
+    $("#landing").classList.remove("hidden"); $("#landing2").classList.remove("hidden");
+    $("#composer").classList.remove("docked");
+    qEl.value = ""; grow();
+    if (location.hash && location.hash !== "#ask") location.hash = "#ask"; else route();
+  }
+  $(".logo").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
 
   // ---------------- главный экран ----------------
   async function loadMeta() {
@@ -187,7 +196,7 @@
         <span class="tag ${c.type === "legend" ? "tl" : "tf"}">${esc(t(c.type))}</span><span class="tag tlang">${esc(c.lang.toUpperCase())}</span></div>
       <div class="title">${esc(c.title)}</div><div class="author">${esc(c.author)}</div>
       <blockquote>${esc(quote)}</blockquote>
-      ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc(t("parallel"))}<blockquote>${esc(c.parallel.text)}</blockquote></div>` : ""}
+      ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc((I18N.parallel || {})[c.parallel.lang] || t("parallel"))}<blockquote>${esc(c.parallel.text)}</blockquote></div>` : ""}
       <div class="full">${highlight(c.text, c.quotes || [])}</div>
       <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
     </div>`;
