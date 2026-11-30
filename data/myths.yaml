@@ -120,3 +120,15 @@ items:
       kk: "Факт. К. М. Байпақов: өрт зал қабырғаларын безендірген оюлы тақтайлардың шіруін тоқтатып, оларды сақтап қалған."
       en: "Fact. K. M. Baipakov: a fire 'preserved' unique carved boards that decorated the palace hall."
     evidence: {source: otrar_oasis, contains: {ru: "резные доски", en: "carved", kk: "оюлы тақтайлар"}}
+
+  - id: m11
+    verdict: myth
+    claim:
+      ru: "Казахское ханство основал Абылай-хан."
+      kk: "Қазақ хандығын Абылай хан құрды."
+      en: "The Kazakh Khanate was founded by Ablai Khan."
+    explain:
+      ru: "Миф. Энциклопедия (Википедия): основателями ханства в XV веке были соправители Керей и Жанибек; Абылай стал ханом лишь в 1771 году — более чем через три века."
+      kk: "Миф. Энциклопедия (Уикипедия): хандықтың негізін XV ғасырда Керей мен Жәнібек қалады, тұңғыш ханы — Керей; Абылай тек 1771 жылы хан болып сайланды."
+      en: "Myth. Encyclopedia (Wikipedia): the khanate was founded in the 15th century by Kerei and Janibek; Ablai became khan only in 1771, three centuries later."
+    evidence: {source: wiki_kazakh_khanate, contains: {ru: "Основателями ханства были соправители Керей и Джанибек", kk: "Қазақ хандығының тұңғыш ханы — Керей", en: "led by Janibek and Kerei"}}
