@@ -15,6 +15,7 @@
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras();
     if (map) { loadPlaces(); }
     if (st.game) loadGame();
+    if (st.quest) loadQuest();
   }
   $$(".langs button").forEach((b) => b.onclick = () => { st.lang = b.dataset.lang; localStorage.setItem("mura_lang", st.lang); applyLang(); });
 
@@ -202,7 +203,7 @@
     baseModern.addTo(map);
     layer = L.layerGroup().addTo(map);
     $("#year").oninput = drawPlaces;
-    loadPlaces(); loadGame();
+    loadPlaces(); loadGame(); loadQuest();
   }
   function renderEras() {
     $("#eras").innerHTML = ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
@@ -277,6 +278,39 @@
         ${it.evidence ? card(it.evidence) : ""}<button class="btn ghost" id="gnext" style="margin-top:6px">${esc(t("g_next"))}</button>`;
       bindCards($("#gbody"));
       $("#gnext").onclick = () => { g.i += 1; g.answered = null; drawGame(); };
+    }
+  }
+
+  // ---------------- квест ----------------
+  async function loadQuest() {
+    const q = await (await fetch(`/api/quest?lang=${st.lang}`)).json();
+    st.quest = { ...q, i: 0, score: 0, picked: null };
+    drawQuest();
+  }
+  function drawQuest() {
+    const q = st.quest; const box = $("#quest"); if (!q) return;
+    const n = q.tasks.length;
+    const stops = q.tasks.map((_, k) => `<span class="stop ${k < q.i ? "done" : k === q.i ? "now" : ""}">${k < q.i ? "✓" : k + 1}</span>`).join('<span class="road"></span>');
+    if (q.i >= n) {
+      const badge = q.score === n ? "🏆" : q.score >= n - 1 ? "🥇" : "🧭";
+      box.innerHTML = `<h2>${esc(q.title)}</h2><div class="stops">${stops}</div>
+        <div class="finish"><div class="badge">${badge}</div><b>${esc(t("q_done", { s: q.score, n }))}</b><p>${esc(t(q.score === n ? "q_master" : "q_try"))}</p>
+        <button class="btn" id="qAgain">${esc(t("g_again"))}</button></div>`;
+      $("#qAgain").onclick = loadQuest; return;
+    }
+    const task = q.tasks[q.i];
+    box.innerHTML = `<h2>🧭 ${esc(q.title)}</h2><div class="sub">${esc(q.intro)}</div><div class="stops">${stops}</div>
+      <div class="qtask">${esc(task.question)}</div>
+      <div class="qopts">${task.options.map((o, k) => `<button data-k="${k}" class="${q.picked === null ? "" : k === task.answer ? "right" : k === q.picked ? "wrong" : "dim"}">${esc(o)}</button>`).join("")}</div>
+      <div id="qres"></div>`;
+    if (q.picked === null) {
+      $$(".qopts button", box).forEach((b) => b.onclick = () => { q.picked = +b.dataset.k; if (q.picked === task.answer) q.score += 1; drawQuest(); });
+    } else {
+      const ok = q.picked === task.answer;
+      $("#qres").innerHTML = `<div class="verdictbox ${ok ? "ok" : "no"}" style="color:var(--ink)"><b>${esc(t(ok ? "g_right" : "g_wrong"))}</b> ${esc(task.explain)}</div>
+        ${task.evidence ? card(task.evidence) : ""}<button class="btn" id="qNext">${esc(t("g_next"))}</button>`;
+      bindCards($("#qres"));
+      $("#qNext").onclick = () => { q.i += 1; q.picked = null; drawQuest(); };
     }
   }
 

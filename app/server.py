@@ -266,22 +266,36 @@ def api_place(source_id: str, lang: str = "ru"):
     return answer_json(ans, lang)
 
 
+def evidence_card(ev: dict, lang: str) -> dict | None:
+    """Подтверждающий фрагмент для игры/квеста: сначала на языке интерфейса, затем на других."""
+    chunks = retriever().chunks
+    for lg in [lang] + [x for x in config.LANGS if x != lang]:
+        key = (ev["contains"].get(lg) or "").lower()
+        c = next((c for c in chunks if key and c.source_id == ev["source"] and c.lang == lg and key in c.text.lower()), None)
+        if c:
+            pos = c.text.lower().find(key)
+            return source_card(c, lang, quotes=[c.text[pos:pos + 180]])
+    return None
+
+
 @app.get("/api/game")
 def api_game(lang: str = "ru"):
     lang = lang if lang in config.LANGS else "ru"
-    chunks = retriever().chunks
-    out = []
-    for it in _yaml("myths.yaml")["items"]:
-        ev = it["evidence"]
-        card = None
-        for lg in [lang] + [x for x in config.LANGS if x != lang]:
-            key = (ev["contains"].get(lg) or "").lower()
-            c = next((c for c in chunks if key and c.source_id == ev["source"] and c.lang == lg and key in c.text.lower()), None)
-            if c:
-                pos = c.text.lower().find(key)
-                card = source_card(c, lang, quotes=[c.text[pos:pos + 180]])
-                break
-        out.append({"id": it["id"], "claim": it["claim"][lang], "verdict": it["verdict"],
-                    "explain": it["explain"][lang], "evidence": card})
+    out = [{"id": it["id"], "claim": it["claim"][lang], "verdict": it["verdict"], "explain": it["explain"][lang],
+            "evidence": evidence_card(it["evidence"], lang)} for it in _yaml("myths.yaml")["items"]]
     random.shuffle(out)
     return out
+
+
+@app.get("/api/quest")
+def api_quest(lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    q = _yaml("quest.yaml")
+    tasks = []
+    for i, t in enumerate(q["tasks"]):
+        n = len(t["options"][lang])
+        order = [(j + i) % n for j in range(n)]  # правильный ответ не всегда первый
+        tasks.append({"id": t["id"], "question": t["question"][lang], "options": [t["options"][lang][j] for j in order],
+                      "answer": order.index(t["answer"]), "explain": t["explain"][lang],
+                      "evidence": evidence_card(t["evidence"], lang)})
+    return {"title": q["title"][lang], "intro": q["intro"][lang], "tasks": tasks}

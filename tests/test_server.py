@@ -109,3 +109,12 @@ def test_places_game_and_unknown_place(client):
     game = client.get("/api/game?lang=kk").json()
     assert len(game) >= 8 and all(g["evidence"] and g["evidence"]["quotes"] for g in game)
     assert client.get("/api/place/no_such_source?lang=ru").status_code == 404
+
+
+def test_quest_api(client):
+    for lang in ("kk", "ru", "en"):
+        q = client.get(f"/api/quest?lang={lang}").json()
+        assert len(q["tasks"]) == 5 and q["title"]
+        for t in q["tasks"]:
+            assert 0 <= t["answer"] < len(t["options"]) and t["evidence"] and t["evidence"]["quotes"]
+        assert {t["answer"] for t in q["tasks"]} != {0}  # правильный ответ не всегда первый

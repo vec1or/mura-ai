@@ -163,3 +163,20 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 #map.ancient .leaflet-tile-pane { filter: sepia(.35) saturate(.8) brightness(1.03); }
 .era-note { font-size: .8rem; color: var(--ink2); margin-top: 6px; }
 .listen { margin-top: 12px; padding: 7px 12px; font-size: .85rem; }
+
+/* ---- квест ---- */
+.quest { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px; margin-top: 30px; }
+.quest h2 { font-family: var(--serif); margin: 0 0 4px; } .quest .sub { color: var(--ink2); font-size: .92rem; }
+.stops { display: flex; align-items: center; margin: 18px 0 16px; }
+.stop { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: #EFE9DE; color: var(--ink2); flex: none; }
+.stop.now { background: var(--gold); color: #fff; box-shadow: 0 0 0 4px var(--gold-bg); }
+.stop.done { background: var(--teal); color: #fff; }
+.road { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+.qtask { font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; margin-bottom: 14px; }
+.qopts { display: grid; gap: 8px; margin-bottom: 12px; }
+.qopts button { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 1rem; color: var(--ink); }
+.qopts button:hover { border-color: var(--teal); }
+.qopts .right { border-color: var(--teal); background: var(--teal-bg); }
+.qopts .wrong { border-color: var(--bad); background: var(--bad-bg); }
+.qopts .dim { opacity: .5; }
+.finish { text-align: center; padding: 10px 0; } .finish .badge { font-size: 3rem; } .finish p { color: var(--ink2); }

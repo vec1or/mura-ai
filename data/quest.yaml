@@ -3,13 +3,13 @@
 # который пользователь видит после ответа (evidence: источник + ключевая фраза из текста).
 
 title:
-  kk: "Зиярат жолы: Отырардан Түркістанға"
-  ru: "Путь паломника: от Отрара до Туркестана"
-  en: "The pilgrim's path: from Otrar to Turkestan"
+  kk: "Ұлы дала жолы: Отырардан Түркістанға дейін"
+  ru: "Путь по Великой степи: от Отрара до Туркестана"
+  en: "Great Steppe trail: from Otrar to Turkestan"
 intro:
-  kk: "Үш тапсырма. Әр жауаптан кейін оны растайтын дереккөз үзіндісін көресіз."
-  ru: "Три задания. После каждого ответа вы увидите фрагмент источника, который его подтверждает."
-  en: "Three tasks. After each answer you will see the source fragment that confirms it."
+  kk: "Бес тапсырма — бес бекет. Әр жауаптан кейін оны растайтын дереккөз үзіндісін көресіз."
+  ru: "Пять заданий — пять остановок. После каждого ответа — фрагмент источника, который его подтверждает."
+  en: "Five tasks — five stops. After each answer you see the source fragment that confirms it."
 
 tasks:
   - id: q1
@@ -59,3 +59,35 @@ tasks:
       kk: "Ю. А. Ёлгин (Archaeology.kz): жазуда 1327 ж.х. (1909 ж.) күні және шебер Қалмырза Мұсапир Түркістанидің қолы сақталған."
       ru: "Ю. А. Ёлгин (Archaeology.kz): в надписи сохранилась дата 1327 г.х. (1909 г.) и подпись мастера — уста Калмырзы бен Мусапира Туркистани."
       en: "Yu. A. Yolgin (Archaeology.kz): the inscription preserves the date 1327 AH (1909) and the signature of master Kalmyrza ben Musapir Turkistani."
+
+  - id: q4
+    question:
+      kk: "Қорқыт ата әуендеріндегі негізгі интонацияларды қай аспап береді?"
+      ru: "Какой инструмент передаёт главные интонации в мелодиях Коркыт ата?"
+      en: "Which instrument carries the main intonations in Korkyt Ata's music?"
+    options:
+      kk: ["Қобыз", "Домбыра", "Сыбызғы"]
+      ru: ["Кобыз", "Домбра", "Сыбызгы"]
+      en: ["Kobyz", "Dombra", "Sybyzgy"]
+    answer: 0
+    evidence: {source: ich_korkyt, contains: {en: "called the Kobyz", ru: "called the Kobyz", kk: "called the Kobyz"}}
+    explain:
+      kk: "ЮНЕСКО: Қорқыт ата әуендеріндегі негізгі интонациялар қобызбен беріледі — қасқырдың ұлуы, аққудың үні сияқты табиғат дыбыстары."
+      ru: "ЮНЕСКО: главные интонации мелодий Коркыт ата передаёт кобыз — через звуки природы, например вой волка или крик лебедя."
+      en: "UNESCO: the main intonations are reproduced on the kobyz through the sounds of nature, such as a wolf's howl or a swan's note."
+
+  - id: q5
+    question:
+      kk: "Айтыс дегеніміз не?"
+      ru: "Что такое айтыс?"
+      en: "What is aitys?"
+    options:
+      kk: ["Екі ақынның суырыпсалма өлең сайысы", "Үйлену салты", "Асық ойыны"]
+      ru: ["Состязание двух акынов в импровизации", "Свадебный обряд", "Игра в асыки"]
+      en: ["A contest of two akyns improvising verse", "A wedding ritual", "An assyk game"]
+    answer: 0
+    evidence: {source: ich_aitys, contains: {en: "Two performers (akyns)", ru: "Two performers (akyns)", kk: "Two performers (akyns)"}}
+    explain:
+      kk: "ЮНЕСКО: айтыс — домбыра немесе қобыз сүйемелдеуімен суырыпсалма поэзия сайысы; екі ақын тыңдармен таңдаған тақырыпта сөз жарыстырады."
+      ru: "ЮНЕСКО: айтыс — состязание в импровизированной поэзии под домбру или комуз; два акына спорят на темы, которые выбирает публика."
+      en: "UNESCO: aitys is a contest of improvised poetry to the dombra or komuz; two akyns compete on topics chosen by the audience."
