@@ -1,5 +1,7 @@
 """Проверка ответа по цитатам: числа и даты должны подтверждаться источником."""
-from app.verify import check_segment, numbers
+from types import SimpleNamespace as NS
+
+from app.verify import check_answer, check_segment, numbers
 
 
 def test_numbers_normalization():
@@ -45,3 +47,29 @@ def test_number_from_surrounding_source_text_is_accepted():
 def test_roman_vs_arabic_century():
     c = check_segment("Мазар перестроен в 14 веке.", ["Мазар перестроен в XIV веке."], [])
     assert c.ok
+
+
+def _seg(text, quotes):
+    return NS(text=text, citations=[NS(cited_text=q, hit_index=0) for q in quotes])
+
+
+def test_summary_sentence_supported_by_other_quotes_of_answer():
+    hits = [NS(chunk=NS(text="Одно из крупных сражений произошло в 1727 г. на берегу реки Буланты. Войско 30 000 чел."))]
+    segs = [_seg("По данным большинства источников, битва произошла в 1727 году.", []),
+            _seg("Сражение произошло в 1727 г. на берегу реки Буланты", ["Одно из крупных сражений произошло в 1727 г. на берегу реки Буланты."])]
+    first, second = check_answer(segs, hits)
+    assert first.ok and first.summary and not first.cited
+    assert second.ok
+
+
+def test_summary_sentence_number_only_in_chunk_is_not_enough():
+    # число есть в тексте фрагмента, но не в дословных цитатах ответа — подтверждением не считается
+    hits = [NS(chunk=NS(text="Войско численностью 30 000 чел. Битва в 1727 г."))]
+    segs = [_seg("Войско насчитывало 30 000 человек.", []), _seg("Битва была в 1727 г.", ["Битва в 1727 г."])]
+    first, _ = check_answer(segs, hits)
+    assert not first.ok and first.unmatched == {"30", "000"}
+
+
+def test_uncited_numbers_without_any_quotes_stay_flagged():
+    first, = check_answer([_seg("Мавзолей построен в 1395 году.", [])], [])
+    assert not first.ok

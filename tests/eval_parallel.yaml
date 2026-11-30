@@ -29,3 +29,14 @@ queries:
      kk: "Киіз үйді кім және қалай жасайды?", ru: "Кто и как делает юрту?", en: "Who makes a yurt and how?"}
   - {id: p14, expect_sources: [unesco_silkroads], kind: fact,
      kk: "Жібек жолының Тянь-Шань дәлізі қашан қалыптасты?", ru: "Когда сложился Тянь-Шаньский коридор Шёлкового пути?", en: "When did the Tian-shan corridor of the Silk Roads take shape?"}
+  # --- вопросы жюри-стиля (тесты пользователя 01.12.2026): ханство, Ордабасы, Буланты, тёзки-Абулхаиры ---
+  - {id: p15, expect_sources: [wiki_kazakh_khanate], kind: fact,
+     kk: "Қазақ хандығы қай жылы және қай хандардың тұсында құрылды?", ru: "В каком году и при каких ханах образовалось Казахское ханство?", en: "In what year and under which khans was the Kazakh Khanate founded?"}
+  - {id: p16, expect_sources: [wiki_kazakh_khanate], kind: fact,
+     kk: "Керей мен Жәнібек Әбілқайырдан бөлініп қайда көшті?", ru: "Куда откочевали Керей и Жанибек, уйдя от Абулхаира?", en: "Where did Kerey and Janibek migrate after leaving Abu'l-Khayr?"}
+  - {id: p17, expect_sources: [arch_118, arch_45, arch_454], kind: fact,
+     kk: "XVIII ғасырда жоңғарларға қарсы қазақ жасағын қай Әбілқайыр басқарды?", ru: "Какой Абулхаир возглавлял казахское ополчение против джунгар в XVIII веке?", en: "Which Abulkhair led the Kazakh militia against the Dzungars in the 18th century?"}
+  - {id: p18, expect_sources: [arch_118, arch_454, arch_45], kind: fact,
+     kk: "Бұланты шайқасы қай жылы және қай жерде өтті?", ru: "В каком году и где произошла Булантинская битва?", en: "When and where did the Battle of Bulanty take place?"}
+  - {id: p19, expect_sources: [arch_454, arch_118], kind: fact,
+     kk: "Ордабасы құрылтайының мақсаты мен нәтижесі қандай болды?", ru: "Какова была цель и итог курултая в Ордабасы?", en: "What was the purpose and outcome of the Ordabasy assembly?"}

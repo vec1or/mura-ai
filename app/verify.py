@@ -3,6 +3,8 @@
 Для каждого фрагмента ответа проверяем:
   1. если в нём есть числа/даты/века — у него должна быть цитата;
   2. каждое число из фрагмента должно встречаться в его цитатах (или в тексте процитированных фрагментов источника).
+Итоговое предложение без своей цитаты («по данным большинства источников, битва была в 1727 году») считается
+подтверждённым, только если все его числа есть в цитатах этого же ответа (не в остальной базе).
 Модель переводит цитату на язык пользователя, но числа при переводе не меняются, поэтому их можно сверить надёжно.
 Римские века (XIV, ХІV) приводятся к арабским, чтобы «XIV в.» и «14th century» считались одним числом.
 """
@@ -47,10 +49,11 @@ class SegmentCheck:
     has_facts: bool          # в фрагменте есть числа/даты/века
     cited: bool              # у фрагмента есть цитаты
     unmatched: set[str]      # числа, которых нет ни в цитате, ни в тексте источника
+    summary: bool = False    # без своей цитаты, но все числа есть в цитатах этого же ответа
 
     @property
     def ok(self) -> bool:
-        return not self.has_facts or (self.cited and not self.unmatched)
+        return not self.has_facts or ((self.cited or self.summary) and not self.unmatched)
 
 
 def check_segment(text: str, cited_texts: list[str], source_texts: list[str]) -> SegmentCheck:
@@ -66,8 +69,20 @@ def check_segment(text: str, cited_texts: list[str], source_texts: list[str]) ->
 def check_answer(segments, hits) -> list[SegmentCheck]:
     """segments: list[llm.Segment]; hits: list[retriever.Hit]."""
     checks = []
+    answer_quotes = [c.cited_text for seg in segments for c in seg.citations if c.cited_text]
     for seg in segments:
         quotes = [c.cited_text for c in seg.citations]
         src_texts = [hits[c.hit_index].chunk.text for c in seg.citations]
-        checks.append(check_segment(seg.text, quotes, src_texts))
+        chk = check_segment(seg.text, quotes, src_texts)
+        if chk.has_facts and not chk.cited and answer_quotes:
+            chk = summary_check(seg.text, answer_quotes)
+        checks.append(chk)
     return checks
+
+
+def summary_check(text: str, answer_quotes: list[str]) -> SegmentCheck:
+    """Предложение без цитаты: сверяем его числа только с дословными цитатами этого ответа."""
+    nums = numbers(text)
+    evidence = set().union(*(numbers(q) for q in answer_quotes))
+    left = nums - evidence
+    return SegmentCheck(True, False, left, summary=not left)

@@ -97,3 +97,23 @@ sources:
     license: "Description CC-BY-SA IGO 3.0"
     default_type: fact
     legend_markers: []
+
+  # Энциклопедия (уровень 3): разделы об образовании ханства, импортированы scripts/import_wiki.py дословно.
+  # Версии статей на 01.12.2026: ru revid 156456510, kk revid 3674087, en revid 1381048517.
+  - id: wiki_kazakh_khanate
+    ref: 6
+    tier: 3
+    collection: history
+    topics: [kazakh_khanate]
+    author: "Авторы Википедии / Wikipedia contributors"
+    title:
+      en: "Kazakh Khanate (Wikipedia)"
+      ru: "Казахское ханство (Википедия)"
+      kk: "Қазақ хандығы (Уикипедия)"
+    url:
+      en: https://en.wikipedia.org/wiki/Kazakh_Khanate
+      ru: https://ru.wikipedia.org/wiki/Казахское_ханство
+      kk: https://kk.wikipedia.org/wiki/Қазақ_хандығы
+    license: "CC BY-SA 4.0"
+    default_type: fact
+    legend_markers: []

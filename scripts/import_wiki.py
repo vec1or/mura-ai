@@ -1,0 +1,65 @@
+"""Импорт выбранных разделов статей Википедии (CC BY-SA 4.0) как источников уровня 3 («энциклопедия»).
+
+Текст берётся дословно через официальный API (plain-text extracts), без правок; сохраняются только
+перечисленные разделы. Номер версии статьи (revid) печатается — его стоит записать в PROGRESS.md.
+Запуск: python scripts/import_wiki.py
+"""
+import json
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "sources"
+sys.stdout.reconfigure(encoding="utf-8")
+
+# id источника -> язык -> (заголовок статьи, [разделы]); "" — вводная часть до первого заголовка
+ARTICLES = {
+    "wiki_kazakh_khanate": {
+        "ru": ("Казахское ханство", ["", "Проблемы датировок", "Образование ханства и борьба за Восточный Дешт-и-Кыпчак"]),
+        "kk": ("Қазақ хандығы", ["", "Керей мен Жәнібек хандар"]),
+        "en": ("Kazakh Khanate", ["", "Issues with the date of the khanate's establishment", "Formation"]),
+    },
+}
+# абзацы, которые не берём (сомнительные утверждения без ссылок в самой статье); текст остальных не меняется
+EXCLUDE = {("wiki_kazakh_khanate", "kk"): ["Хорасан жерін"]}
+
+
+def fetch(lang: str, title: str) -> tuple[str, int]:
+    q = urllib.parse.urlencode({"action": "query", "prop": "extracts|revisions", "rvprop": "ids", "explaintext": 1,
+                                "format": "json", "redirects": 1, "titles": title})
+    req = urllib.request.Request(f"https://{lang}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": "MuraAI-edu/0.1"})
+    page = next(iter(json.load(urllib.request.urlopen(req, timeout=30))["query"]["pages"].values()))
+    return page["extract"], page["revisions"][0]["revid"]
+
+
+def sections(text: str) -> dict[str, list[str]]:
+    out, cur = {"": []}, ""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("==") and s.endswith("=="):
+            cur = s.strip("= ").strip()
+            out.setdefault(cur, [])
+        elif s:
+            out[cur].append(s)
+    return out
+
+
+def main():
+    for sid, langs in ARTICLES.items():
+        for lang, (title, wanted) in langs.items():
+            text, rev = fetch(lang, title)
+            secs = sections(text)
+            parts = []
+            for name in wanted:
+                if name not in secs or not secs[name]:
+                    raise SystemExit(f"{sid}.{lang}: раздел не найден: {name!r}")
+                keep = [ln for ln in secs[name] if not any(x in ln for x in EXCLUDE.get((sid, lang), []))]
+                parts.append((f"## {name}\n" if name else "") + "\n".join(keep))
+            (OUT / f"{sid}.{lang}.txt").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+            print(sid, lang, "revid", rev, sum(len(p) for p in parts), "chars")
+
+
+if __name__ == "__main__":
+    main()
