@@ -40,3 +40,9 @@ queries:
      kk: "Бұланты шайқасы қай жылы және қай жерде өтті?", ru: "В каком году и где произошла Булантинская битва?", en: "When and where did the Battle of Bulanty take place?"}
   - {id: p19, expect_sources: [arch_454, arch_118], kind: fact,
      kk: "Ордабасы құрылтайының мақсаты мен нәтижесі қандай болды?", ru: "Какова была цель и итог курултая в Ордабасы?", en: "What was the purpose and outcome of the Ordabasy assembly?"}
+  - {id: p20, expect_sources: [wiki_kazakh_khanate], kind: fact,
+     kk: "Тәуке хан тұсында қандай заңдар жинағы құрастырылды?", ru: "Какой свод законов был составлен при Тауке-хане?", en: "What code of laws was compiled under Tauke Khan?"}
+  - {id: p21, expect_sources: [wiki_kazakh_khanate], kind: fact,
+     kk: "Қасым хан тұсында Қазақ хандығы қандай болды?", ru: "Каким было Казахское ханство при Касым-хане?", en: "What was the Kazakh Khanate like under Kasym Khan?"}
+  - {id: p22, expect_sources: [wiki_kazakh_khanate], kind: fact,
+     kk: "Абылай хан қашан хан болып сайланды?", ru: "Когда Абылай был избран ханом?", en: "When did Ablai become khan?"}

@@ -17,13 +17,35 @@ sys.stdout.reconfigure(encoding="utf-8")
 # id источника -> язык -> (заголовок статьи, [разделы]); "" — вводная часть до первого заголовка
 ARTICLES = {
     "wiki_kazakh_khanate": {
-        "ru": ("Казахское ханство", ["", "Проблемы датировок", "Образование ханства и борьба за Восточный Дешт-и-Кыпчак"]),
-        "kk": ("Қазақ хандығы", ["", "Керей мен Жәнібек хандар"]),
-        "en": ("Kazakh Khanate", ["", "Issues with the date of the khanate's establishment", "Formation"]),
+        "ru": ("Казахское ханство", ["", "Проблемы датировок", "Образование ханства и борьба за Восточный Дешт-и-Кыпчак",
+                                     "Бурундук-хан и Касым-хан", "Хакназар-хан", "Тауекель-хан", "Есим и Турсун",
+                                     "Жангир-хан", "Правление Тауке-хана"]),
+        "kk": ("Қазақ хандығы", ["", "Керей мен Жәнібек хандар", "Қасым хан кезеңі", "Хақназар хан кезеңі",
+                                 "Тәуекел хан кезеңі", "Есім ханның тұсында Қазақ хандығы", "Тәуке хан кезеңі",
+                                 "Абылай ханның тұсында Қазақ хандығы"]),
+        "en": ("Kazakh Khanate", ["", "Issues with the date of the khanate's establishment", "Formation",
+                                  "Burunduk and Kasym", "Haqnazar Khan (1537–1580)", "Tawakkul Khan (1586–1598)",
+                                  "Esim Khan and Tursun khan (1598–1628)", "Salqam-Jangir Khan (1629–1652)",
+                                  "Tauke Khan (1680–1718)", "Ablai Khan (1771–1781)"]),
     },
 }
 # абзацы, которые не берём (сомнительные утверждения без ссылок в самой статье); текст остальных не меняется
 EXCLUDE = {("wiki_kazakh_khanate", "kk"): ["Хорасан жерін"]}
+# блоки (от строки с началом до строки с концом включительно): фольклор без пометки «предание» не выдаём за факт
+EXCLUDE_BLOCKS = {("wiki_kazakh_khanate", "kk"): [("«Ей, Қатаған, хан Тұрсын!", "Есім хан шошып оянған")]}
+
+
+def drop_blocks(lines: list[str], blocks: list[tuple[str, str]]) -> list[str]:
+    out, skip = [], None
+    for ln in lines:
+        if skip is None:
+            skip = next((end for start, end in blocks if ln.startswith(start)), None)
+            if skip is None:
+                out.append(ln)
+                continue
+        if skip in ln:
+            skip = None
+    return out
 
 
 def fetch(lang: str, title: str) -> tuple[str, int]:
@@ -55,7 +77,8 @@ def main():
             for name in wanted:
                 if name not in secs or not secs[name]:
                     raise SystemExit(f"{sid}.{lang}: раздел не найден: {name!r}")
-                keep = [ln for ln in secs[name] if not any(x in ln for x in EXCLUDE.get((sid, lang), []))]
+                keep = [ln for ln in drop_blocks(secs[name], EXCLUDE_BLOCKS.get((sid, lang), []))
+                        if not any(x in ln for x in EXCLUDE.get((sid, lang), []))]
                 parts.append((f"## {name}\n" if name else "") + "\n".join(keep))
             (OUT / f"{sid}.{lang}.txt").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
             print(sid, lang, "revid", rev, sum(len(p) for p in parts), "chars")
