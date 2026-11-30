@@ -180,3 +180,7 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .qopts .wrong { border-color: var(--bad); background: var(--bad-bg); }
 .qopts .dim { opacity: .5; }
 .finish { text-align: center; padding: 10px 0; } .finish .badge { font-size: 3rem; } .finish p { color: var(--ink2); }
+
+.more { margin-top: 18px; }
+.chip { display: inline-block; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 13px; margin: 0 6px 8px 0; font-size: .88rem; text-align: left; }
+.chip:hover { border-color: var(--teal); color: var(--teal); }

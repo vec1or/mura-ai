@@ -118,3 +118,14 @@ def test_quest_api(client):
         for t in q["tasks"]:
             assert 0 <= t["answer"] < len(t["options"]) and t["evidence"] and t["evidence"]["quotes"]
         assert {t["answer"] for t in q["tasks"]} != {0}  # правильный ответ не всегда первый
+
+
+def test_learn_more_excludes_cited_sources(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(server, "generate", fake_generate(calls))
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+    ans = read_stream(client.post("/api/ask", json={"q": "Что нашли археологи на Куйрыктобе?", "lang": "ru"}))[-1]["answer"]
+    cited = {e["source_id"] for e in ans["evidence"]}
+    assert ans["more"] and len(ans["more"]) <= 3
+    assert not cited & {m["source_id"] for m in ans["more"]}
+    assert len({m["source_id"] for m in ans["more"]}) == len(ans["more"])  # без повторов

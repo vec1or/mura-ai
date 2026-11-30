@@ -39,6 +39,8 @@ window.I18N = {
   q_done: { kk: "Нәтиже: {s} / {n}", ru: "Результат: {s} из {n}", en: "Score: {s} / {n}" },
   q_master: { kk: "Құттықтаймыз — сіз Ұлы дала жолының білгірісіз!", ru: "Поздравляем — вы знаток Великой степи!", en: "Congratulations — you're a Great Steppe expert!" },
   q_try: { kk: "Жақсы! Дереккөздерді оқып, тағы бір рет өтіп көріңіз.", ru: "Неплохо! Загляните в источники и попробуйте ещё раз.", en: "Nice! Check the sources and try again." },
+  learn_more: { kk: "Тағы не білуге болады", ru: "Узнать больше", en: "Learn more" },
+  tell_about: { kk: "«{t}» туралы айтып беріңізші", ru: "Расскажи подробнее: «{t}»", en: "Tell me more about “{t}”" },
   dyk: { kk: "Білесіз бе?", ru: "А вы знали?", en: "Did you know?" },
   start_here: { kk: "Неден бастаймыз?", ru: "С чего начать", en: "Where to start" },
   evidence: { kk: "Дәлелдер", ru: "Доказательства", en: "Evidence" },

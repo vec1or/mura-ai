@@ -135,6 +135,16 @@ def answer_json(ans: Answer, lang: str) -> dict:
         quotes = [c.cited_text for s in ans.segments for c in s.citations if c.hit_index == hi]
         out["evidence"].append(source_card(ans.hits[hi].chunk, lang, num[hi], quotes))
     out["related"] = [source_card(h.chunk, lang) for i, h in enumerate(ans.hits) if i not in used][:3]
+    # «Узнать больше»: другие источники из выдачи (не процитированные) — переход к соседней теме без выдумок
+    cited = {ans.hits[i].chunk.source_id for i in used}
+    more, seen = [], set()
+    for h in ans.hits:
+        sid = h.chunk.source_id
+        if sid in cited or sid in seen or sid not in sources():
+            continue
+        seen.add(sid)
+        more.append({"source_id": sid, "title": sources()[sid].title_for(lang), "tier": sources()[sid].tier})
+    out["more"] = more[:3]
     out["verify"] = {"facts": sum(c.has_facts for c in checks), "bad": sum(not c.ok for c in checks)}
     return out
 

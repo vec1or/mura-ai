@@ -136,6 +136,11 @@
         : `<div class="check ok">✓ ${esc(t("verify_ok"))}</div>`);
     }
     addListen(left, a.segments.map((x) => x.text).join(" "));
+    if (mode === "answer" && a.more && a.more.length) {
+      left.insertAdjacentHTML("beforeend", `<div class="more"><div class="evh">${esc(t("learn_more"))}</div>${a.more.map((m) =>
+        `<button class="chip" data-t="${esc(m.title)}">${m.tier === 1 ? "🏛 " : "📜 "}${esc(m.title)} →</button>`).join("")}</div>`);
+      $$(".more .chip", left).forEach((b) => b.onclick = () => ask(t("tell_about", { t: b.dataset.t })));
+    }
     if (a.cached) left.insertAdjacentHTML("beforeend", `<div class="hint" style="margin-top:8px">${esc(t("cached"))}</div>`);
     if (a.truncated) left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t("truncated"))}</div>`);
     right.innerHTML = videoBlock(a.video) + `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
