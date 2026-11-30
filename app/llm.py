@@ -55,6 +55,7 @@ class Answer:
     error: str | None = None
     offline: bool = False
     truncated: bool = False  # ответ обрезан по max_tokens
+    cached: bool = False  # ответ взят из кэша (app/cache.py)
 
     @property
     def text(self) -> str:

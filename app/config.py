@@ -15,6 +15,7 @@ GLOSSARY_YAML = DATA_DIR / "glossary.yaml"
 INDEX_DIR = DATA_DIR / "index"
 DB_PATH = INDEX_DIR / "mura.sqlite"
 FAISS_PATH = INDEX_DIR / "chunks.faiss"
+CACHE_PATH = DATA_DIR / "cache" / "answers.json"
 
 EMBED_MODEL = os.getenv("MURA_EMBED_MODEL", "intfloat/multilingual-e5-small")
 LLM_MODEL = os.getenv("MURA_MODEL", "claude-opus-5-5")

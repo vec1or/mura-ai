@@ -5,3 +5,4 @@ __pycache__/
 data/index/
 eval_results/
 .claude/settings.local.json
+data/cache/

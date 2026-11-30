@@ -11,6 +11,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from app import config  # noqa: E402
+from app.cache import AnswerCache  # noqa: E402
 from app.corpus import Chunk, load_sources  # noqa: E402
 from app.i18n import LANG_LABELS, t  # noqa: E402
 from app.llm import Answer, generate, offline_answer  # noqa: E402
@@ -54,6 +55,11 @@ def get_retriever() -> Retriever:
     return r
 
 
+@st.cache_resource
+def get_cache(_chunks) -> AnswerCache:
+    return AnswerCache(_chunks)
+
+
 @st.cache_data
 def get_sources():
     return load_sources()
@@ -71,8 +77,13 @@ ss.setdefault("messages", [])  # [{"role", "content", "answer"}]
 ss.setdefault("quest", {})
 ss.setdefault("pending", None)
 
+if not (config.FAISS_PATH.exists() and config.DB_PATH.exists()):
+    st.error("Mura AI: база не собрана. Выполните `python scripts/build_index.py` и перезапустите приложение. "
+             "/ Index not built: run `python scripts/build_index.py`.")
+    st.stop()
 sources = get_sources()
 retriever = get_retriever()
+cache = get_cache(retriever.chunks)
 
 # ---------------- боковая панель ----------------
 with st.sidebar:
@@ -206,8 +217,13 @@ def answer_question(question: str):
     with st.chat_message("assistant", avatar="🕌"):
         with st.spinner(t("searching", lang)):
             hits = retriever.search(retrieval_query(question), lang=lang, topic=topic)
+        history = [{"role": m["role"], "content": m["content"]} for m in ss.messages[:-1] if m["content"]]
+        # первый вопрос диалога: сначала кэш (мгновенно, бесплатно, работает и без сети)
+        cached = cache.get(question, lang, topic) if not history else None
         if not hits:
             ans = Answer([], [])
+        elif cached:
+            ans = cached
         elif not config.has_api_key():
             ans = offline_answer(hits)
         else:
@@ -218,10 +234,13 @@ def answer_question(question: str):
                 buf.append(d)
                 box.markdown("".join(buf) + " ▌")
 
-            history = [{"role": m["role"], "content": m["content"]} for m in ss.messages[:-1] if m["content"]]
             ans = generate(question, hits, sources, lang, history=history, on_text=on_text)
             box.empty()
+            if not history:
+                cache.put(question, lang, topic, ans)
         render_answer(ans)
+        if ans.cached:
+            st.caption(f"⚡ {t('from_cache', lang)}")
     ss.messages.append({"role": "assistant", "content": ans.text, "answer": ans})
 
 
