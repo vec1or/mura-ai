@@ -142,3 +142,20 @@ input[type=range] { width: 100%; accent-color: var(--teal); }
 footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50px 0 30px; }
 .hidden { display: none !important; }
 #map .leaflet-tile-pane { filter: saturate(.5) sepia(.15); }
+
+/* ---- узкие экраны (телефон) ---- */
+.logo { white-space: nowrap; }
+@media (max-width: 560px) {
+  .wrap { padding: 0 14px; }
+  header .wrap { gap: 6px; }
+  .logo { font-size: 1.1rem; gap: 7px; }
+  .logo-mark { width: 26px; height: 26px; }
+  nav { gap: 0; }
+  nav a { padding: 6px 7px; }
+  .langs button { padding: 4px 6px; font-size: .74rem; }
+  .hero { padding-top: 34px; }
+  .choices { grid-template-columns: 1fr; }
+  .claim { font-size: 1.2rem; padding: 16px; }
+  .game { padding: 20px; }
+  #map { height: 380px; }
+}

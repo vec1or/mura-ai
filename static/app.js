@@ -8,6 +8,7 @@
   // ---------------- язык и навигация ----------------
   function applyLang() {
     document.documentElement.lang = st.lang;
+    document.title = t("page_title");
     $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);

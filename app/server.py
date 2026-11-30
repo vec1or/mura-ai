@@ -11,6 +11,7 @@ import queue
 import random
 import sqlite3
 import threading
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -32,7 +33,14 @@ log = logging.getLogger("mura.server")
 STATIC = Path(__file__).resolve().parent.parent / "static"
 MODES = {"answer", "factcheck"}
 
-app = FastAPI(title="Mura AI", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(_app):
+    # прогрев в фоне: страница открывается сразу, модель поиска догружается параллельно
+    threading.Thread(target=lambda: (retriever(), sources(), cache()), daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Mura AI", docs_url=None, redoc_url=None, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -75,10 +83,6 @@ def _yaml(name: str):
     return yaml.safe_load((config.DATA_DIR / name).read_text(encoding="utf-8"))
 
 
-@app.on_event("startup")
-def warm() -> None:
-    # прогрев в фоне: страница открывается сразу, модель поиска догружается параллельно
-    threading.Thread(target=lambda: (retriever(), sources(), cache()), daemon=True).start()
 
 
 # ---------------- сериализация ----------------
@@ -193,12 +197,18 @@ def ask(body: AskIn):
                                          on_text=lambda d: qu.put(("delta", d)), mode=mode)
             except Exception:  # noqa: BLE001 — внутренние детали только в лог
                 log.exception("generation failed")
-                result["ans"] = Answer([], hits, error="unexpected")
-            qu.put(("done", None))
+            finally:
+                # сигнал завершения отправляется всегда, иначе поток ответа ждал бы вечно
+                result.setdefault("ans", Answer([], hits, error="unexpected"))
+                qu.put(("done", None))
 
         threading.Thread(target=work, daemon=True).start()
         while True:
-            kind, payload = qu.get()
+            try:
+                kind, payload = qu.get(timeout=150)  # страховка сверх таймаута API (60 с × повторы)
+            except queue.Empty:
+                result.setdefault("ans", Answer([], hits, error="timeout"))
+                break
             if kind == "delta":
                 yield line({"type": "delta", "text": payload})
             else:

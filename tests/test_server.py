@@ -1,0 +1,111 @@
+"""API веб-сервера с подменой Claude: без сети и затрат. Кэш ответов — во временной папке."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import cache as cache_mod
+from app import server
+from app.llm import Answer, Citation, Segment
+
+
+@pytest.fixture(scope="module")
+def client(tmp_path_factory):
+    path = tmp_path_factory.mktemp("cache") / "answers.json"
+    server.cache.cache_clear()
+    orig = cache_mod.AnswerCache.__init__.__defaults__
+    cache_mod.AnswerCache.__init__.__defaults__ = (path,)  # кэш тестов не трогает настоящий data/cache
+    with TestClient(server.app) as c:
+        yield c
+    cache_mod.AnswerCache.__init__.__defaults__ = orig
+    server.cache.cache_clear()
+
+
+def fake_generate(calls):
+    def gen(q, hits, sources, lang, history=None, on_text=None, mode="answer"):
+        calls.append({"q": q, "n_hits": len(hits), "mode": mode, "history": history})
+        if on_text:
+            on_text("Мавзолей ")
+            on_text("строили по приказу Тимура.")
+        return Answer([Segment("Мавзолей строили по приказу Тимура в 1389–1405 годах.", [Citation(0, hits[0].chunk.text[:40])])],
+                      hits, model="fake")
+    return gen
+
+
+def read_stream(resp):
+    return [json.loads(line) for line in resp.text.splitlines() if line.strip()]
+
+
+def test_meta_and_static(client):
+    assert client.get("/").status_code == 200
+    m = client.get("/api/meta?lang=kk").json()
+    assert m["stats"]["sources"] >= 4 and m["stats"]["fragments"] > 0
+    assert {c["id"] for c in m["collections"]} >= {"turkestan", "silk_road"}
+    assert all(set(c["questions"]) == {"kk", "ru", "en"} for c in m["collections"])
+
+
+def test_ask_streams_and_returns_evidence(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(server, "generate", fake_generate(calls))
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+    events = read_stream(client.post("/api/ask", json={"q": "По чьему приказу строили мавзолей Ясави?", "lang": "ru"}))
+    kinds = [e["type"] for e in events]
+    assert kinds[0] == "sources" and "delta" in kinds and kinds[-1] == "final"
+    ans = events[-1]["answer"]
+    assert ans["segments"][0]["cites"] == [1]
+    ev = ans["evidence"][0]
+    assert ev["n"] == 1 and ev["url"].startswith("https://") and ev["tier"] in (1, 2, 3) and ev["quotes"]
+    assert ans["verify"]["facts"] >= 1
+    # повторный такой же вопрос — из кэша, без вызова модели
+    events2 = read_stream(client.post("/api/ask", json={"q": "По чьему приказу строили мавзолей Ясави?", "lang": "ru"}))
+    assert events2[-1]["answer"]["cached"] and len(calls) == 1
+
+
+def test_factcheck_mode_uses_claim_search_and_no_history(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(server, "generate", fake_generate(calls))
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+    text = "Мавзолей Ясави построил Чингисхан. Арыстан Баб прожил 600 лет."
+    read_stream(client.post("/api/ask", json={"q": text, "lang": "ru", "mode": "factcheck",
+                                              "history": [{"role": "user", "content": "x"}]}))
+    assert calls[0]["mode"] == "factcheck" and calls[0]["history"] == [] and calls[0]["n_hits"] >= 4
+
+
+def test_generation_crash_with_base_exception_does_not_hang(client, monkeypatch):
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+
+    def die(*a, **k):
+        raise KeyboardInterrupt  # не наследует Exception — раньше поток ответа зависал навсегда
+    monkeypatch.setattr(server, "generate", die)
+    ans = read_stream(client.post("/api/ask", json={"q": "Что нашли на Куйрыктобе?", "lang": "ru"}))[-1]["answer"]
+    assert ans["error"] == "unexpected"
+
+
+def test_validation(client):
+    assert client.post("/api/ask", json={"q": "", "lang": "ru"}).status_code == 422
+    assert client.post("/api/ask", json={"q": "x" * 2000, "lang": "ru"}).status_code == 422
+
+
+def test_offline_without_key(client, monkeypatch):
+    monkeypatch.setattr(server.config, "has_api_key", lambda: False)
+    ans = read_stream(client.post("/api/ask", json={"q": "Что такое айтыс?", "lang": "en"}))[-1]["answer"]
+    assert ans["offline"] and ans["related"]
+
+
+def test_model_error_is_reported_not_crashing(client, monkeypatch):
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+
+    def boom(*a, **k):
+        raise RuntimeError("internal details")
+    monkeypatch.setattr(server, "generate", boom)
+    r = client.post("/api/ask", json={"q": "Когда возник Отрар?", "lang": "ru"})
+    ans = read_stream(r)[-1]["answer"]
+    assert ans["error"] == "unexpected" and "internal details" not in r.text
+
+
+def test_places_game_and_unknown_place(client):
+    places = client.get("/api/places?lang=ru").json()
+    assert len(places) >= 2 and all(-90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180 for p in places)
+    game = client.get("/api/game?lang=kk").json()
+    assert len(game) >= 8 and all(g["evidence"] and g["evidence"]["quotes"] for g in game)
+    assert client.get("/api/place/no_such_source?lang=ru").status_code == 404

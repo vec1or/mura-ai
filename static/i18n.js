@@ -13,7 +13,8 @@ window.I18N = {
     en: "Mura AI answers questions about Kazakhstan's history and culture only from UNESCO, the Institute of Archaeology and museums. Every claim comes with a verbatim quote from the original.",
   },
   stat_sources: { kk: "дереккөз", ru: "источников", en: "sources" },
-  stat_unesco: { kk: "ЮНЕСКО нысаны", ru: "объектов ЮНЕСКО", en: "UNESCO items" },
+  stat_unesco: { kk: "ЮНЕСКО материалы", ru: "материалов ЮНЕСКО", en: "UNESCO entries" },
+  page_title: { kk: "Mura AI — Қазақстан тарихы дәлелдерімен", ru: "Mura AI — история Казахстана с доказательствами", en: "Mura AI — Kazakhstan history with proof" },
   stat_places: { kk: "ескерткіш картада", ru: "памятников на карте", en: "sites on the map" },
   stat_langs: { kk: "тіл", ru: "языка", en: "languages" },
   mode_answer: { kk: "💬 Сұрақ", ru: "💬 Вопрос", en: "💬 Question" },
@@ -111,6 +112,6 @@ window.ERAS = [
   { kk: "Сақтар", ru: "Саки", en: "Saka", y: -500 },
   { kk: "Түрік қағанаты", ru: "Тюркский каганат", en: "Turkic Khaganate", y: 650 },
   { kk: "Жібек жолы", ru: "Шёлковый путь", en: "Silk Road", y: 1000 },
-  { kk: "Темір дәуірі", ru: "Эпоха Тимура", en: "Timurid era", y: 1400 },
+  { kk: "Әмір Темір дәуірі", ru: "Эпоха Тимура", en: "Timurid era", y: 1400 },
   { kk: "Қазақ хандығы", ru: "Казахское ханство", en: "Kazakh Khanate", y: 1650 },
 ];
