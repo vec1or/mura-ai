@@ -1,0 +1,61 @@
+# Мини-квест «Путь паломника: Отырар → Түркістан».
+# Каждое задание: вопрос, варианты, правильный ответ и фрагмент-доказательство,
+# который пользователь видит после ответа (evidence: источник + ключевая фраза из текста).
+
+title:
+  kk: "Зиярат жолы: Отырардан Түркістанға"
+  ru: "Путь паломника: от Отрара до Туркестана"
+  en: "The pilgrim's path: from Otrar to Turkestan"
+intro:
+  kk: "Үш тапсырма. Әр жауаптан кейін оны растайтын дереккөз үзіндісін көресіз."
+  ru: "Три задания. После каждого ответа вы увидите фрагмент источника, который его подтверждает."
+  en: "Three tasks. After each answer you will see the source fragment that confirms it."
+
+tasks:
+  - id: q1
+    question:
+      kk: "Қожа Ахмет Ясауи кесенесі кімнің бұйрығымен салынды және неге аяқталмай қалды?"
+      ru: "По чьему приказу строили мавзолей Ходжи Ахмеда Ясави и почему он остался незавершённым?"
+      en: "Who ordered the construction of the Mausoleum of Khoja Ahmed Yasawi, and why was it left unfinished?"
+    options:
+      kk: ["Әмір Темір; 1405 жылы ол қайтыс болғанда құрылыс тоқтады", "Шыңғыс хан; қала қиратылды", "Әбілқайыр хан; қаржы жетпеді"]
+      ru: ["Тимур; строительство остановилось после его смерти в 1405 году", "Чингисхан; город был разрушен", "Абулхайр-хан; не хватило средств"]
+      en: ["Timur; construction stopped with his death in 1405", "Genghis Khan; the town was destroyed", "Abulkhair Khan; funds ran out"]
+    answer: 0
+    evidence: {source: unesco_yasawi, contains: {en: "halted in 1405", ru: "Тимура (Тамерлана)", kk: "halted in 1405"}}
+    explain:
+      kk: "ЮНЕСКО: кесене 1389–1405 жылдары Темірдің бұйрығымен салынған, 1405 жылы ол қайтыс болған соң құрылыс тоқтап, аяқталмаған."
+      ru: "UNESCO: мавзолей строили в 1389–1405 годах по приказу Тимура; после его смерти в 1405 году работы остановились, и здание не было завершено."
+      en: "UNESCO: built 1389–1405 by order of Timur; construction was halted in 1405 with his death and never completed."
+
+  - id: q2
+    question:
+      kk: "«Көк өгіз Қожа Ахмет мазарының қабырғаларын құлатқан, ал Темір түсінде алдымен Арыстанбаб кесенесін салу керектігін көрген». Бұл қандай мәлімет?"
+      ru: "«Бык разрушал стены мавзолея Ходжи Ахмета, а Тимуру во сне было велено сначала возвести мавзолей Арыстанбаба». Что это за сведения?"
+      en: "\"A bull kept destroying the walls of Khoja Ahmed's mausoleum, and Timur was told in a dream to first build a mausoleum for Arystan Bab.\" What kind of information is this?"
+    options:
+      kk: ["Халық аңызы", "Археологиялық қазба нәтижесі", "ЮНЕСКО құжатындағы тарихи факт"]
+      ru: ["Народное предание", "Результат археологических раскопок", "Исторический факт из документа UNESCO"]
+      en: ["A folk legend", "A result of archaeological excavations", "A historical fact from the UNESCO document"]
+    answer: 0
+    evidence: {source: arystanbab_museum, contains: {kk: "көк өгіз", ru: "голубом быке", en: "blue bull"}}
+    explain:
+      kk: "«Отырар» музей-қорығы бұл оқиғаны ел арасында таралған аңыз ретінде келтіреді. Mura AI мұндай мәліметті әрқашан «аңыз» деп белгілейді."
+      ru: "Музей-заповедник «Отырар» приводит этот рассказ как народное предание. Mura AI всегда помечает такие сведения как «предание»."
+      en: "The Otyrar Museum-Reserve presents this story as a folk legend. Mura AI always labels such material as a legend."
+
+  - id: q3
+    question:
+      kk: "Арыстанбаб кесене-мешітінің құрылыс жазуында қай жыл көрсетілген?"
+      ru: "Какая дата указана в строительной надписи мавзолея-мечети Арыстан Баб?"
+      en: "Which date is given in the construction inscription of the Arystan Bab mausoleum-mosque?"
+    options:
+      kk: ["1327 ж.х. (1909 ж.)", "1405 ж.", "XII ғасыр"]
+      ru: ["1327 г.х. (1909 г.)", "1405 г.", "XII век"]
+      en: ["1327 AH (1909)", "1405", "12th century"]
+    answer: 0
+    evidence: {source: arystanbab_archaeology, contains: {ru: "1327 г.х.", en: "1327", kk: "1327"}}
+    explain:
+      kk: "Ю. А. Ёлгин (Archaeology.kz): жазуда 1327 ж.х. (1909 ж.) күні және шебер Қалмырза Мұсапир Түркістанидің қолы сақталған."
+      ru: "Ю. А. Ёлгин (Archaeology.kz): в надписи сохранилась дата 1327 г.х. (1909 г.) и подпись мастера — уста Калмырзы бен Мусапира Туркистани."
+      en: "Yu. A. Yolgin (Archaeology.kz): the inscription preserves the date 1327 AH (1909) and the signature of master Kalmyrza ben Musapir Turkistani."

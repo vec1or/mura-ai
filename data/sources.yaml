@@ -1,0 +1,71 @@
+# Реестр источников Mura AI.
+# Каждый источник = набор текстов data/sources/<id>.<lang>.txt
+# topics: turkestan | otrar  (источник может относиться к обеим темам)
+# Тип материала (fact / legend) задаётся автором при подготовке базы:
+#   default_type — тип по умолчанию для всех фрагментов источника,
+#   legend_markers — если фрагмент содержит одно из этих слов, он помечается как "legend" (народное предание).
+# Дата обращения ко всем источникам: 30.11.2026.
+
+sources:
+  - id: unesco_yasawi
+    ref: 1
+    topics: [turkestan]
+    author: UNESCO World Heritage Centre
+    title:
+      en: "Mausoleum of Khoja Ahmed Yasawi"
+      ru: "Мавзолей Ходжи Ахмеда Яссави (город Туркестан)"
+      kk: "Қожа Ахмет Ясауи кесенесі"
+    url:
+      en: https://whc.unesco.org/en/list/1103/
+      ru: https://whc.unesco.org/ru/list/1103/
+    license: "Description CC-BY-SA IGO 3.0"
+    default_type: fact
+    legend_markers: []
+
+  - id: otrar_oasis
+    ref: 2
+    topics: [otrar]
+    author: "К. М. Байпаков / K. M. Baipakov, Archaeology.kz"
+    title:
+      en: "Otrar and Otrar oasis"
+      ru: "Отрар и Отрарский оазис"
+      kk: "Отырар және Отырар алқабы"
+    url:
+      en: https://archaeology.kz/en/heritages/244-otyrar-zhane-otyrar-alqaby
+      ru: https://archaeology.kz/ru/heritages/244-otyrar-zhane-otyrar-alqaby
+      kk: https://archaeology.kz/heritages/244-otyrar-zhane-otyrar-alqaby
+    license: "По изданию: География сакральных мест Казахстана, Институт археологии им. А.Х. Маргулана, 2017"
+    default_type: fact
+    legend_markers: [легенд, предани, аңыз, legend]
+
+  - id: arystanbab_archaeology
+    ref: 3
+    topics: [otrar, turkestan]
+    author: "Ю. А. Ёлгин / Yu. A. Yolgin, Archaeology.kz"
+    title:
+      en: "Arystan Bab, the mausoleum-mosque"
+      ru: "Мавзолей-мечеть Арыстан Баб"
+      kk: "Арыстан баб кесене-мешіті"
+    url:
+      en: https://archaeology.kz/en/heritages/217-arystan-bab-kesene-meshiti
+      ru: https://archaeology.kz/ru/heritages/217-arystan-bab-kesene-meshiti
+      kk: https://archaeology.kz/heritages/217-arystan-bab-kesene-meshiti
+    license: "По изданию: География сакральных мест Казахстана, Институт археологии им. А.Х. Маргулана, 2017"
+    default_type: fact
+    legend_markers: [легенд, предани, аңыз, әпсана, legend, 300 или даже 600, "300 or even 600", "300 немесе тіпті 600"]
+
+  - id: arystanbab_museum
+    ref: 4
+    topics: [otrar, turkestan]
+    author: "Музей-заповедник «Отырар» / Otyrar Museum-Reserve"
+    title:
+      en: "Arystan Bab"
+      ru: "Арыстан баб"
+      kk: "Арыстан баб"
+    url:
+      kk: https://otyrar-museum.kz/pages/arystanbab.html
+      ru: https://otyrar-museum.kz/pages/arystanbab.html
+      en: https://otyrar-museum.kz/pages/arystanbab.html
+    license: "Официальный сайт музея-заповедника"
+    default_type: fact
+    legend_markers: [аңыз, легенд, предани, legend, өгіз, бык, bull]
