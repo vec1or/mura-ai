@@ -138,7 +138,12 @@ def cmd_select(top: int, min_chars: int):
     det = json.loads(DETAILS.read_text(encoding="utf-8"))
     # только с координатами (для карты) и достаточно подробным описанием; не больше per_region на область,
     # чтобы база покрывала всю страну, а не одну область
-    cands = [(hid, d) for hid, d in det.items() if len(d.get("text", "")) >= min_chars and d.get("lat")]
+    # памятники, уже внесённые вручную в data/sources.yaml (та же статья каталога), не дублируем
+    manual = yaml.safe_load((ROOT / "data" / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    known = {m.group(1) for src in manual for u in src.get("url", {}).values()
+             for m in [re.search(r"archaeology\.kz/(?:\w\w/)?heritages/(\d+)-", u)] if m}
+    cands = [(hid, d) for hid, d in det.items()
+             if len(d.get("text", "")) >= min_chars and d.get("lat") and hid not in known]
     cands.sort(key=lambda x: -len(x[1]["text"]))
     per_region: dict[str, int] = {}
     chosen = []

@@ -7,3 +7,7 @@ eval_results/
 .claude/settings.local.json
 data/cache/
 data/raw_cache/
+
+# Тексты каталога Archaeology.kz («Все права защищены») не распространяются через git;
+# собираются локально: python scripts/fetch_archaeology.py catalog && details && select
+data/sources/arch_*.txt

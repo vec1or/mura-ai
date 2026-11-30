@@ -45,3 +45,19 @@ terms:
   - {kk: [петроглиф, таңбалы], ru: [петроглиф], en: [petroglyph, rock art]}
   - {kk: [обасы, оба, қорған], ru: [курган], en: [kurgan, barrow]}
   - {kk: [қалашық, қала орны], ru: [городищ], en: [settlement, hillfort]}
+  # --- топонимы памятников (для гибридного поиска важны редкие имена) ---
+  - {kk: [құйрықтөбе], ru: [куйрыктоб, куйруктоб], en: [kuyryktobe, kuiryktobe]}
+  - {kk: [сауран], ru: [сауран], en: [sauran]}
+  - {kk: [сығанақ], ru: [сыганак, сығанак], en: [syganak, sighnaq]}
+  - {kk: [тараз], ru: [тараз], en: [taraz]}
+  - {kk: [ақыртас], ru: [акыртас], en: [akyrtas]}
+  - {kk: [талғар], ru: [талгар], en: [talgar]}
+  - {kk: [қаялық], ru: [каялык], en: [kayalyk]}
+  - {kk: [тамғалы], ru: [тамгалы], en: [tamgaly]}
+  - {kk: [бесшатыр], ru: [бесшатыр], en: [besshatyr]}
+  - {kk: [беғазы], ru: [бегазы], en: [begazy]}
+  - {kk: [есік], ru: [есик, иссык], en: [issyk, esik]}
+  - {kk: [берел], ru: [берел], en: [berel]}
+  - {kk: [сарайшық], ru: [сарайчик, сарайшык], en: [saraishyk, saraichik]}
+  - {kk: [жанкент], ru: [жанкент, янгикент], en: [zhankent, yangikent]}
+  - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy]}

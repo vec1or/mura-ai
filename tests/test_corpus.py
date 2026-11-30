@@ -66,3 +66,15 @@ def test_glossary_expansion():
     assert expand_query("Кто был первым президентом Казахстана?") == ""
     # формы на языке вопроса не дублируются
     assert "кесене" not in expand_query("Ясауи кесенесі")
+
+
+def test_legendary_epithet_is_not_a_legend_marker():
+    src = make_src(("легенд", "legend"))
+    assert classify("Мавзолей легендарного батыра построен в XIX веке.", src) == "fact"
+    assert classify("A legendary hero is buried here.", src) == "fact"
+    assert classify("По легенде, батыр похоронен здесь.", src) == "legend"
+
+
+def test_bibliography_on_same_line_is_cut():
+    chunks = chunk_text("Описание памятника.\nИсточники Байпаков К.М. Урбанизация. – Алматы, 2012.", make_src())
+    assert "Байпаков" not in " ".join(c[1] for c in chunks)

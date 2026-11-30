@@ -4,9 +4,9 @@
 
 queries:
   # ---------- Русский ----------
-  - {lang: ru, kind: fact, q: "По чьему приказу строили мавзолей Ходжи Ахмеда Ясави?", expect_sources: [unesco_yasawi], expect_any: ["Тимур", "Тамерлан"]}
-  - {lang: ru, kind: fact, q: "Почему мавзолей Ясави остался незавершённым?", expect_sources: [unesco_yasawi], expect_any: ["1405"]}
-  - {lang: ru, kind: fact, q: "Какая высота у мавзолея Ясави и сколько в нём помещений?", expect_sources: [unesco_yasawi], expect_any: ["38,7", "38.7", "35"]}
+  - {lang: ru, kind: fact, q: "По чьему приказу строили мавзолей Ходжи Ахмеда Ясави?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["Тимур", "Тамерлан"]}
+  - {lang: ru, kind: fact, q: "Почему мавзолей Ясави остался незавершённым?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["1405"]}
+  - {lang: ru, kind: fact, q: "Какая высота у мавзолея Ясави и сколько в нём помещений?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["38,7", "38.7", "35"]}
   - {lang: ru, kind: fact, q: "Когда мавзолей Ясави включили в список всемирного наследия ЮНЕСКО?", expect_sources: [unesco_yasawi], expect_any: ["2003"]}
   - {lang: ru, kind: fact, q: "Какие размеры у мавзолея Арыстан Баб?", expect_sources: [arystanbab_archaeology, arystanbab_museum], expect_any: ["35", "12"]}
   - {lang: ru, kind: fact, q: "Какой площади был Отрарский оазис?", expect_sources: [otrar_oasis], expect_any: ["53", "54"]}
@@ -16,20 +16,20 @@ queries:
   - {lang: ru, kind: none, q: "Какой рецепт бешбармака самый правильный?", expect_sources: [], expect_any: []}
 
   # ---------- Қазақша ----------
-  - {lang: kk, kind: fact, q: "Қожа Ахмет Ясауи кесенесін кім салдырды?", expect_sources: [unesco_yasawi], expect_any: ["Темір", "Тимур", "Тамерлан"]}
-  - {lang: kk, kind: fact, q: "Ясауи кесенесінің құрылысы неге аяқталмай қалды?", expect_sources: [unesco_yasawi], expect_any: ["1405"]}
+  - {lang: kk, kind: fact, q: "Қожа Ахмет Ясауи кесенесін кім салдырды?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["Темір", "Тимур", "Тамерлан"]}
+  - {lang: kk, kind: fact, q: "Ясауи кесенесінің құрылысы неге аяқталмай қалды?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["1405"]}
   - {lang: kk, kind: fact, q: "Арыстанбаб кесенесінің ең көне бөлігі қай ғасырға жатады?", expect_sources: [arystanbab_museum, arystanbab_archaeology], expect_any: ["XII", "ХІІ", "12"]}
   - {lang: kk, kind: fact, q: "Отырар алқабы қай өзендерден су алған?", expect_sources: [otrar_oasis], expect_any: ["Арыс", "Сырдария"]}
   - {lang: kk, kind: fact, q: "Арыстанбаб кесене-мешітіндегі құрылыс жазуында қай жыл бар?", expect_sources: [arystanbab_archaeology, arystanbab_museum], expect_any: ["1327", "1909"]}
-  - {lang: kk, kind: fact, q: "Ясауи кесенесінің күмбезі қандай?", expect_sources: [unesco_yasawi], expect_any: ["Орталық Азия", "ең үлкен", "Қазандық"]}
+  - {lang: kk, kind: fact, q: "Ясауи кесенесінің күмбезі қандай?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["Орталық Азия", "ең үлкен", "Қазандық"]}
   - {lang: kk, kind: legend, q: "Көк өгіз туралы аңыз не дейді?", expect_sources: [arystanbab_museum], expect_any: ["аңыз"]}
   - {lang: kk, kind: legend, q: "Арыстанбаб пен Қожа Ахмет Ясауиді байланыстыратын аңыз қандай?", expect_sources: [arystanbab_museum], expect_any: ["аңыз"]}
   - {lang: kk, kind: none, q: "Абай Құнанбаевтың ең танымал өлеңі қайсы?", expect_sources: [], expect_any: []}
   - {lang: kk, kind: none, q: "Астанада қанша метро станциясы бар?", expect_sources: [], expect_any: []}
 
   # ---------- English ----------
-  - {lang: en, kind: fact, q: "Who ordered the construction of the Mausoleum of Khoja Ahmed Yasawi?", expect_sources: [unesco_yasawi], expect_any: ["Timur", "Tamerlane"]}
-  - {lang: en, kind: fact, q: "Why was the Yasawi mausoleum never completed?", expect_sources: [unesco_yasawi], expect_any: ["1405"]}
+  - {lang: en, kind: fact, q: "Who ordered the construction of the Mausoleum of Khoja Ahmed Yasawi?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["Timur", "Tamerlane"]}
+  - {lang: en, kind: fact, q: "Why was the Yasawi mausoleum never completed?", expect_sources: [unesco_yasawi, arch_239], expect_any: ["1405"]}
   - {lang: en, kind: fact, q: "Which UNESCO criteria does the Yasawi mausoleum meet?", expect_sources: [unesco_yasawi], expect_any: ["(i)", "iii", "iv"]}
   - {lang: en, kind: fact, q: "What was found at the Kuyryktobe palace in the Otrar oasis?", expect_sources: [otrar_oasis], expect_any: ["wood", "board", "carved"]}
   - {lang: en, kind: fact, q: "When was the Arystan Bab mosque last rebuilt?", expect_sources: [arystanbab_archaeology], expect_any: ["1971"]}

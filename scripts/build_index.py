@@ -18,5 +18,6 @@ print(f"Фрагментов: {len(chunks)}")
 for key, name in [(lambda c: c.source_id, "по источникам"), (lambda c: c.lang, "по языкам"), (lambda c: c.type, "по типу")]:
     print(f"  {name}: {dict(Counter(map(key, chunks)))}")
 print("Строю эмбеддинги…")
-build_index(chunks)
+cached, computed = build_index(chunks)
+print(f"  эмбеддинги: из кэша {cached}, посчитано заново {computed}")
 print(f"Готово: {DB_PATH.name}, {FAISS_PATH.name}")

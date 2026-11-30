@@ -75,6 +75,18 @@ docker run -p 8501:8501 --env-file .env mura-ai
 4. Музей-заповедник «Отырар». Арыстан баб. https://otyrar-museum.kz/pages/arystanbab.html
 5. UNESCO World Heritage Centre. Silk Roads: the Routes Network of Chang'an-Tianshan Corridor. https://whc.unesco.org/en/list/1442/ (CC-BY-SA IGO 3.0)
 6. Каталог памятников Archaeology.kz (Институт археологии им. А. Х. Маргулана) — описания выбранных памятников с авторами и изданием; собраны `scripts/fetch_archaeology.py` (реестр `data/sources_archaeology.yaml`).
+7. UNESCO Intangible Cultural Heritage — 14 элементов с участием Казахстана (Коркыт ата, айтыс, домбровый кюй, юрта, Наурыз, асыки и др.), `data/sources_unesco_ich.yaml`.
+
+**Тексты каталога Archaeology.kz не хранятся в репозитории** (на сайте указано «Все права защищены»). Чтобы собрать их локально:
+
+```powershell
+.venv\Scripts\python scriptsetch_archaeology.py catalog
+.venv\Scripts\python scriptsetch_archaeology.py details
+.venv\Scripts\python scriptsetch_archaeology.py select
+.venv\Scripts\python scriptsuild_index.py
+```
+
+Перед публичным использованием рекомендуется получить письменное разрешение Института археологии им. А. Х. Маргулана.
 
 Учебники с okulyk.kz в базу не включены: это сторонний агрегатор без лицензии на переиспользование текстов издательств.
 

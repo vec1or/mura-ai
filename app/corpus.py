@@ -57,7 +57,8 @@ def load_sources() -> dict[str, Source]:
     for path in [SOURCES_YAML, *sorted(SOURCES_YAML.parent.glob("sources_*.yaml"))]:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for s in raw.get("sources", []):
-            if s["id"] not in out:
+            # источник без локального текста (например, тексты каталога не скачаны) пропускаем
+            if s["id"] not in out and any((SOURCES_DIR / f"{s['id']}.{lg}.txt").exists() for lg in LANGS):
                 out[s["id"]] = Source(**s)
     return out
 
@@ -69,7 +70,9 @@ def _paragraphs(text: str) -> list[tuple[str, str]]:
         line = line.strip()
         if not line:
             continue
-        if line.lower().rstrip(":") in BIBLIO_HEADERS:
+        low = line.lower()
+        # «Источники» отдельной строкой или в одной строке с первой записью («Источники Байпаков К.М. …»)
+        if low.rstrip(":") in BIBLIO_HEADERS or any(low.startswith(h + " ") or low.startswith(h + ":") for h in BIBLIO_HEADERS):
             break
         if line.startswith("## "):
             section = line[3:].strip()
@@ -124,7 +127,8 @@ def chunk_text(text: str, src: Source) -> list[tuple[str, str, str]]:
 
 
 def classify(text: str, src: Source) -> str:
-    low = text.lower()
+    # «легендарный батыр» / «legendary» — эпитет, а не пересказ предания; такие слова не считаем маркером
+    low = re.sub(r"(?<!\w)(легендарн\w*|legendary)", " ", text.lower())
     # маркер должен стоять в начале слова: «аңыз» не должно срабатывать на «маңызды»
     if any(re.search(r"(?<!\w)" + re.escape(m.lower()), low) for m in src.legend_markers):
         return "legend"

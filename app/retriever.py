@@ -1,6 +1,8 @@
 """Смысловой поиск: multilingual-e5-small + FAISS."""
 from __future__ import annotations
 
+import hashlib
+import math
 import re
 from dataclasses import dataclass
 
@@ -32,12 +34,37 @@ def embed(texts: list[str], kind: str) -> np.ndarray:
     return np.asarray(vecs, dtype="float32")
 
 
-def build_index(chunks: list[Chunk]) -> None:
-    vecs = embed([f"{c.section}\n{c.text}" if c.section else c.text for c in chunks], "passage")
+EMB_CACHE = FAISS_PATH.parent / "emb_cache.npz"
+
+
+def _passage(c: Chunk) -> str:
+    return f"{c.section}\n{c.text}" if c.section else c.text
+
+
+def build_index(chunks: list[Chunk]) -> tuple[int, int]:
+    """Строит FAISS-индекс. Эмбеддинги неизменных фрагментов берутся из кэша (ключ — sha1 модели и текста),
+    поэтому пересборка после добавления источников считает только новые фрагменты. Возвращает (из кэша, посчитано)."""
+    keys = [hashlib.sha1(f"{EMBED_MODEL}|{_passage(c)}".encode()).hexdigest() for c in chunks]
+    cache: dict[str, np.ndarray] = {}
+    if EMB_CACHE.exists():
+        try:
+            z = np.load(EMB_CACHE)
+            cache = dict(zip(z["keys"].tolist(), z["vecs"], strict=True))
+        except (OSError, ValueError, KeyError):
+            cache = {}
+    todo = [i for i, k in enumerate(keys) if k not in cache]
+    if todo:
+        new = embed([_passage(chunks[i]) for i in todo], "passage")
+        for i, v in zip(todo, new, strict=True):
+            cache[keys[i]] = v
+    vecs = np.stack([cache[k] for k in keys]).astype("float32")
     index = faiss.IndexFlatIP(vecs.shape[1])
     index.add(vecs)
     FAISS_PATH.parent.mkdir(parents=True, exist_ok=True)
     faiss.write_index(index, str(FAISS_PATH))
+    # в кэше храним только актуальные фрагменты, чтобы он не рос бесконечно
+    np.savez(EMB_CACHE, keys=np.array(keys), vecs=vecs)
+    return len(chunks) - len(todo), len(todo)
 
 
 _glossary: list[dict] | None = None
@@ -66,6 +93,37 @@ def expand_query(query: str) -> str:
     return " ".join(out)
 
 
+def matched_concepts(query: str) -> list[list[str]]:
+    """Понятия словаря, упомянутые в вопросе: для каждого — все формы на трёх языках."""
+    low = query.lower()
+    words = re.findall(r"\w+", low)
+    out = []
+    for term in _load_glossary():
+        forms = [f for lang_forms in term.values() for f in lang_forms]
+        if any((" " in f and f in low) or any(w.startswith(f) for w in words) for f in forms):
+            out.append(forms)
+    return out
+
+
+LEXICAL_WEIGHT = 0.025  # максимальная прибавка за одно редкое понятие
+LEXICAL_CAP = 0.04
+
+
+PER_SOURCE = 3
+
+
+def _diversify(cands: list) -> list:
+    """Оставляет не больше PER_SOURCE лучших фрагментов на источник (порядок по убыванию оценки сохраняется)."""
+    seen: dict[str, int] = {}
+    out = []
+    for h in cands:
+        n = seen.get(h.chunk.source_id, 0)
+        if n < PER_SOURCE:
+            out.append(h)
+            seen[h.chunk.source_id] = n + 1
+    return out
+
+
 @dataclass
 class Hit:
     chunk: Chunk
@@ -76,6 +134,29 @@ class Retriever:
     def __init__(self):
         self.chunks = read_chunks()
         self.index = faiss.read_index(str(FAISS_PATH))
+        self._low = [f"{c.section}\n{c.text}".lower() for c in self.chunks]
+        self._idf: dict[tuple, tuple[set[int], float]] = {}
+
+    def _concept_hits(self, forms: list[str]) -> tuple[set[int], float]:
+        """Фрагменты, где встречается понятие (по началу слова), и его нормированный IDF (редкое понятие → ближе к 1)."""
+        key = tuple(forms)
+        if key not in self._idf:  # результат зависит только от корпуса — считаем один раз на понятие
+            pat = re.compile("|".join(r"(?<!\w)" + re.escape(f) for f in forms))
+            ids = {i for i, t in enumerate(self._low) if pat.search(t)}
+            n = len(self.chunks)
+            idf = math.log(n / max(1, len(ids))) / math.log(max(2, n)) if ids else 0.0
+            self._idf[key] = (ids, idf)
+        return self._idf[key]
+
+    def lexical_bonus(self, query: str) -> dict[int, float]:
+        """Гибридный поиск: прибавка к смысловому сходству за редкие термины вопроса, найденные в тексте фрагмента.
+        Частые термины («ЮНЕСКО», «мавзолей») почти ничего не добавляют, редкие («Коркыт», «айтыс») — до 0.025."""
+        bonus: dict[int, float] = {}
+        for forms in matched_concepts(query):
+            ids, idf = self._concept_hits(forms)
+            for i in ids:
+                bonus[i] = min(LEXICAL_CAP, bonus.get(i, 0.0) + LEXICAL_WEIGHT * idf)
+        return bonus
 
     def search(self, query: str, lang: str | None = None, topic: str | None = None,
                k: int = TOP_K, min_score: float = MIN_SCORE, source_ids: set[str] | None = None) -> list[Hit]:
@@ -88,12 +169,13 @@ class Retriever:
             texts.append(f"{query} ({extra})")
         qv = embed(texts, "query")
         # с фильтром по теме/источнику ищем по всему индексу, иначе нужные фрагменты могут не попасть в первые 80
-        n = len(self.chunks) if (topic or source_ids) else min(len(self.chunks), 80)
+        n = len(self.chunks) if (topic or source_ids) else min(len(self.chunks), 150)
         scores, ids = self.index.search(qv, n)
         best: dict[int, float] = {}
         for row_s, row_i in zip(scores, ids, strict=True):
             for s, i in zip(row_s, row_i, strict=True):
                 best[int(i)] = max(best.get(int(i), -1.0), float(s))
+        bonus = self.lexical_bonus(query)
         cands = []
         for i, s in best.items():
             c = self.chunks[i]
@@ -101,12 +183,16 @@ class Retriever:
                 continue
             # межъязыковое сходство у e5 систематически ниже, поэтому для фрагментов на другом языке порог мягче
             thr = min_score if (lang is None or c.lang == lang) else min_score - 0.02
+            # порог «нет в базе» — по смысловому сходству; лексическая прибавка только меняет порядок
             if float(s) >= thr:
-                cands.append(Hit(c, float(s)))
+                cands.append(Hit(c, float(s) + bonus.get(i, 0.0)))
         cands.sort(key=lambda h: -h.score)
         # Межъязыковое покрытие: часть источников есть не на всех языках (например, UNESCO — только en/ru),
         # а сходство между языками у e5 ниже. Поэтому берём лучшие фрагменты в целом
         # и гарантируем по 2 лучших фрагмента на каждом языке; модель переводит ответ сама.
+        # Разнообразие: не больше PER_SOURCE фрагментов одного источника, иначе одна длинная статья
+        # (на трёх языках) вытесняет другие источники, например страницу ЮНЕСКО.
+        cands = _diversify(cands)
         picked: list[Hit] = []
         for h in cands[: max(1, k // 2)]:
             picked.append(h)
