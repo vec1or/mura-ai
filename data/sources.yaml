@@ -117,3 +117,23 @@ sources:
     license: "CC BY-SA 4.0"
     default_type: fact
     legend_markers: []
+
+  # Энциклопедия (уровень 3): саки — народ, расселение, хозяйство, археология, культура. scripts/import_wiki.py.
+  # Версии статей на 01.12.2026: ru «Саки (племена)» revid 154668474, kk «Сақтар» revid 3394493, en «Saka» revid 1387994329.
+  - id: wiki_saka
+    ref: 7
+    tier: 3
+    collection: history
+    topics: [saka]
+    author: "Авторы Википедии / Wikipedia contributors"
+    title:
+      en: "Saka (Wikipedia)"
+      ru: "Саки (Википедия)"
+      kk: "Сақтар (Уикипедия)"
+    url:
+      en: https://en.wikipedia.org/wiki/Saka
+      ru: https://ru.wikipedia.org/wiki/Саки_(племена)
+      kk: https://kk.wikipedia.org/wiki/Сақтар
+    license: "CC BY-SA 4.0"
+    default_type: fact
+    legend_markers: [легенд, предани, аңыз, legend, legendary]

@@ -32,6 +32,7 @@ terms:
   - {kk: [бұланты], ru: [буланты, булантин], en: [bulanty], entity: true}
   - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy], entity: true}
   - {kk: [жоңғар], ru: [джунгар, жонгар, джунгар], en: [dzungar, jungar, zhungar]}
+  - {kk: [сақтар, сақтард, сақтың, сақ тайпа], ru: [саки, саков, сакам, сакск, сакас], en: [saka, sakas, sacae], entity: true}
   # --- нематериальное наследие, фольклор, тюркское наследие ---
   - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}

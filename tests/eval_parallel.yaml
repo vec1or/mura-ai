@@ -46,3 +46,10 @@ queries:
      kk: "Қасым хан тұсында Қазақ хандығы қандай болды?", ru: "Каким было Казахское ханство при Касым-хане?", en: "What was the Kazakh Khanate like under Kasym Khan?"}
   - {id: p22, expect_sources: [wiki_kazakh_khanate], kind: fact,
      kk: "Абылай хан қашан хан болып сайланды?", ru: "Когда Абылай был избран ханом?", en: "When did Ablai become khan?"}
+  # --- саки (тест автора «Проверить текст», 01.12.2026) ---
+  - {id: p23, expect_sources: [wiki_saka], kind: fact,
+     kk: "Сақтар қай аумақты мекендеген?", ru: "Где жили саки?", en: "Where did the Saka live?"}
+  - {id: p24, expect_sources: [wiki_saka], kind: fact,
+     kk: "Сақтар қандай мал өсірген?", ru: "Какой скот разводили саки?", en: "What livestock did the Saka raise?"}
+  - {id: p25, expect_sources: [wiki_saka], kind: fact,
+     kk: "Сақтар қандай халықтармен көршілес болды?", ru: "С какими народами соседствовали саки?", en: "Which peoples were neighbours of the Saka?"}
