@@ -54,3 +54,14 @@ def test_real_corpus_sanity():
     assert all(c.type == "legend" for c in bull)
     # в фрагменты не попал список литературы
     assert not any(c.text.startswith(("Источники", "Деректер")) for c in chunks)
+
+
+def test_glossary_expansion():
+    from app.retriever import expand_query
+
+    exp = expand_query("Ясауи кесенесінің күмбезі қандай?")
+    assert "mausoleum" in exp and "dome" in exp and "купол" in exp
+    # вопросы вне тем не расширяются
+    assert expand_query("Кто был первым президентом Казахстана?") == ""
+    # формы на языке вопроса не дублируются
+    assert "кесене" not in expand_query("Ясауи кесенесі")

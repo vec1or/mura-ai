@@ -1,12 +1,14 @@
 """Смысловой поиск: multilingual-e5-small + FAISS."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import faiss
 import numpy as np
+import yaml
 
-from app.config import EMBED_MODEL, FAISS_PATH, MIN_SCORE, TOP_K
+from app.config import EMBED_MODEL, FAISS_PATH, GLOSSARY_YAML, MIN_SCORE, TOP_K
 from app.corpus import Chunk, read_chunks
 
 _model = None
@@ -38,6 +40,32 @@ def build_index(chunks: list[Chunk]) -> None:
     faiss.write_index(index, str(FAISS_PATH))
 
 
+_glossary: list[dict] | None = None
+
+
+def _load_glossary() -> list[dict]:
+    global _glossary
+    if _glossary is None:
+        path = GLOSSARY_YAML
+        _glossary = yaml.safe_load(path.read_text(encoding="utf-8"))["terms"] if path.exists() else []
+    return _glossary
+
+
+def expand_query(query: str) -> str:
+    """Переводы ключевых терминов вопроса на другие языки (по началу слова). Пустая строка, если терминов нет."""
+    low = query.lower()
+    words = re.findall(r"\w+", low)
+    out: list[str] = []
+    for term in _load_glossary():
+        forms = [f for lang_forms in term.values() for f in lang_forms]
+        hit = any((" " in f and f in low) or any(w.startswith(f) for w in words) for f in forms)
+        if hit:
+            for lang_forms in term.values():
+                if lang_forms[0] not in out and lang_forms[0] not in low:
+                    out.append(lang_forms[0])
+    return " ".join(out)
+
+
 @dataclass
 class Hit:
     chunk: Chunk
@@ -51,11 +79,22 @@ class Retriever:
 
     def search(self, query: str, lang: str | None = None, topic: str | None = None,
                k: int = TOP_K, min_score: float = MIN_SCORE) -> list[Hit]:
-        q = embed([query], "query")
-        scores, ids = self.index.search(q, min(len(self.chunks), 40))
+        # Двойной поиск: исходный вопрос + вопрос с переводами ключевых терминов (glossary.yaml).
+        # Для каждого фрагмента берём лучшую оценку, поэтому расширение не ухудшает исходные совпадения.
+        texts = [query]
+        extra = expand_query(query)
+        if extra:
+            texts.append(f"{query} ({extra})")
+        qv = embed(texts, "query")
+        n = min(len(self.chunks), 40)
+        scores, ids = self.index.search(qv, n)
+        best: dict[int, float] = {}
+        for row_s, row_i in zip(scores, ids, strict=True):
+            for s, i in zip(row_s, row_i, strict=True):
+                best[int(i)] = max(best.get(int(i), -1.0), float(s))
         cands = []
-        for s, i in zip(scores[0], ids[0], strict=True):
-            c = self.chunks[int(i)]
+        for i, s in best.items():
+            c = self.chunks[i]
             if topic and topic not in c.topics:
                 continue
             # межъязыковое сходство у e5 систематически ниже, поэтому для фрагментов на другом языке порог мягче

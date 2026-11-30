@@ -1,0 +1,23 @@
+# Параллельный набор: один и тот же вопрос на трёх языках.
+# Цель — одинаковое качество поиска на kk/ru/en. Используется: python scripts/eval.py --retrieval --set parallel
+queries:
+  - {id: p1, expect_sources: [unesco_yasawi], kind: fact,
+     kk: "Қожа Ахмет Ясауи кесенесін кім салдырды?", ru: "Кто построил мавзолей Ходжи Ахмеда Ясави?", en: "Who built the Mausoleum of Khoja Ahmed Yasawi?"}
+  - {id: p2, expect_sources: [unesco_yasawi], kind: fact,
+     kk: "Ясауи кесенесінің күмбезі қандай?", ru: "Какой купол у мавзолея Ясави?", en: "What is the dome of the Yasawi mausoleum like?"}
+  - {id: p3, expect_sources: [unesco_yasawi], kind: fact,
+     kk: "Ясауи кесенесі ЮНЕСКО тізіміне қашан енгізілді?", ru: "Когда мавзолей Ясави внесли в список ЮНЕСКО?", en: "When was the Yasawi mausoleum inscribed on the UNESCO list?"}
+  - {id: p4, expect_sources: [unesco_yasawi], kind: fact,
+     kk: "Ясауи кесенесінің биіктігі қандай?", ru: "Какова высота мавзолея Ясави?", en: "How tall is the Yasawi mausoleum?"}
+  - {id: p5, expect_sources: [unesco_yasawi], kind: fact,
+     kk: "Ясауи кесенесі неден салынған?", ru: "Из какого материала построен мавзолей Ясави?", en: "What material is the Yasawi mausoleum built of?"}
+  - {id: p6, expect_sources: [otrar_oasis], kind: fact,
+     kk: "Отырар алқабы қай өзендерден су алды?", ru: "Из каких рек получал воду Отрарский оазис?", en: "Which rivers supplied water to the Otrar oasis?"}
+  - {id: p7, expect_sources: [otrar_oasis], kind: fact,
+     kk: "Құйрықтөбедегі сарайдан не табылды?", ru: "Что нашли во дворце на Куйруктобе?", en: "What was found in the palace at Kuyryktobe?"}
+  - {id: p8, expect_sources: [arystanbab_archaeology, arystanbab_museum], kind: fact,
+     kk: "Арыстанбаб кесенесі қашан қайта салынды?", ru: "Когда перестраивали мавзолей Арыстан Баб?", en: "When was the Arystan Bab mausoleum rebuilt?"}
+  - {id: p9, expect_sources: [arystanbab_museum], kind: legend,
+     kk: "Көк өгіз туралы аңыз не айтады?", ru: "Что говорит легенда о голубом быке?", en: "What does the legend of the blue bull say?"}
+  - {id: p10, expect_sources: [arystanbab_archaeology, arystanbab_museum], kind: fact,
+     kk: "Арыстанбаб Ясауиге кім болған?", ru: "Кем был Арыстан Баб для Ясави?", en: "Who was Arystan Bab to Yasawi?"}
