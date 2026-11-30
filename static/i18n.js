@@ -66,6 +66,11 @@ window.I18N = {
   explore_title: { kk: "Уақыт машинасы: <em>ескерткіштер картасы</em>", ru: "Машина времени: <em>карта наследия</em>", en: "Time machine: <em>heritage map</em>" },
   explore_sub: { kk: "Дәуірді таңдап, ескерткішті басыңыз — Mura AI ол туралы тек оның дереккөзі бойынша айтады.", ru: "Выберите эпоху и нажмите на памятник — Mura AI расскажет о нём только по его источнику.", en: "Pick an era and click a site — Mura AI tells its story only from its own source." },
   era: { kk: "Дәуір", ru: "Эпоха", en: "Era" },
+  era_note: {
+    kk: "🏔 Бұл дәуірде қазіргі шекаралар болмаған — карта тек жер бедерін көрсетеді. Ежелгі мемлекеттердің шекарасын салмаймыз: ол үшін тексерілген дереккөз керек.",
+    ru: "🏔 Современных границ тогда не было — карта показывает только рельеф. Границы древних государств не рисуем: для этого нужен проверенный источник.",
+    en: "🏔 Modern borders didn't exist then — the map shows terrain only. We don't draw ancient state borders without a verified source.",
+  },
   all_eras: { kk: "Барлық дәуір", ru: "Все эпохи", en: "All eras" },
   pick_place: { kk: "Картадан ескерткішті таңдаңыз", ru: "Выберите памятник на карте", en: "Pick a site on the map" },
   tell_me: { kk: "🕌 Mura AI айтып берсін", ru: "🕌 Рассказать по источнику", en: "🕌 Tell me from the source" },

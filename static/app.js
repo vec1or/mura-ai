@@ -166,11 +166,16 @@
   const bindCards = (root) => $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
 
   // ---------------- исследовать: карта ----------------
-  let map = null, layer = null, chosen = null;
+  let map = null, layer = null, chosen = null, baseModern = null, baseAncient = null;
   function initExplore() {
     if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
     map = L.map("map", { scrollWheelZoom: false }).setView([47.5, 67], 4.4);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 12 }).addTo(map);
+    // современная карта — для режима «Все эпохи»; рельеф без границ и подписей — для исторических эпох:
+    // современные границы и города не должны «подсказывать» карту прошлого
+    baseModern = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 12 });
+    baseAncient = L.tileLayer("https://tiles.stadiamaps.com/tiles/stamen_terrain_background/{z}/{x}/{y}{r}.png",
+      { attribution: "© Stadia Maps © Stamen Design © OpenMapTiles © OpenStreetMap contributors", maxZoom: 12 });
+    baseModern.addTo(map);
     layer = L.layerGroup().addTo(map);
     $("#year").oninput = drawPlaces;
     loadPlaces(); loadGame();
@@ -188,6 +193,10 @@
     $$("#eras button").forEach((b) => { const e = ERAS[+b.dataset.i]; b.classList.toggle("on", all ? e.y === null : e.y === y); });
     const shown = st.places.filter((p) => all || !p.period || (p.period[0] <= y && p.period[1] >= y));
     $("#eraLabel").textContent = all ? `${t("all_eras")} · ${shown.length} ${t("sites_shown")}` : `${fmtYear(y)} · ${shown.length} ${t("sites_shown")}`;
+    const want = all ? baseModern : baseAncient, other = all ? baseAncient : baseModern;
+    if (!map.hasLayer(want)) { map.removeLayer(other); want.addTo(map); want.bringToBack(); }
+    $("#map").classList.toggle("ancient", !all);
+    $("#eraNote").classList.toggle("hidden", all);
     layer.clearLayers();
     shown.forEach((p) => {
       const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });
