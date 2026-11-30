@@ -1,0 +1,4798 @@
+# Сгенерировано scripts/fetch_archaeology.py — памятники из каталога Archaeology.kz
+sources:
+- id: arch_124
+  ref: 100
+  topics:
+  - Карагандинская область
+  author: Бейсенов Арман Зияденович, Archaeology.kz
+  title:
+    ru: Кызылкеныш, комплекс памятников
+    kk: Қызылкеніш ескерткіштер кешені
+    en: Kyzylkenysh, a complex of monuments
+  url:
+    ru: https://archaeology.kz/ru/heritages/124-qyzylkenish-eskertkishter-kesheni
+    kk: https://archaeology.kz/heritages/124-qyzylkenish-eskertkishter-kesheni
+    en: https://archaeology.kz/en/heritages/124-qyzylkenish-eskertkishter-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Каркаралинский район
+    period: 2000 до н.э. – 0
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 49.21943334605444
+    lon: 75.8989982942268
+    image: https://archaeology.kz/static/heritages/c8ffe9a587b126f152ed3d89a146b445/ded7005aa16ed13d20178680371674f7.jpg
+- id: arch_159
+  ref: 101
+  topics:
+  - Кызылординская область
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Жетыасар, археологический комплекс
+    kk: Жетіасар археологиялық кешені
+    en: Zhetyasar, an archaeological complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/159-zhetiasar-arheologiyalyq-kesheni
+    kk: https://archaeology.kz/heritages/159-zhetiasar-arheologiyalyq-kesheni
+    en: https://archaeology.kz/en/heritages/159-zhetiasar-arheologiyalyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 300 до н.э. – 900
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 45.19003782415213
+    lon: 63.52783019291251
+    image: https://archaeology.kz/static/heritages/140f6969d5213fd0ece03148e62e461e/f693d8572b42c4adff17bfff430f8558.jpg
+- id: arch_295
+  ref: 102
+  topics:
+  - Восточно-Казахстанская область
+  author: Базарбаева Ғалия Аппазқызы, Archaeology.kz
+  title:
+    ru: Берел, могильник
+    kk: Берел қорымы
+    en: Berel, the barrows
+  url:
+    ru: https://archaeology.kz/ru/heritages/295-berel-qorymy
+    kk: https://archaeology.kz/heritages/295-berel-qorymy
+    en: https://archaeology.kz/en/heritages/295-berel-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Катон-Карагайский район
+    period: 401 до н.э. – 201 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 49.34288
+    lon: 86.366112
+    image: https://archaeology.kz/static/heritages/49182f81e6a13cf5eaa496d51fea6406/1fa882258c476f2ab63079aade8ee318.jpg
+- id: arch_75
+  ref: 103
+  topics:
+  - Атырауская область
+  author: Лошакова Татьяна Николаевна, Archaeology.kz
+  title:
+    ru: Сарайчик (Сарайшык, Сарайджук), городище
+    kk: Сарайшық (Сарайжұқ) қаласы
+    en: Saraichik ( Saraishyk, Saraijuk), ancient settlement
+  url:
+    ru: https://archaeology.kz/ru/heritages/75-saraishyq-saraizhuq-qalasy
+    kk: https://archaeology.kz/heritages/75-saraishyq-saraizhuq-qalasy
+    en: https://archaeology.kz/en/heritages/75-saraishyq-saraizhuq-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Атырауская область, Махамбетский район
+    period: 1201 – 1599
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 47.50248548631778
+    lon: 51.73274561197921
+    image: https://archaeology.kz/static/heritages/d09bf41544a3365a46c9077ebb5e35c3/dc8260ff012c8cafc83e10a83fcc9f55.jpg
+- id: arch_115
+  ref: 104
+  topics:
+  - Карагандинская область
+  author: Бейсенов Арман Зияденович, Archaeology.kz
+  title:
+    ru: Бесоба, комплекс памятников
+    kk: Бесоба ескерткіштер кешені
+    en: Besoba, the complex of monuments
+  url:
+    ru: https://archaeology.kz/ru/heritages/115-besoba-eskertkishter-kesheni
+    kk: https://archaeology.kz/heritages/115-besoba-eskertkishter-kesheni
+    en: https://archaeology.kz/en/heritages/115-besoba-eskertkishter-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Каркаралинский район
+    period: 2000 до н.э. – 2000
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 49.3454700404601
+    lon: 74.48045976177725
+    image: https://archaeology.kz/static/heritages/2b44928ae11fb9384c4cf38708677c48/6f548d7b5755265e984cd0c41cb4ace8.jpg
+- id: arch_82
+  ref: 105
+  topics:
+  - Западно-Казахстанская область
+  author: Сдыков Мұрат Наурызғалиұлы, Archaeology.kz
+  title:
+    ru: Ханская Орда
+    kk: Хан Ордасы
+    en: The Khan's Horde
+  url:
+    ru: https://archaeology.kz/ru/heritages/82-han-ordasy
+    kk: https://archaeology.kz/heritages/82-han-ordasy
+    en: https://archaeology.kz/en/heritages/82-han-ordasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Западно-Казахстанская область, Бокейординский район
+    period: 1801 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Ансамбли и комплексы
+    lat: 48.79391715050203
+    lon: 47.40686305433734
+    image: https://archaeology.kz/static/heritages/9778d5d219c5080b9a6a17bef029331c/4ea9bc7fc40b394d38a1cea4e9173984.jpg
+- id: arch_45
+  ref: 106
+  topics:
+  - Ақтөбе облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Хан моласы, мемориальный комплекс
+    kk: Хан моласы қорымы, мемориадық кешені
+    en: Khan molasy, the memorial complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/45-han-molasy-qorymy-memoriadyq-kesheni
+    kk: https://archaeology.kz/heritages/45-han-molasy-qorymy-memoriadyq-kesheni
+    en: https://archaeology.kz/en/heritages/45-han-molasy-qorymy-memoriadyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Айтекебийский район
+    period: 1750 – 1950
+    category: ''
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 45.1672955978493
+    lon: 77.94431796940938
+    image: https://archaeology.kz/static/heritages/6c8349cc7260ae62e3b1396831a8398f/a7580524fcc3b61014bc2fb02309f1e5.jpg
+- id: arch_306
+  ref: 107
+  topics:
+  - Восточно-Казахстанская область
+  author: Базарбаева Ғалия Аппазқызы, Archaeology.kz
+  title:
+    ru: Шиликты, могильник
+    kk: Шілікті қорымы
+    en: Shilicty
+  url:
+    ru: https://archaeology.kz/ru/heritages/306-shilikti-qorymy
+    kk: https://archaeology.kz/heritages/306-shilikti-qorymy
+    en: https://archaeology.kz/en/heritages/306-shilikti-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Зайсанский район
+    period: 800 до н.э. – 601 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 47.18666509404471
+    lon: 84.53235448503978
+    image: https://archaeology.kz/static/heritages/b2eb7349035754953b57a32e2841bda5/048e414a09e23f1e2471f2ec1adaa6a0.jpg
+- id: arch_182
+  ref: 108
+  topics:
+  - Маңғыстау облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Сисем ата, некрополь
+    kk: Сисем ата қорымы
+    en: Sisem ata, the necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/182-sisem-ata-qorymy
+    kk: https://archaeology.kz/heritages/182-sisem-ata-qorymy
+    en: https://archaeology.kz/en/heritages/182-sisem-ata-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Мангистауский район
+    period: 1250 – 2010
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 44.62112598015827
+    lon: 53.58307156526033
+    image: https://archaeology.kz/static/heritages/4c5bde74a8f110656874902f07378009/4f464229dbddd8da1bc44743e4c4b45b.jpg
+- id: arch_171
+  ref: 109
+  topics:
+  - Кызылординская область
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Сыгнак, городище.
+    kk: Сығанақ қаласы
+    en: Sygnak, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/171-syganaq-qalasy
+    kk: https://archaeology.kz/heritages/171-syganaq-qalasy
+    en: https://archaeology.kz/en/heritages/171-syganaq-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Жанакорганский район
+    period: 1001 – 1500
+    category: Памятники истории и культуры республиканского значения
+    type: Город
+    kind: Памятники археологии
+    lat: 44.15669946869328
+    lon: 66.96045548968837
+    image: https://archaeology.kz/static/heritages/a4a042cf4fd6bfb47701cbc8a1653ada/b4dfdb55f06d5f212ee60ac660212157.jpg
+- id: arch_633
+  ref: 110
+  topics:
+  - Жамбылская область
+  author: Савельева Тамара Владимировна, Archaeology.kz
+  title:
+    ru: Тараз, городище
+    kk: Тараз қаласы
+    en: Taraz, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/633-taraz-qalasy
+    kk: https://archaeology.kz/heritages/633-taraz-qalasy
+    en: https://archaeology.kz/en/heritages/633-taraz-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Город Тараз
+    period: 1 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Городище, Город
+    kind: Памятники археологии
+    lat: 42.89687782069023
+    lon: 71.3944645253705
+    image: https://archaeology.kz/static/heritages/26dd0dbc6e3f4c8043749885523d6a25/4be8aba90a7c5a53d261ab6637bdbe91.jpg
+- id: arch_152
+  ref: 111
+  topics:
+  - Кызылординская область
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Араласар, поселение и мавзолей Кердери-2
+    kk: Араласар қонысы мен Кердері-2 кесенесі
+    en: Aralasar, the settlement and Kerderi-2 mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/152-aralasar-qonysy-men-kerderi-2-kesenesi
+    kk: https://archaeology.kz/heritages/152-aralasar-qonysy-men-kerderi-2-kesenesi
+    en: https://archaeology.kz/en/heritages/152-aralasar-qonysy-men-kerderi-2-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Аральский район
+    period: 1100 – 1400
+    category: ''
+    type: ''
+    kind: Памятники археологии
+    lat: 45.74678806760249
+    lon: 60.2898037479323
+    image: https://archaeology.kz/static/heritages/37a749d808e46495a8da1e5352d03cae/eb64224441932ab41b4c8302bad943b0.jpg
+- id: arch_164
+  ref: 112
+  topics:
+  - Кызылординская область
+  author: Курманкулов Жолдасбек Курманкулович, Archaeology.kz
+  title:
+    ru: Коркыт ата, мемориальный комплекс
+    kk: Қорқыт ата мемориалдық кешені
+    en: Korkyt ata, the memorial complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/164-qorqyt-ata-memorialdyq-kesheni
+    kk: https://archaeology.kz/heritages/164-qorqyt-ata-memorialdyq-kesheni
+    en: https://archaeology.kz/en/heritages/164-qorqyt-ata-memorialdyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 1001 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Ансамбли и комплексы, Сооружения монументального искусства
+    lat: 45.60345312792408
+    lon: 63.93472471193636
+    image: https://archaeology.kz/static/heritages/fa7cdfad1a5aaf8370ebeda47a1ff1c3/a107e78366e9ecd683337fa7c8ba1274.jpg
+- id: arch_85
+  ref: 113
+  topics:
+  - Жамбылская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Акыртас, археологический комплекс
+    kk: Ақыртас археологиялық кешені
+    en: Akyrtas, an archaeological complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/85-aqyrtas-arheologiyalyq-kesheni
+    kk: https://archaeology.kz/heritages/85-aqyrtas-arheologiyalyq-kesheni
+    en: https://archaeology.kz/en/heritages/85-aqyrtas-arheologiyalyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Жамбылский район
+    period: 701 – 900
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.95345435672289
+    lon: 71.80259116955122
+    image: https://archaeology.kz/static/heritages/3ef815416f775098fe977004015c6193/186572114a44afb46d67876e2aab98d2.jpg
+- id: arch_93
+  ref: 114
+  topics:
+  - Жамбылская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Костобе (Джамукат), город
+    kk: Қостөбе (Жамұқат) қаласы
+    en: Kostobe (Jamukat), the city
+  url:
+    ru: https://archaeology.kz/ru/heritages/93-qostobe-zhamuqat-qalasy
+    kk: https://archaeology.kz/heritages/93-qostobe-zhamuqat-qalasy
+    en: https://archaeology.kz/en/heritages/93-qostobe-zhamuqat-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Таласский район
+    period: 501 – 1200
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.98870877952568
+    lon: 71.52291759819767
+    image: https://archaeology.kz/static/heritages/98dce83da57b0395e163467c9dae521b/d7eb84a86a64d1202fac74911b9b3e9e.jpg
+- id: arch_25
+  ref: 115
+  topics:
+  - Акмолинская область
+  author: Семби Марат Қатайұлы, Archaeology.kz
+  title:
+    ru: Мавзолей Ботагай
+    kk: Ботағай кесенесі
+    en: Botagay, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/25-botagai-kesenesi
+    kk: https://archaeology.kz/heritages/25-botagai-kesenesi
+    en: https://archaeology.kz/en/heritages/25-botagai-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Акмолинская область, Коргалжынский район
+    period: 1001 – 1200
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 50.60768
+    lon: 70.047818
+    image: https://archaeology.kz/static/heritages/8e296a067a37563370ded05f5a3bf3ec/3f55f187f843fb29c4ec8964c915ce99.jpg
+- id: arch_158
+  ref: 116
+  topics:
+  - Кызылординская область
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Жент (Дженд, Джан кала, Жанкала)
+    kk: Жент қаласы (Дженд, Жанқала)
+    en: Zhent (Jend, Jan kala, Zhankala)
+  url:
+    ru: https://archaeology.kz/ru/heritages/158-zhent-qalasy-dzhend-zhanqala
+    kk: https://archaeology.kz/heritages/158-zhent-qalasy-dzhend-zhanqala
+    en: https://archaeology.kz/en/heritages/158-zhent-qalasy-dzhend-zhanqala
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Жалагашский район
+    period: 901 – 1400
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 44.55221981547567
+    lon: 64.08928926958511
+    image: https://archaeology.kz/static/heritages/06409663226af2f3114485aa4e0a23b4/a0016842f3e5b6bfd42f46d3debd645c.jpg
+- id: arch_112
+  ref: 117
+  topics:
+  - Карагандинская область
+  author: Касеналин Айбар Ерланович, Archaeology.kz
+  title:
+    ru: Бегазы, могильник
+    kk: Беғазы қорымы
+    en: Begazy, the burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/112-begazy-qorymy
+    kk: https://archaeology.kz/heritages/112-begazy-qorymy
+    en: https://archaeology.kz/en/heritages/112-begazy-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Актогайский район
+    period: 1200 до н.э. – 800 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 48.2674110710757
+    lon: 75.34586109850453
+    image: https://archaeology.kz/static/heritages/7f6ffaa6bb0b408017b62254211691b5/9d5d033163ba72f87b70fd149d6ae787.jpg
+- id: arch_178
+  ref: 118
+  topics:
+  - Маңғыстау облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Бекет ата (Огланды), культово- мемориальный, ландшафтный комплекс
+    kk: Бекет ата (Оғланды) культтік-мемориалдық, ландшафты кешені
+    en: Beket ata (Oglandy), cult memorial, landscape complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/178-beket-ata-oglandy-kulttik-memorialdyq-landshafty-kesheni
+    kk: https://archaeology.kz/heritages/178-beket-ata-oglandy-kulttik-memorialdyq-landshafty-kesheni
+    en: https://archaeology.kz/en/heritages/178-beket-ata-oglandy-kulttik-memorialdyq-landshafty-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Каракиянский район
+    period: 1601 – 1950
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 43.59716451032521
+    lon: 54.06986180448738
+    image: https://archaeology.kz/static/heritages/8f85517967795eeef66c225f7883bdcb/f08415b8e073763eab5bb05ffa774cfa.jpg
+- id: arch_95
+  ref: 119
+  topics:
+  - Жамбылская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Кулжабасы, петроглифы
+    kk: Құлжабасы петроглифтері
+    en: Kulzhabasy, petroglyphs
+  url:
+    ru: https://archaeology.kz/ru/heritages/95-qulzhabasy-petroglifteri
+    kk: https://archaeology.kz/heritages/95-qulzhabasy-petroglifteri
+    en: https://archaeology.kz/en/heritages/95-qulzhabasy-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Кордайский район
+    period: 4000 до н.э. – 0
+    category: ''
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 43.61981491952974
+    lon: 75.07718826568119
+    image: https://archaeology.kz/static/heritages/812b4ba287f5ee0bc9d43bbf5bbe87fb/c550c837f6a82166731ae4471ffd224d.jpg
+- id: arch_61
+  ref: 120
+  topics:
+  - Алматинская область
+  author: Савельева Тамара Владимировна, Archaeology.kz
+  title:
+    ru: Койлык/Каялык, город
+    kk: Қойлық/Каялык қаласы
+    en: Koilyk/Kayalyk, the city
+  url:
+    ru: https://archaeology.kz/ru/heritages/61-qoilyq-kayalyk-qalasy
+    kk: https://archaeology.kz/heritages/61-qoilyq-kayalyk-qalasy
+    en: https://archaeology.kz/en/heritages/61-qoilyq-kayalyk-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Сарканский район
+    period: 1001 – 1299
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 45.66883463949431
+    lon: 80.25256239533878
+    image: https://archaeology.kz/static/heritages/7f39f8317fbdb1988ef4c628eba02591/ed2de8824c1aba62fb56206fca38b85c.jpg
+- id: arch_185
+  ref: 121
+  topics:
+  - Маңғыстау облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Шопан ата, некрополь
+    kk: Шопан ата қорымы
+    en: Shopan ata, the necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/185-shopan-ata-qorymy
+    kk: https://archaeology.kz/heritages/185-shopan-ata-qorymy
+    en: https://archaeology.kz/en/heritages/185-shopan-ata-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Каракиянский район
+    period: 901 – 1999
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Сакральные объекты
+    lat: 43.54906742727657
+    lon: 53.38965901331166
+    image: https://archaeology.kz/static/heritages/eecca5b6365d9607ee5a9d336962c534/b3b5ada78c100ee29e4186c2956750f9.jpg
+- id: arch_78
+  ref: 122
+  topics:
+  - Западно-Казахстанская область
+  author: Бисембаев Арман Ауганович, Archaeology.kz
+  title:
+    ru: Кырык-Оба (Кырыкоба), могильник
+    kk: Қырықоба (Қырық-Оба) қорымы
+    en: Kyryk-Oba (Kyrykoba), the burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/78-qyryqoba-qyryq-oba-qorymy
+    kk: https://archaeology.kz/heritages/78-qyryqoba-qyryq-oba-qorymy
+    en: https://archaeology.kz/en/heritages/78-qyryqoba-qyryq-oba-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Западно-Казахстанская область, Бурлинский район
+    period: 600 до н.э. – 401 до н.э.
+    category: ''
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 51.24675113192556
+    lon: 52.54789417237745
+    image: https://archaeology.kz/static/heritages/35f4a8d465e6e1edc05f3d8ab658c551/657902ba75d2c675dd2d4ab05fdebae1.jpg
+- id: arch_54
+  ref: 123
+  topics:
+  - Алматинская область
+  author: Жұмабекова Гульнара Саиновна, Archaeology.kz
+  title:
+    ru: Иссык, курган
+    kk: Есік обасы
+    en: Issyk, the barrow
+  url:
+    ru: https://archaeology.kz/ru/heritages/54-esik-obasy
+    kk: https://archaeology.kz/heritages/54-esik-obasy
+    en: https://archaeology.kz/en/heritages/54-esik-obasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Енбекшиказахский район
+    period: 600 до н.э. – 401 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 43.39321612649032
+    lon: 77.39301635897208
+    image: https://archaeology.kz/static/heritages/a684eceee76fc522773286a895bc8436/a7c9de8c0e7195012acf8807b07c799f.jpg
+- id: arch_458
+  ref: 124
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Коныр аулие, пещера
+    kk: Қоңыр әулие үңгірі
+    en: Konyr aulie, the cave
+  url:
+    ru: https://archaeology.kz/ru/heritages/458-qonyr-aulie-ungiri
+    kk: https://archaeology.kz/heritages/458-qonyr-aulie-ungiri
+    en: https://archaeology.kz/en/heritages/458-qonyr-aulie-ungiri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Баянаульский район
+    period: '0'
+    category: ''
+    type: Памятник природы
+    kind: Сакральные объекты
+    lat: 50.808647
+    lon: 75.50972
+    image: https://archaeology.kz/static/heritages/d07e70efcfab08731a97e7b91be644de/7bf330b1790f4cbf6972139b6f456db5.jpg
+- id: arch_65
+  ref: 125
+  topics:
+  - Алматинская область
+  author: Савельева Тамара Владимировна, Archaeology.kz
+  title:
+    ru: Городище Талгар/Тальхир
+    kk: Талғар/Талхир қаласы
+    en: Talgar/Talkhir is a blacksmith's town
+  url:
+    ru: https://archaeology.kz/ru/heritages/65-talgar-talhir-qalasy
+    kk: https://archaeology.kz/heritages/65-talgar-talhir-qalasy
+    en: https://archaeology.kz/en/heritages/65-talgar-talhir-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Талгарский район
+    period: 701 – 1299
+    category: Памятники истории и культуры международного значения
+    type: Город
+    kind: Памятники археологии
+    lat: 43.2791783952793
+    lon: 77.22314792293106
+    image: https://archaeology.kz/static/heritages/fc490ca45c00b1249bbe3554a4fdf6fb/d094b8e54688353b9cac2ac092fd309f.jpg
+- id: arch_239
+  ref: 126
+  topics:
+  - Түркістан облысы
+  author: Смагулов Ерболат Акижанович, Archaeology.kz
+  title:
+    ru: Ходжа Ахмед Ясави, мавзолей
+    kk: Қожа Ахмет Ясауи кесенесі
+    en: Khoja Ahmed Yasawi, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/239-qozha-ahmet-yasaui-kesenesi
+    kk: https://archaeology.kz/heritages/239-qozha-ahmet-yasaui-kesenesi
+    en: https://archaeology.kz/en/heritages/239-qozha-ahmet-yasaui-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Туркестан
+    period: 1301 – 1400
+    category: Памятники истории и культуры международного значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.29765931286362
+    lon: 68.27125033887116
+    image: https://archaeology.kz/static/heritages/555d6702c950ecb729a966504af0a635/ea6ba0b152f813fdfea44e261e296903.jpg
+- id: arch_245
+  ref: 127
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Сайрам – сакральный город
+    kk: Сайрам қаласы
+    en: Sairam is a sacred city
+  url:
+    ru: https://archaeology.kz/ru/heritages/245-sairam-qalasy
+    kk: https://archaeology.kz/heritages/245-sairam-qalasy
+    en: https://archaeology.kz/en/heritages/245-sairam-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Город
+    kind: Памятники археологии
+    lat: 42.29142834485722
+    lon: 69.73421495431013
+    image: https://archaeology.kz/static/heritages/0266e33d3f546cb5436a10798e657d97/079cc557274a489f63642fc77a518904.jpg
+- id: arch_80
+  ref: 128
+  topics:
+  - Западно-Казахстанская область
+  author: Лукпанова Яна Амангельдиевна, Archaeology.kz
+  title:
+    ru: Таксай, археологический комплекс
+    kk: Тақсай археологиялық кешені
+    en: Taksai, the archeological complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/80-taqsai-arheologiyalyq-kesheni
+    kk: https://archaeology.kz/heritages/80-taqsai-arheologiyalyq-kesheni
+    en: https://archaeology.kz/en/heritages/80-taqsai-arheologiyalyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Западно-Казахстанская область, Теректинский район
+    period: 600 – 401
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 51.26487801388123
+    lon: 52.31819561848256
+    image: https://archaeology.kz/static/heritages/f033ab37c30201f73f142449d037028d/9d724f80f3de76117c638f14ded983fb.jpg
+- id: arch_22
+  ref: 129
+  topics:
+  - Город Астана
+  author: Касеналин Айбар Ерланович, Archaeology.kz
+  title:
+    ru: Городище и некрополь Бозок
+    kk: Бозоқ қаласы мен қорымы
+    en: Ancient city and necropolis Bozok
+  url:
+    ru: https://archaeology.kz/ru/heritages/22-bozoq-qalasy-men-qorymy
+    kk: https://archaeology.kz/heritages/22-bozoq-qalasy-men-qorymy
+    en: https://archaeology.kz/en/heritages/22-bozoq-qalasy-men-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Город Астана, Есильский район
+    period: 700 – 1599
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 51.14480745893211
+    lon: 71.27058327158886
+    image: https://archaeology.kz/static/heritages/b6d767d2f8ed5d21a44b0e5886680cb9/05d33db3ac9d67b927ac6840cd0dbe31.jpg
+- id: arch_251
+  ref: 130
+  topics:
+  - Түркістан облысы
+  author: Нұрханов Бақытжан Өмірханұлы, Archaeology.kz
+  title:
+    ru: Туркестан, сакральный город
+    kk: Түркістан киелі қаласы
+    en: Turkestan is a sacred city
+  url:
+    ru: https://archaeology.kz/ru/heritages/251-turkistan-kieli-qalasy
+    kk: https://archaeology.kz/heritages/251-turkistan-kieli-qalasy
+    en: https://archaeology.kz/en/heritages/251-turkistan-kieli-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Туркестан
+    period: 450 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Город
+    kind: Памятники археологии
+    lat: 43.293376
+    lon: 68.270652
+    image: https://archaeology.kz/static/heritages/19f3cd308f1455b3fa09a282e0d496f4/5c9c3746a5597ab043eac688a5b34915.jpg
+- id: arch_157
+  ref: 131
+  topics:
+  - Кызылординская область
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Жанкент, городище
+    kk: Жанкент қаласы
+    en: Zhankent, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/157-zhankent-qalasy
+    kk: https://archaeology.kz/heritages/157-zhankent-qalasy
+    en: https://archaeology.kz/en/heritages/157-zhankent-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Казалинский район
+    period: 801 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 45.612129433516
+    lon: 61.92300318310055
+    image: https://archaeology.kz/static/heritages/6c4b761a28b734fe93831e3fb400ce87/eba4586df0628082a28fcc0695aa191d.jpg
+- id: arch_66
+  ref: 132
+  topics:
+  - Алматинская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Танбалы/Тамгалы, петроглифы
+    kk: Таңбалы/Тамғалы петроглифтері
+    en: Tamgaly, petroglyphs
+  url:
+    ru: https://archaeology.kz/ru/heritages/66-tanbaly-tamgaly-petroglifteri
+    kk: https://archaeology.kz/heritages/66-tanbaly-tamgaly-petroglifteri
+    en: https://archaeology.kz/en/heritages/66-tanbaly-tamgaly-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Жамбылский район
+    period: 1500 до н.э. – 1200
+    category: Памятники истории и культуры международного значения
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 43.80675212122346
+    lon: 75.53895589655369
+    image: https://archaeology.kz/static/heritages/3295c76acbf4caaed33c36b1b5fc2cb1/e23283ab6e67fe371ada89d8c359a179.jpg
+- id: arch_257
+  ref: 133
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Акколь–Жайылма, историко-культурный регион
+    kk: Ақкөл-Жайылма тарихи-мәдени аймағы
+    en: Akkol-Zhaiylma, a historical and cultural region
+  url:
+    ru: https://archaeology.kz/ru/heritages/257-aqkol-zhaiylma-tarihi-madeni-aimagy
+    kk: https://archaeology.kz/heritages/257-aqkol-zhaiylma-tarihi-madeni-aimagy
+    en: https://archaeology.kz/en/heritages/257-aqkol-zhaiylma-tarihi-madeni-aimagy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Екибастузский район
+    period: '0'
+    category: ''
+    type: ''
+    kind: ''
+    lat: 52.314572
+    lon: 75.070175
+    image: https://archaeology.kz/static/heritages/d96409bf894217686ba124d7356686c9/74ec397d33e766b05c4b3742e36996bb.jpg
+- id: arch_282
+  ref: 134
+  topics:
+  - Восточно-Казахстанская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Аблайкит, комплекс
+    kk: Абылайкит кешені
+    en: Ablaikit
+  url:
+    ru: https://archaeology.kz/ru/heritages/282-abylaikit-kesheni
+    kk: https://archaeology.kz/heritages/282-abylaikit-kesheni
+    en: https://archaeology.kz/en/heritages/282-abylaikit-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Уланский район
+    period: 1601 – 1700
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 49.45644898967308
+    lon: 82.57092928318892
+    image: https://archaeology.kz/static/heritages/6a9aeddfc689c1d0e3b9ccc3ab651bc5/8363da0429d5e11032736147f6a9b9ba.jpg
+- id: arch_76
+  ref: 135
+  topics:
+  - Западно-Казахстанская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Жайык, городище
+    kk: Жайық қаласы
+    en: Zhaiyk, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/76-zhaiyq-qalasy
+    kk: https://archaeology.kz/heritages/76-zhaiyq-qalasy
+    en: https://archaeology.kz/en/heritages/76-zhaiyq-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Западно-Казахстанская область
+    period: 1201 – 1499
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 51.11795097947481
+    lon: 51.29845831638595
+    image: https://archaeology.kz/static/heritages/fbd7939d674997cdb4692d34de8633c4/91349fbd59a805eac290ec0beb6e1e8a.jpg
+- id: arch_173
+  ref: 136
+  topics:
+  - Кызылординская область
+  author: Курманкулов Жолдасбек Курманкулович, Archaeology.kz
+  title:
+    ru: Чирик Рабат, городище
+    kk: Шірікрабат қалашығы
+    en: Chiric Rabat, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/173-shirikrabat-qalashygy
+    kk: https://archaeology.kz/heritages/173-shirikrabat-qalashygy
+    en: https://archaeology.kz/en/heritages/173-shirikrabat-qalashygy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 500 до н.э. – 101 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 44.08758907747644
+    lon: 62.91374582567486
+    image: https://archaeology.kz/static/heritages/f7e6c85504ce6e82442c770f7c8606f0/36c77a417599bdb42c8531c092127e37.jpg
+- id: arch_30
+  ref: 137
+  topics:
+  - Ақтөбе облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Абат-Байтак, некрополь.
+    kk: Абат-Байтақ қорымы
+    en: Abat-Baitak,the necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/30-abat-baitaq-qorymy
+    kk: https://archaeology.kz/heritages/30-abat-baitaq-qorymy
+    en: https://archaeology.kz/en/heritages/30-abat-baitaq-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Хобдинский район
+    period: 1301 – 1950
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 50.09537795207833
+    lon: 55.90786255782171
+    image: https://archaeology.kz/static/heritages/34173cb38f07f89ddbebc2ac9128303f/0fc3f9f2068c374072063971a7c5861f.jpg
+- id: arch_51
+  ref: 138
+  topics:
+  - Алматинская область
+  author: Жұмабекова Гульнара Саиновна, Archaeology.kz
+  title:
+    ru: Бесшатыр, могильник
+    kk: Бесшатыр қорымы
+    en: Besshatyr, burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/51-besshatyr-qorymy
+    kk: https://archaeology.kz/heritages/51-besshatyr-qorymy
+    en: https://archaeology.kz/en/heritages/51-besshatyr-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Кербулакский район
+    period: 600 до н.э. – 401 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 43.9233778435898
+    lon: 78.20963579300445
+    image: https://archaeology.kz/static/heritages/2838023a778dfaecdc212708f721b788/45bd8fb22343dd4661ed88045bcaafd5.jpg
+- id: arch_98
+  ref: 139
+  topics:
+  - Жамбылская область
+  author: Савельева Тамара Владимировна, Archaeology.kz
+  title:
+    ru: Орнек, городище
+    kk: Өрнек қаласы
+    en: Ornek, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/98-ornek-qalasy
+    kk: https://archaeology.kz/heritages/98-ornek-qalasy
+    en: https://archaeology.kz/en/heritages/98-ornek-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Район имени Т. Рыскулова
+    period: 701 – 1300
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.89426
+    lon: 72.147761
+    image: https://archaeology.kz/static/heritages/ed3d2c21991e3bef5e069713af9fa6ca/c194e9e77820936685e8fae28a10fc88.jpg
+- id: arch_103
+  ref: 140
+  topics:
+  - Карагандинская область
+  author: Касеналин Айбар Ерланович, Archaeology.kz
+  title:
+    ru: «Курган 37 воинов», погребальнопоминальный комплекс
+    kk: «37 жауынгер қорымы» ғұрыптық жерлеу кешені
+    en: «The barrow of 37 warriors,» a funeral and memorial complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/103-37-zhauynger-qorymy-guryptyq-zherleu-kesheni
+    kk: https://archaeology.kz/heritages/103-37-zhauynger-qorymy-guryptyq-zherleu-kesheni
+    en: https://archaeology.kz/en/heritages/103-37-zhauynger-qorymy-guryptyq-zherleu-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Актогайский район
+    period: '0'
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 48.430072
+    lon: 74.459767
+    image: https://archaeology.kz/static/heritages/6974ce5ac660610b44d9b9fed0ff9548/473fbe0919e24bd5ad8221519add6690.jpg
+- id: arch_218
+  ref: 141
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Абдель-Азиз-Баб, мавзолей
+    kk: Әбділ Әзіз баб кесенесі
+    en: Abdel-Aziz-Bab, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/218-abdil-aziz-bab-kesenesi
+    kk: https://archaeology.kz/heritages/218-abdil-aziz-bab-kesenesi
+    en: https://archaeology.kz/en/heritages/218-abdil-aziz-bab-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1301 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.30553667304876
+    lon: 69.75782589467103
+    image: https://archaeology.kz/static/heritages/e96ed478dab8595a7dbda4cbcbee168f/078ba1180a12e63b695d635371d04546.jpg
+- id: arch_303
+  ref: 142
+  topics:
+  - Восточно-Казахстанская область
+  author: Базарбаева Ғалия Аппазқызы, Archaeology.kz
+  title:
+    ru: Майемер
+    kk: Майемер кешені
+    en: Mayemer
+  url:
+    ru: https://archaeology.kz/ru/heritages/303-maiemer-kesheni
+    kk: https://archaeology.kz/heritages/303-maiemer-kesheni
+    en: https://archaeology.kz/en/heritages/303-maiemer-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Катон-Карагайский район
+    period: 850 до н.э. – 501 до н.э.
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 49.185036
+    lon: 85.000857
+    image: https://archaeology.kz/static/heritages/11b9842e0a271ff252c1903e7132cd68/160df821728d06fce26e8f232d721b23.jpg
+- id: arch_250
+  ref: 143
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Турбат, сакральный комплекс
+    kk: Тұрбат, киелі кешені
+    en: Turbat, a sacral complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/250-turbat-kieli-kesheni
+    kk: https://archaeology.kz/heritages/250-turbat-kieli-kesheni
+    en: https://archaeology.kz/en/heritages/250-turbat-kieli-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Казыгуртский район
+    period: 1350 – 1900
+    category: ''
+    type: Комплекс
+    kind: Ансамбли и комплексы
+    lat: 41.75339942812981
+    lon: 69.59074972891649
+    image: https://archaeology.kz/static/heritages/6c9882bbac1c7093bd25041881277658/dc82d42c160d8000a2ac155db599cc09.jpg
+- id: arch_156
+  ref: 144
+  topics:
+  - Кызылординская область
+  author: Утубаев Жанболат Райымқұлұлы, Archaeology.kz
+  title:
+    ru: Баланды-2, храмовое сооружение
+    kk: Бұланды-2 ғибадатханасы
+    en: Balandy 2, the temple structure
+  url:
+    ru: https://archaeology.kz/ru/heritages/156-bulandy-2-gibadathanasy
+    kk: https://archaeology.kz/heritages/156-bulandy-2-gibadathanasy
+    en: https://archaeology.kz/en/heritages/156-bulandy-2-gibadathanasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 500 до н.э. – 300 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Храм
+    kind: Памятники археологии
+    lat: 44.16312039869111
+    lon: 63.39094094133693
+    image: https://archaeology.kz/static/heritages/1c9ac0159c94d8d0cbedc973445af2da/8efda96499ca1d3a24bc22fce21bd56c.jpg
+- id: arch_28
+  ref: 145
+  topics:
+  - Акмолинская область
+  author: Сатенова Марал Ратаевна, Archaeology.kz
+  title:
+    ru: Науан Хазрет (Наурызбай Таласов) мечеть
+    kk: Науан Хазірет (Наурызбай Таласов) мешіті
+    en: Nauan Khazret (Nauryzbai Talasov) mosque
+  url:
+    ru: https://archaeology.kz/ru/heritages/28-nauan-haziret-nauryzbai-talasov-meshiti
+    kk: https://archaeology.kz/heritages/28-nauan-haziret-nauryzbai-talasov-meshiti
+    en: https://archaeology.kz/en/heritages/28-nauan-haziret-nauryzbai-talasov-meshiti
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Акмолинская область, Город Кокшетау
+    period: 1850 – 0
+    category: ''
+    type: Мечеть
+    kind: Памятники градостроительства и архитектуры
+    lat: 53.29410505786561
+    lon: 69.38330136979127
+    image: https://archaeology.kz/static/heritages/33e75ff09dd601bbe69f351039152189/5d4ac0fc4d208a662cce95b11d354152.jpg
+- id: arch_228
+  ref: 146
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Ибрагим ата, мавзолей
+    kk: Ибраһим ата кесенесі
+    en: Ibrahim ata, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/228-ibrahim-ata-kesenesi
+    kk: https://archaeology.kz/heritages/228-ibrahim-ata-kesenesi
+    en: https://archaeology.kz/en/heritages/228-ibrahim-ata-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1150 – 1750
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.31908174292558
+    lon: 69.78202878303038
+    image: https://archaeology.kz/static/heritages/74db120f0a8e5646ef5a30154e9f6deb/0730dc6fc10d04ed98373db07acdf045.jpg
+- id: arch_109
+  ref: 147
+  topics:
+  - Карагандинская область
+  author: Бейсенов Арман Зияденович, Archaeology.kz
+  title:
+    ru: Атасу, комплекс памятников.
+    kk: Атасу ескерткіштер кешені
+  url:
+    ru: https://archaeology.kz/ru/heritages/109-atasu-eskertkishter-kesheni
+    kk: https://archaeology.kz/heritages/109-atasu-eskertkishter-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Шетский район
+    period: 1400 до н.э. – 1001 до н.э.
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 47.800556
+    lon: 72.066
+    image: https://archaeology.kz/static/heritages/2723d092b63885e0d7c260cc007e8b9d/a37eea89c2270dd4bce08c8f1d262604.jpg
+- id: arch_283
+  ref: 148
+  topics:
+  - Восточно-Казахстанская область
+  author: Оралбай Ерден Қуанышбекұлы, Archaeology.kz
+  title:
+    ru: Акбауыр, грот
+    kk: Ақбауыр үңгірі
+    en: Akbauyr, the grotto
+  url:
+    ru: https://archaeology.kz/ru/heritages/283-aqbauyr-ungiri
+    kk: https://archaeology.kz/heritages/283-aqbauyr-ungiri
+    en: https://archaeology.kz/en/heritages/283-aqbauyr-ungiri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Уланский район
+    period: 3000 до н.э. – 1001 до н.э.
+    category: ''
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 49.68958722232437
+    lon: 82.68747516075052
+    image: https://archaeology.kz/static/heritages/0f49c89d1e7298bb9930789c8ed59d48/bb24eed598ef4658b435e01e22730c7f.jpg
+- id: arch_220
+  ref: 149
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Баба ата, мечеть-мавзолей
+    kk: Баб Ата мешіт-кесенесі
+    en: Baba Ata, the mosque-mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/220-bab-ata-meshit-kesenesi
+    kk: https://archaeology.kz/heritages/220-bab-ata-meshit-kesenesi
+    en: https://archaeology.kz/en/heritages/220-bab-ata-meshit-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сузакский район
+    period: 1850 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры, Сооружения монументального искусства
+    lat: 43.59055247423471
+    lon: 69.33885306771329
+    image: https://archaeology.kz/static/heritages/ec8ce6abb3e952a85b8551ba726a1227/a9d374816ee0b9cb0dd0b44aefcebeb7.jpg
+- id: arch_122
+  ref: 150
+  topics:
+  - Карагандинская область
+  author: Бейсенов Арман Зияденович, Archaeology.kz
+  title:
+    ru: Караменде бий, мавзолей
+    kk: Қараменде би кесенесі
+    en: Karamende bi, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/122-qaramende-bi-kesenesi
+    kk: https://archaeology.kz/heritages/122-qaramende-bi-kesenesi
+    en: https://archaeology.kz/en/heritages/122-qaramende-bi-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Актогайский район
+    period: 1250 – 1300
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 48.370976
+    lon: 74.966461
+    image: https://archaeology.kz/static/heritages/a0a080f42e6f13b3a2df133f073095dd/d2504adf5b72bc8f68b61df0c5ce7c25.jpg
+- id: arch_108
+  ref: 151
+  topics:
+  - Карагандинская область
+  author: Ахатов Ғазиз Аманжолұлы, Archaeology.kz
+  title:
+    ru: Алаша хан, мавзолей
+    kk: Алаша хан кесенесі
+    en: Alasha Khan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/108-alasha-han-kesenesi
+    kk: https://archaeology.kz/heritages/108-alasha-han-kesenesi
+    en: https://archaeology.kz/en/heritages/108-alasha-han-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Улытауский район
+    period: 901 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 48.367394
+    lon: 67.842928
+    image: https://archaeology.kz/static/heritages/a3c65c2974270fd093ee8a9bf8ae7d0b/5eae9ea954b07704b3113d7a56738097.jpg
+- id: arch_70
+  ref: 152
+  topics:
+  - Атырауская область
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Алтын, некрополь
+    kk: Алтын қорымы
+    en: Altyn, the necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/70-altyn-qorymy
+    kk: https://archaeology.kz/heritages/70-altyn-qorymy
+    en: https://archaeology.kz/en/heritages/70-altyn-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Атырауская область, Махамбетский район
+    period: 1801 – 1999
+    category: ''
+    type: Некрополь
+    kind: Памятники градостроительства и архитектуры
+    lat: 47.6547285026255
+    lon: 51.68946049173466
+    image: https://archaeology.kz/static/heritages/7cbbc409ec990f19c78c75bd1e06f215/efc4c5182b2c474c0775b98a151b90e2.jpg
+- id: arch_86
+  ref: 153
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Аспара, городище
+    kk: Аспара қаласы
+    en: Aspara, a medieval hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/86-aspara-qalasy
+    kk: https://archaeology.kz/heritages/86-aspara-qalasy
+    en: https://archaeology.kz/en/heritages/86-aspara-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Меркенский район
+    period: 401 – 1500
+    category: ''
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.84530806605611
+    lon: 73.47205635895892
+    image: https://archaeology.kz/static/heritages/93db85ed909c13838ff95ccfa94cebd9/d176a0c0394ee8c84d9faea2bee56466.jpg
+- id: arch_242
+  ref: 154
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Хызыр-Пайгамбар, мечеть и минарет
+    kk: Қызыр пайғамбар мешіті мен мұнарасы
+    en: Khyzyr-Paigambar, a mosque and a minaret
+  url:
+    ru: https://archaeology.kz/ru/heritages/242-qyzyr-paigambar-meshiti-men-munarasy
+    kk: https://archaeology.kz/heritages/242-qyzyr-paigambar-meshiti-men-munarasy
+    en: https://archaeology.kz/en/heritages/242-qyzyr-paigambar-meshiti-men-munarasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1701 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Сооружения монументального искусства
+    lat: 42.29877783404735
+    lon: 69.76160848732869
+    image: https://archaeology.kz/static/heritages/e4a6222cdb5b34375400904f03d8e6a5/29fe36ab51946faa10867d6061d17638.jpg
+- id: arch_441
+  ref: 155
+  topics:
+  - Алматинская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Хантенгри/Хан-Тенгри
+    kk: Хан Тәңірі
+    en: Hantengri/Khan-Tengri
+  url:
+    ru: https://archaeology.kz/ru/heritages/441-han-taniri
+    kk: https://archaeology.kz/heritages/441-han-taniri
+    en: https://archaeology.kz/en/heritages/441-han-taniri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область
+    period: '0'
+    category: ''
+    type: Памятник природы
+    kind: Сакральные объекты
+    lat: 42.21112094017519
+    lon: 80.17422823378433
+    image: https://archaeology.kz/static/heritages/15d4e891d784977cacbfcbb00c48f133/235311b814bdd68289f573c85d0a8f2c.jpg
+- id: arch_232
+  ref: 156
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Ходжа-Талиг, мавзолей
+    kk: Қажы Талиға кесенесі
+    en: Khoja-Talig, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/232-qazhy-taliga-kesenesi
+    kk: https://archaeology.kz/heritages/232-qazhy-taliga-kesenesi
+    en: https://archaeology.kz/en/heritages/232-qazhy-taliga-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1850 – 1900
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.18203124061557
+    lon: 69.46096635582165
+    image: https://archaeology.kz/static/heritages/be83ab3ecd0db773eb2dc1b0a17836a1/3433744a3f192b8d3ebd8ce9a9242b35.jpg
+- id: arch_107
+  ref: 157
+  topics:
+  - Карагандинская область
+  author: Бейсенов Арман Зияденович, Archaeology.kz
+  title:
+    ru: Аксу-Аюлы-2, памятник археологии
+    kk: Ақсу-Аюлы-2 археологиялық ескерткіші
+    en: Aksu-Ayuly-2, an archaeological monument
+  url:
+    ru: https://archaeology.kz/ru/heritages/107-aqsu-ayuly-2-arheologiyalyq-eskertkishi
+    kk: https://archaeology.kz/heritages/107-aqsu-ayuly-2-arheologiyalyq-eskertkishi
+    en: https://archaeology.kz/en/heritages/107-aqsu-ayuly-2-arheologiyalyq-eskertkishi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Шетский район
+    period: 1100 до н.э. – 1000 до н.э.
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 48.79045
+    lon: 73.664008
+    image: https://archaeology.kz/static/heritages/a97da629b098b75c294dffdc3e463904/b0e3fa902b5b7e635f72f2d5f9b044fe.jpg
+- id: arch_118
+  ref: 158
+  topics:
+  - Карагандинская область
+  author: Байтілеу Дархан Айтжанұлы, Archaeology.kz
+  title:
+    ru: Булантинская битва, исторический ландшафт
+    kk: Бұланты шайқасы, тарихи ландшафт
+    en: The Battle of Bulanty, the historic landscape
+  url:
+    ru: https://archaeology.kz/ru/heritages/118-bulanty-shaiqasy-tarihi-landshaft
+    kk: https://archaeology.kz/heritages/118-bulanty-shaiqasy-tarihi-landshaft
+    en: https://archaeology.kz/en/heritages/118-bulanty-shaiqasy-tarihi-landshaft
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Улытауский район
+    period: '1727'
+    category: ''
+    type: Исторический ландшафт
+    kind: ''
+    lat: 47.706361
+    lon: 65.917819
+    image: https://archaeology.kz/static/heritages/5ef059938ba799aaa845e1c2e8a762bd/71ac6880018af003e0ecaa63c00ba810.jpg
+- id: arch_139
+  ref: 159
+  topics:
+  - Костанайская Область
+  author: Базарбаева Ғалия Аппазқызы, Archaeology.kz
+  title:
+    ru: Алексеевский культурный комплекс
+    kk: Алексеев культтік кешені
+    en: Alexeyev cultural complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/139-alekseev-kulttik-kesheni
+    kk: https://archaeology.kz/heritages/139-alekseev-kulttik-kesheni
+    en: https://archaeology.kz/en/heritages/139-alekseev-kulttik-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Костанайская Область, город Рудный
+    period: 2000 до н.э. – 1001 до н.э.
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 52.95970684583709
+    lon: 63.15587658884436
+    image: https://archaeology.kz/static/heritages/e00da03b685a0dd18fb6a08af0923de0/e652f43db118285d3795fa2e5f350d2b.jpg
+- id: arch_238
+  ref: 160
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Карашаш ана, мавзолей
+    kk: Қарашаш ана кесенесі
+    en: Karashash ana, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/238-qarashash-ana-kesenesi
+    kk: https://archaeology.kz/heritages/238-qarashash-ana-kesenesi
+    en: https://archaeology.kz/en/heritages/238-qarashash-ana-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1150 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.29945752374068
+    lon: 69.75772964810723
+    image: https://archaeology.kz/static/heritages/ac1dd209cbcc5e5d1c6e28598e8cbbe8/a49231dbae7ac9888c4e4247e4d612af.jpg
+- id: arch_300
+  ref: 161
+  topics:
+  - Восточно-Казахстанская область
+  author: Хасенова Бахыт Молдашевна, Archaeology.kz
+  title:
+    ru: Каракаба, могильник
+    kk: Қарақаба қорымы
+    en: Karakaba, the burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/300-qaraqaba-qorymy
+    kk: https://archaeology.kz/heritages/300-qaraqaba-qorymy
+    en: https://archaeology.kz/en/heritages/300-qaraqaba-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Катон-Карагайский район
+    period: 701 – 900
+    category: ''
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 49.070495
+    lon: 86.06601
+    image: https://archaeology.kz/static/heritages/94f6d7e04a4d452035300f18b984988c/b5adf227124a1948f91f61d77d9bd6fa.jpg
+- id: arch_184
+  ref: 162
+  topics:
+  - Маңғыстау облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Шакпак ата, культово-мемориальный, ландшафтный комплекс
+    kk: Шақпақ ата культтік-мемориалдық, ландшафты кешені
+    en: Shakpak ata, a cult-memorial, landscape complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/184-shaqpaq-ata-kulttik-memorialdyq-landshafty-kesheni
+    kk: https://archaeology.kz/heritages/184-shaqpaq-ata-kulttik-memorialdyq-landshafty-kesheni
+    en: https://archaeology.kz/en/heritages/184-shaqpaq-ata-kulttik-memorialdyq-landshafty-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Тупкараганский район
+    period: 1101 – 1950
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 44.43441563920318
+    lon: 51.13626122121395
+    image: https://archaeology.kz/static/heritages/6cdd60ea0045eb7a6ec44c54d29ed402/b837d8c815a73859aaaac609f1a045f3.jpg
+- id: arch_94
+  ref: 163
+  topics:
+  - Жамбылская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Кулан, город
+    kk: Құлан қаласы
+    en: Kulan, the city
+  url:
+    ru: https://archaeology.kz/ru/heritages/94-qulan-qalasy
+    kk: https://archaeology.kz/heritages/94-qulan-qalasy
+    en: https://archaeology.kz/en/heritages/94-qulan-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Район имени Т. Рыскулова
+    period: 501 – 1300
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.92223973106235
+    lon: 72.7366473695506
+    image: https://archaeology.kz/static/heritages/f4b9ec30ad9f68f89b29639786cb62ef/f2a5794d204bfb7bd76bc33cbef30125.jpg
+- id: arch_83
+  ref: 164
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Айша-Биби, мавзолей
+    kk: Айша бибі кесенесі
+    en: Aisha-Bibi, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/83-aisha-bibi-kesenesi
+    kk: https://archaeology.kz/heritages/83-aisha-bibi-kesenesi
+    en: https://archaeology.kz/en/heritages/83-aisha-bibi-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Жамбылский район
+    period: 1101 – 1200
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сакральные объекты
+    lat: 42.88849
+    lon: 71.097317
+    image: https://archaeology.kz/static/heritages/fe9fc289c3ff0af142b6d3bead98a923/5ba61a26fdeca268651e12cc96f2b77a.jpg
+- id: arch_88
+  ref: 165
+  topics:
+  - Жамбылская область
+  author: Сатенова Марал Ратаевна, Archaeology.kz
+  title:
+    ru: Байзак батыр, мавзолей
+    kk: Байзақ батыр кесенесі
+    en: Baizak Batyr, the mausoleu
+  url:
+    ru: https://archaeology.kz/ru/heritages/88-baizaq-batyr-kesenesi
+    kk: https://archaeology.kz/heritages/88-baizaq-batyr-kesenesi
+    en: https://archaeology.kz/en/heritages/88-baizaq-batyr-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Байзакский район
+    period: 1850 – 1900
+    category: ''
+    type: Мавзолей
+    kind: Сакральные объекты
+    lat: 43.0504401892195
+    lon: 71.55340316038463
+    image: https://archaeology.kz/static/heritages/2a38a4a9316c49e5a833517c45d31070/e0d32c2d85be743742768609a09dcebc.jpg
+- id: arch_358
+  ref: 166
+  topics:
+  - Карагандинская область
+  author: Садвокасова Закиш Тулехановна, Archaeology.kz
+  title:
+    ru: Бухар жырау, мавзолей.
+    kk: Бұқар жырау кесенесі
+    en: Bukhar zhyrau, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/358-buqar-zhyrau-kesenesi
+    kk: https://archaeology.kz/heritages/358-buqar-zhyrau-kesenesi
+    en: https://archaeology.kz/en/heritages/358-buqar-zhyrau-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Бухар-Жырауский район
+    period: 1781 – 1993
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 50.41760455670079
+    lon: 74.86218763211163
+    image: https://archaeology.kz/static/heritages/aa942ab2bfa6ebda4840e7360ce6e7ef/257f3de53f51d26a2667886f5d812a7e.jpg
+- id: arch_71
+  ref: 167
+  topics:
+  - Атырауская область
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Алып ана, некрополь
+    kk: Алып ана қорымы
+    en: Alyp ana, necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/71-alyp-ana-qorymy
+    kk: https://archaeology.kz/heritages/71-alyp-ana-qorymy
+    en: https://archaeology.kz/en/heritages/71-alyp-ana-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Атырауская область, Кзылкогинский район
+    period: 1301 – 1600
+    category: ''
+    type: Некрополь
+    kind: Памятники градостроительства и архитектуры
+    lat: 48.17029103940846
+    lon: 54.95802928299258
+    image: https://archaeology.kz/static/heritages/e2c420d928d4bf8ce0ff2ec19b371514/7cbcaed9b733e0558506de7f2cc573a4.jpg
+- id: arch_35
+  ref: 168
+  topics:
+  - Ақтөбе облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Есет-Дарибай, мемориальный комплекс
+    kk: Есет-Дәрібай мемориалдық кешені
+    en: Eset - Daribay, a memorial complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/35-eset-daribai-memorialdyq-kesheni
+    kk: https://archaeology.kz/heritages/35-eset-daribai-memorialdyq-kesheni
+    en: https://archaeology.kz/en/heritages/35-eset-daribai-memorialdyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Шалкарский район
+    period: 1850 – 2022
+    category: ''
+    type: Комплекс
+    kind: Ансамбли и комплексы
+    lat: 47.33358311664554
+    lon: 59.13807895034851
+    image: https://archaeology.kz/static/heritages/1c383cd30b7c298ab50293adfecb7b18/072f08fcde005681c25cf1cb135823e8.jpg
+- id: arch_371
+  ref: 169
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Жанкожа батыр, мавзолей
+    kk: Жанқожа батыр кесенесі
+    en: Zhankozha Batyr, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/371-zhanqozha-batyr-kesenesi
+    kk: https://archaeology.kz/heritages/371-zhanqozha-batyr-kesenesi
+    en: https://archaeology.kz/en/heritages/371-zhanqozha-batyr-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Казалинский район
+    period: '1992'
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 45.81194712979512
+    lon: 62.12778173168572
+    image: https://archaeology.kz/static/heritages/41f1f19176d383480afa65d325c06ed0/4123cf512c79ed80251dc0c0c844d50d.jpg
+- id: arch_274
+  ref: 170
+  topics:
+  - Северо-Казахстанская область
+  author: Маликова Сауле Зейнуллиновна, Archaeology.kz
+  title:
+    ru: Дом Абылай хана
+    kk: Абылай ханның үйі
+    en: Abylai Khan, the house
+  url:
+    ru: https://archaeology.kz/ru/heritages/274-abylai-hannyn-uii
+    kk: https://archaeology.kz/heritages/274-abylai-hannyn-uii
+    en: https://archaeology.kz/en/heritages/274-abylai-hannyn-uii
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Северо-Казахстанская область, город Петропавловск
+    period: 1750 – 2006
+    category: Памятники истории и культуры республиканского значения
+    type: Дом
+    kind: Памятники градостроительства и архитектуры
+    lat: 54.8738085399524
+    lon: 69.117199572216
+    image: https://archaeology.kz/static/heritages/d947bf06a885db0d477d707121934ff8/e4115f81cdd45eea8b4d62553912eee7.jpg
+- id: arch_249
+  ref: 171
+  topics:
+  - Түркістан облысы
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Сузак, городище
+    kk: Созақ қалашығы
+    en: Suzak, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/249-sozaq-qalashygy
+    kk: https://archaeology.kz/heritages/249-sozaq-qalashygy
+    en: https://archaeology.kz/en/heritages/249-sozaq-qalashygy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сузакский район
+    period: 901 – 1800
+    category: ''
+    type: Городище
+    kind: Памятники археологии
+    lat: 44.14143794306901
+    lon: 68.46353517034939
+    image: https://archaeology.kz/static/heritages/077e29b11be80ab57e1a2ecabb7da330/d99d9cec70c365b86121770e481193bf.jpg
+- id: arch_391
+  ref: 172
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Казыкурт гора
+    kk: Қазығұрт  тауы
+    en: Kazykurt mountain
+  url:
+    ru: https://archaeology.kz/ru/heritages/391-qazygurt-tauy
+    kk: https://archaeology.kz/heritages/391-qazygurt-tauy
+    en: https://archaeology.kz/en/heritages/391-qazygurt-tauy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Казыгуртский район
+    period: '0'
+    category: ''
+    type: ''
+    kind: Сакральные объекты
+    lat: 42.06508394166848
+    lon: 69.65383490019806
+    image: https://archaeology.kz/static/heritages/5a4b25aaed25c2ee1b74de72dc03c14e/4aa9e919a70d7c91f35d8131e2afaa97.jpg
+- id: arch_170
+  ref: 173
+  topics:
+  - Кызылординская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Сауыскандык, петроглифы
+    kk: Сауысқандық петроглифтері
+    en: Sauyskandyk, the petroglyphs
+  url:
+    ru: https://archaeology.kz/ru/heritages/170-sauysqandyq-petroglifteri
+    kk: https://archaeology.kz/heritages/170-sauysqandyq-petroglifteri
+    en: https://archaeology.kz/en/heritages/170-sauysqandyq-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Шиелийский район
+    period: 2300 до н.э. – 1200
+    category: Памятники истории и культуры республиканского значения
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 44.136943
+    lon: 67.467068
+    image: https://archaeology.kz/static/heritages/149e9677a5989fd342ae44213df68868/0bc9f77b5dfb50e3e9ba46d58a6b04d9.jpg
+- id: arch_101
+  ref: 174
+  topics:
+  - Жамбылская область
+  author: Чулакова Найля Пангереевна, Archaeology.kz
+  title:
+    ru: Тектурмас, мавзолей
+    kk: Тектұрмас кесенесі
+    en: Tekturmas, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/101-tekturmas-kesenesi
+    kk: https://archaeology.kz/heritages/101-tekturmas-kesenesi
+    en: https://archaeology.kz/en/heritages/101-tekturmas-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Таласский район
+    period: 901 – 1400
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 42.87738326347945
+    lon: 71.418036754206
+    image: https://archaeology.kz/static/heritages/38b3eff8baf56627478ec76a704e9b52/c76a70a12047cb6e911077cb11ab67d4.jpg
+- id: arch_53
+  ref: 175
+  topics:
+  - Город Алматы
+  author: Archaeology.kz
+  title:
+    ru: Вознесенский кафедральный собор
+    kk: Вознесенск кафедралы соборы
+    en: Ascension Cathedral
+  url:
+    ru: https://archaeology.kz/ru/heritages/53-voznesensk-kafedraly-sobory
+    kk: https://archaeology.kz/heritages/53-voznesensk-kafedraly-sobory
+    en: https://archaeology.kz/en/heritages/53-voznesensk-kafedraly-sobory
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Город Алматы, Медеуский район
+    period: 1884 – 2002
+    category: Памятники истории и культуры республиканского значения
+    type: Собор
+    kind: Памятники градостроительства и архитектуры
+    lat: 43.25883193320173
+    lon: 76.95291694317045
+    image: https://archaeology.kz/static/heritages/d82c8d1619ad8176d665453cfb2e55f0/5c22cdbb29ae92bd04e2d7e60f55c56d.jpg
+- id: arch_233
+  ref: 176
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Кази Байзави, мавзолей
+    kk: Қази Байзаби кесенесі
+    en: Kazi Baizawi, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/233-qazi-baizabi-kesenesi
+    kk: https://archaeology.kz/heritages/233-qazi-baizabi-kesenesi
+    en: https://archaeology.kz/en/heritages/233-qazi-baizabi-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сайрамский район
+    period: 1750 – 1850
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.281945
+    lon: 69.75812
+    image: https://archaeology.kz/static/heritages/e165421110ba03099a1c0393373c5b43/4c4263ae368eccadc748a14d7cee47f6.jpg
+- id: arch_60
+  ref: 177
+  topics:
+  - Алматинская область
+  author: Савельева Тамара Владимировна, Archaeology.kz
+  title:
+    ru: Карамерген, городище
+    kk: Қарамерген қаласы
+    en: Karamergen, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/60-qaramergen-qalasy
+    kk: https://archaeology.kz/heritages/60-qaramergen-qalasy
+    en: https://archaeology.kz/en/heritages/60-qaramergen-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Балхашский район
+    period: 801 – 1300
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 46.25449684082042
+    lon: 75.62594143055263
+    image: https://archaeology.kz/static/heritages/072b030ba126b2f4b2374f342be9ed44/3851b59c74c02e6f84bf71c9c0a31c05.jpg
+- id: arch_281
+  ref: 178
+  topics:
+  - Северо-Казахстанская область
+  author: Маликова Сауле Зейнуллиновна, Archaeology.kz
+  title:
+    ru: Сырымбет, усадьба Уалихановых (Валихановых)
+    kk: Сырымбет – Уәлихановтардың үй- жайы
+    en: Syrymbet, the Ualihanovs' (Valikhanovs') estate
+  url:
+    ru: https://archaeology.kz/ru/heritages/281-syrymbet-ualihanovtardyn-ui-zhaiy
+    kk: https://archaeology.kz/heritages/281-syrymbet-ualihanovtardyn-ui-zhaiy
+    en: https://archaeology.kz/en/heritages/281-syrymbet-ualihanovtardyn-ui-zhaiy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Северо-Казахстанская область, Айыртауский район
+    period: '1824'
+    category: Памятники истории и культуры республиканского значения
+    type: Дом
+    kind: Сооружения монументального искусства
+    lat: 53.446862
+    lon: 68.002709
+    image: https://archaeology.kz/static/heritages/e3796ae838835da0b6f6ea37bcf8bcb7/5b081f91cae189f686de8c806b12cdd0.jpg
+- id: arch_297
+  ref: 179
+  topics:
+  - Восточно-Казахстанская область
+  author: Оралбай Ерден Қуанышбекұлы, Archaeology.kz
+  title:
+    ru: Елеке Сазы, комплекс курганов
+    kk: Елеке сазы қорымы
+    en: Eleke Sazy, a complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/297-eleke-sazy-qorymy
+    kk: https://archaeology.kz/heritages/297-eleke-sazy-qorymy
+    en: https://archaeology.kz/en/heritages/297-eleke-sazy-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Тарбагатайский район
+    period: 700 до н.э. – 1100
+    category: ''
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 47.330059
+    lon: 82.136226
+    image: https://archaeology.kz/static/heritages/9fd81843ad7f202f26c1a174c7357585/bfe932a8dee898746d9ebc31dac8ae79.jpg
+- id: arch_47
+  ref: 180
+  topics:
+  - Алматинская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Актерек, петроглифы археологическом ландшафте
+    kk: Ақтерек археологиялық ландшафтысының петроглифтері
+    en: The Aqterek, the petroglyphs in the archaeological landscape
+  url:
+    ru: https://archaeology.kz/ru/heritages/47-aqterek-arheologiyalyq-landshaftysynyn-petroglifteri
+    kk: https://archaeology.kz/heritages/47-aqterek-arheologiyalyq-landshaftysynyn-petroglifteri
+    en: https://archaeology.kz/en/heritages/47-aqterek-arheologiyalyq-landshaftysynyn-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Жамбылский район
+    period: 800 до н.э. – 1400
+    category: Памятники истории и культуры местного значения
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 43.24291209901535
+    lon: 75.4409760306573
+    image: https://archaeology.kz/static/heritages/67c6a1e7ce56d3d6fa748ab6d9af3fd7/654ff2b34552a4e5dd1e5db753283e01.jpg
+- id: arch_59
+  ref: 181
+  topics:
+  - Алматинская область
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Кайшы/Кайши, археологический ландшафт
+    kk: Қайшы археологиялық ландшафты
+    en: Kaishy/Kaishi, archaeological landscape
+  url:
+    ru: https://archaeology.kz/ru/heritages/59-qaishy-arheologiyalyq-landshafty
+    kk: https://archaeology.kz/heritages/59-qaishy-arheologiyalyq-landshafty
+    en: https://archaeology.kz/en/heritages/59-qaishy-arheologiyalyq-landshafty
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Панфиловский район
+    period: 1500 до н.э. – 1800
+    category: ''
+    type: Археологический ландшафт
+    kind: Памятники археологии
+    lat: 44.27267026083616
+    lon: 79.38992797686836
+    image: https://archaeology.kz/static/heritages/093f65e080a295f8076b1c5722a46aa2/20ac8cc0ca624958ca3f225b86ba8244.jpg
+- id: arch_163
+  ref: 182
+  topics:
+  - Кызылординская область
+  author: Касенова Асемгуль Дауреновна, Archaeology.kz
+  title:
+    ru: Корасан ата, мавзолей
+    kk: Қорасан ата кесенесі
+    en: Korasan ata, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/163-qorasan-ata-kesenesi
+    kk: https://archaeology.kz/heritages/163-qorasan-ata-kesenesi
+    en: https://archaeology.kz/en/heritages/163-qorasan-ata-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Жанакорганский район
+    period: 1850 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.75934739338394
+    lon: 66.91298517227408
+    image: https://archaeology.kz/static/heritages/0777d5c17d4066b82ab86dff8a46af6f/7205a1eacb833393cecb358ce27f2712.jpg
+- id: arch_55
+  ref: 183
+  topics:
+  - Алматинская область
+  author: Горячев Александр Анатольевич, Archaeology.kz
+  title:
+    ru: Ешкиолмес, петроглифы
+    kk: Ешкіөлмес петроглифтері
+    en: Eshkiolmes, petroglyphs
+  url:
+    ru: https://archaeology.kz/ru/heritages/55-eshkiolmes-petroglifteri
+    kk: https://archaeology.kz/heritages/55-eshkiolmes-petroglifteri
+    en: https://archaeology.kz/en/heritages/55-eshkiolmes-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Ескельдинский район
+    period: 3300 до н.э. – 1400
+    category: ''
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 44.87681000611831
+    lon: 78.47772356392124
+    image: https://archaeology.kz/static/heritages/b53b3a3d6ab90ce0268229151c9bde11/b751147b846cd52bf4ab37c05c783c49.jpg
+- id: arch_229
+  ref: 184
+  topics:
+  - Түркістан облысы
+  author: Смағұлов Ерболат Әкежанұлы, Archaeology.kz
+  title:
+    ru: Культобе, городище
+    kk: Күлтөбе қаласы
+    en: Kultobe, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/229-kultobe-qalasy
+    kk: https://archaeology.kz/heritages/229-kultobe-qalasy
+    en: https://archaeology.kz/en/heritages/229-kultobe-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Туркестан
+    period: 1 – 1500
+    category: Памятники истории и культуры республиканского значения
+    type: Город
+    kind: Памятники археологии
+    lat: 43.29342355105947
+    lon: 68.27086598305058
+    image: https://archaeology.kz/static/heritages/57aeee35c98205091e18d1140e9f38cf/0fed8ae93c3410b62c9e9a51d1d1b88c.jpg
+- id: arch_172
+  ref: 185
+  topics:
+  - Кызылординская область
+  author: Курманкулов Жолдасбек Курманкулович, Archaeology.kz
+  title:
+    ru: Тагискен, могильник
+    kk: Түгіскен қорымы
+    en: Tagisken, the burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/172-tugisken-qorymy
+    kk: https://archaeology.kz/heritages/172-tugisken-qorymy
+    en: https://archaeology.kz/en/heritages/172-tugisken-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 1100 до н.э. – 401 до н.э.
+    category: ''
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 44.63305
+    lon: 64.14315
+    image: https://archaeology.kz/static/heritages/1ff8a7b5dc7a7d1f0ed65aaa29c04b1e/5ee0c53b4204b9f8d6cda5bf72ac5d7e.jpg
+- id: arch_90
+  ref: 186
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Дауыдбек Шамансур, мавзолей
+    kk: Дәуітбек Шамансұр кесенесі
+    en: Dauydbek Shamansur, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/90-dauitbek-shamansur-kesenesi
+    kk: https://archaeology.kz/heritages/90-dauitbek-shamansur-kesenesi
+    en: https://archaeology.kz/en/heritages/90-dauitbek-shamansur-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Город Тараз
+    period: 1201 – 1300
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры, Сооружения монументального искусства
+    lat: 42.8991
+    lon: 71.386342
+    image: https://archaeology.kz/static/heritages/8613985ec49eb8f757ae6439e879bb2a/68b954253c40e2abadb4d72eb0bc657e.jpg
+- id: arch_91
+  ref: 187
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Жайсан, святилище
+    kk: Жайсан ғибадатханасы
+    en: Zhaisan, the sanctuary
+  url:
+    ru: https://archaeology.kz/ru/heritages/91-zhaisan-gibadathanasy
+    kk: https://archaeology.kz/heritages/91-zhaisan-gibadathanasy
+    en: https://archaeology.kz/en/heritages/91-zhaisan-gibadathanasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Шуский район
+    period: 701 – 1100
+    category: ''
+    type: Храм
+    kind: Памятники археологии
+    lat: 43.6177390335303
+    lon: 74.0101045558196
+    image: https://archaeology.kz/static/heritages/54229abfcfa5649e7003b83dd4755294/e1cbc87836a7c2b6a0b5ae9877273bf5.jpg
+- id: arch_180
+  ref: 188
+  topics:
+  - Маңғыстау облысы
+  author: Воякин Дмитрий Алексеевич, Archaeology.kz
+  title:
+    ru: Кызылкала, городище
+    kk: Қызылқала қаласы
+    en: Kyzylkala, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/180-qyzylqala-qalasy
+    kk: https://archaeology.kz/heritages/180-qyzylqala-qalasy
+    en: https://archaeology.kz/en/heritages/180-qyzylqala-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Мангистауский район
+    period: 901 – 1200
+    category: ''
+    type: Городище
+    kind: Памятники археологии
+    lat: 44.25507176999262
+    lon: 51.98928554077124
+    image: https://archaeology.kz/static/heritages/045117b0e0a11a242b9765e79cbf113f/45ee45a2ca768567e066ca4153c6b64f.jpg
+- id: arch_227
+  ref: 189
+  topics:
+  - Түркістан облысы
+  author: Тұяқбаев Марат Қымызұлы, Archaeology.kz
+  title:
+    ru: Жунус ата, мавзолей
+    kk: Жүніс ата кесенесі
+    en: Zhunus ata, the mausoleum.
+  url:
+    ru: https://archaeology.kz/ru/heritages/227-zhunis-ata-kesenesi
+    kk: https://archaeology.kz/heritages/227-zhunis-ata-kesenesi
+    en: https://archaeology.kz/en/heritages/227-zhunis-ata-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы
+    period: 1701 – 1900
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.17791936811722
+    lon: 68.53477460948803
+    image: https://archaeology.kz/static/heritages/705f2172834666788607efbfca35afb3/08a829a258216f0cc27469cbf7816689.jpg
+- id: arch_56
+  ref: 190
+  topics:
+  - Алматинская область
+  author: Archaeology.kz
+  title:
+    ru: Жаркент, мечеть
+    kk: Жаркент мешіті
+    en: Zharkent, the mosque
+  url:
+    ru: https://archaeology.kz/ru/heritages/56-zharkent-meshiti
+    kk: https://archaeology.kz/heritages/56-zharkent-meshiti
+    en: https://archaeology.kz/en/heritages/56-zharkent-meshiti
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Панфиловский район
+    period: 1892 – 1895
+    category: Памятники истории и культуры республиканского значения
+    type: Мечеть
+    kind: Памятники градостроительства и архитектуры
+    lat: 44.16307683274491
+    lon: 80.00032168306905
+    image: https://archaeology.kz/static/heritages/9f61408e3afb633e50cdf1b20de6f466/1240fccb51d7124547a130d3313b722d.jpg
+- id: arch_269
+  ref: 191
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Исабек ишан, мавзолей
+    kk: Исабек ишан кесенесі
+    en: Isabek Ishaan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/269-isabek-ishan-kesenesi
+    kk: https://archaeology.kz/heritages/269-isabek-ishan-kesenesi
+    en: https://archaeology.kz/en/heritages/269-isabek-ishan-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Екибастузский район
+    period: 1871 – 1900
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 52.25639
+    lon: 74.926071
+    image: https://archaeology.kz/static/heritages/06138bc5af6023646ede0e1f7c1eac75/c752185ca5c3cd46e4e16fb7f2e795e1.jpg
+- id: arch_390
+  ref: 192
+  topics:
+  - Түркістан облысы
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Ишан-Базар, мечеть
+    kk: Ишанбазар мешіті
+    en: Ishaan Bazar, the mosque
+  url:
+    ru: https://archaeology.kz/ru/heritages/390-ishanbazar-meshiti
+    kk: https://archaeology.kz/heritages/390-ishanbazar-meshiti
+    en: https://archaeology.kz/en/heritages/390-ishanbazar-meshiti
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Ордабасинский район
+    period: 1886 – 1916
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.59668021640374
+    lon: 69.50035006769241
+    image: https://archaeology.kz/static/heritages/a01a0380ca3c61428c26a231f0e49a09/c6fbe17f504560f23fc4793346f73b60.jpg
+- id: arch_187
+  ref: 193
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Аппак ишан – комплекс мечети- медресе
+    kk: Аппақ ишан мешіт-медресе кешені
+    en: Appak Ishaan is a mosque-madrassa complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/187-appaq-ishan-meshit-medrese-kesheni
+    kk: https://archaeology.kz/heritages/187-appaq-ishan-meshit-medrese-kesheni
+    en: https://archaeology.kz/en/heritages/187-appaq-ishan-meshit-medrese-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Байдибекский район
+    period: 1850 – 1950
+    category: Памятники истории и культуры республиканского значения
+    type: Комплекс
+    kind: Сооружения монументального искусства
+    lat: 43.02495954889617
+    lon: 69.37285494733626
+    image: https://archaeology.kz/static/heritages/31fefc0e570cb3860f2a6d4b38c6490d/9117def694c04145fea3be38c85a0de9.jpg
+- id: arch_87
+  ref: 194
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Бабаджа-Хатун, мавзолей
+    kk: Бабажы қатын кесенесі
+    en: Babaja-Khatun, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/87-babazhy-qatyn-kesenesi
+    kk: https://archaeology.kz/heritages/87-babazhy-qatyn-kesenesi
+    en: https://archaeology.kz/en/heritages/87-babazhy-qatyn-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Жамбылский район
+    period: 901 – 0
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 42.83408162414622
+    lon: 71.21037532536923
+    image: https://archaeology.kz/static/heritages/c7e1249ffc03eb9ded908c236bd1996d/eb53718312fc59a91535009718ed2eab.jpg
+- id: arch_96
+  ref: 195
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Мерке, святилище
+    kk: Меркі ғибадатханасы
+    en: Merke, the sanctuary
+  url:
+    ru: https://archaeology.kz/ru/heritages/96-merki-gibadathanasy
+    kk: https://archaeology.kz/heritages/96-merki-gibadathanasy
+    en: https://archaeology.kz/en/heritages/96-merki-gibadathanasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Меркенский район
+    period: 601 – 900
+    category: Памятники истории и культуры республиканского значения
+    type: Храм
+    kind: Памятники археологии
+    lat: 42.677303
+    lon: 73.221239
+    image: https://archaeology.kz/static/heritages/26657d5ff9020d2abefe558796b99584/bfc53bb00fb7250f9f419729987c186b.jpg
+- id: arch_92
+  ref: 196
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Карахан, мавзолей
+    kk: Қарахан кесенесі
+    en: Karahan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/92-qarahan-kesenesi
+    kk: https://archaeology.kz/heritages/92-qarahan-kesenesi
+    en: https://archaeology.kz/en/heritages/92-qarahan-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Город Тараз
+    period: 1001 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.89880647649069
+    lon: 71.38494726769876
+    image: https://archaeology.kz/static/heritages/92cc227532d17e56e07902b254dfad10/0fdb46ffcf47bf02478259321879f4d8.jpg
+- id: arch_36
+  ref: 197
+  topics:
+  - Ақтөбе облысы
+  author: Бисембаев Арман Ауганович, Archaeology.kz
+  title:
+    ru: Жолкут, археологический комплекс
+    kk: Жолқұт археологиялық кешені
+    en: Zholkut, an archaeological complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/36-zholqut-arheologiyalyq-kesheni
+    kk: https://archaeology.kz/heritages/36-zholqut-arheologiyalyq-kesheni
+    en: https://archaeology.kz/en/heritages/36-zholqut-arheologiyalyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Айтекебийский район
+    period: 101 до н.э. – 400 до н.э.
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 48.99376144617617
+    lon: 59.7384182695619
+    image: https://archaeology.kz/static/heritages/19ca14e7ea6328a42e0eb13d585e4c22/9e96425b26d2cfeadc6d02930f365059.jpg
+- id: arch_457
+  ref: 198
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Калмаккырган, гора
+    kk: Қалмаққырған тауы
+    en: Kalmakkyrgan, the mountain
+  url:
+    ru: https://archaeology.kz/ru/heritages/457-qalmaqqyrgan-tauy
+    kk: https://archaeology.kz/heritages/457-qalmaqqyrgan-tauy
+    en: https://archaeology.kz/en/heritages/457-qalmaqqyrgan-tauy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Майский район
+    period: 1201 – 1300
+    category: ''
+    type: Исторический ландшафт, Памятник природы
+    kind: Сакральные объекты
+    lat: 50.749877
+    lon: 76.72382
+    image: https://archaeology.kz/static/heritages/42998cf32d552343bc8e460416382dca/3abd4415ea8dca407dae2affd2492385.jpg
+- id: arch_254
+  ref: 199
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Исмаил ата, мавзолей
+    kk: Ысмайыл ата кесенесі
+    en: Ismail ata, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/254-ysmaiyl-ata-kesenesi
+    kk: https://archaeology.kz/heritages/254-ysmaiyl-ata-kesenesi
+    en: https://archaeology.kz/en/heritages/254-ysmaiyl-ata-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Казыгуртский район
+    period: 1450 – 1850
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 41.75852773353876
+    lon: 69.59131167137801
+    image: https://archaeology.kz/static/heritages/c52f1bd66cc19d05628bd8bf27af3ad6/23709ae6e402e0e71987d5437de22656.jpg
+- id: arch_89
+  ref: 200
+  topics:
+  - Жамбылская область
+  author: Крупко Игорь Владимирович, Archaeology.kz
+  title:
+    ru: Берккара, могильник
+    kk: Берікқара қорымы
+    en: Berkkara, the burial ground
+  url:
+    ru: https://archaeology.kz/ru/heritages/89-berikqara-qorymy
+    kk: https://archaeology.kz/heritages/89-berikqara-qorymy
+    en: https://archaeology.kz/en/heritages/89-berikqara-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Жуалынский район
+    period: 200 до н.э. – 301
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 42.672114
+    lon: 70.716847
+    image: https://archaeology.kz/static/heritages/7647966b7343c29048673252e490f736/68fd2080269830be863435d3b25af79b.jpg
+- id: arch_32
+  ref: 201
+  topics:
+  - Ақтөбе облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Ащы-айрык, культово-жилищный комплекс
+    kk: Ащыайрық культтік-тұрғын үй кешені
+    en: Aschy-Airyk, the cult-housing complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/32-ashyairyq-kulttik-turgyn-ui-kesheni
+    kk: https://archaeology.kz/heritages/32-ashyairyq-kulttik-turgyn-ui-kesheni
+    en: https://archaeology.kz/en/heritages/32-ashyairyq-kulttik-turgyn-ui-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Байганинский район
+    period: 1800 – 1950
+    category: ''
+    type: Комплекс
+    kind: Ансамбли и комплексы
+    lat: 46.41029528201793
+    lon: 56.74718444758049
+    image: https://archaeology.kz/static/heritages/6364d3f0f495b6ab9dcf8d3b5c6e0b01/917d356ab702ba2f8e8aedf6c5ac895b.jpg
+- id: arch_33
+  ref: 202
+  topics:
+  - Ақтөбе облысы
+  author: Ажигали Серик Ескендирулы, Archaeology.kz
+  title:
+    ru: Даумшар, некрополь
+    kk: Дәуімшар қорымы
+    en: Daumshar necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/33-dauimshar-qorymy
+    kk: https://archaeology.kz/heritages/33-dauimshar-qorymy
+    en: https://archaeology.kz/en/heritages/33-dauimshar-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Байганинский район
+    period: 1750 – 1950
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Памятники археологии
+    lat: 47.68082221210456
+    lon: 56.0563762138346
+    image: https://archaeology.kz/static/heritages/182be0c5cdcd5072bb1864cdee4d3d6e/7f510c8520b12a9bd98cd1455edbb7cc.jpg
+- id: arch_67
+  ref: 203
+  topics:
+  - Алматинская область
+  author: Горячев Александр Анатольевич, Archaeology.kz
+  title:
+    ru: Тамгалы-Тас
+    kk: Таңбалы-Тас
+    en: Tamgaly-Tas.
+  url:
+    ru: https://archaeology.kz/ru/heritages/67-tanbaly-tas
+    kk: https://archaeology.kz/heritages/67-tanbaly-tas
+    en: https://archaeology.kz/en/heritages/67-tanbaly-tas
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Қазақстанның
+    киелі орындарының географиясы: Табиғат, археология, этнография және діни сәулет
+    өнері нысандарының тізілімі / Жалпы редакциясын басқарған ҚР ҰҒА ак'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область
+    period: 1677 – 0
+    category: ''
+    type: ''
+    kind: Сооружения монументального искусства
+    lat: 44.0613383508816
+    lon: 76.99615887216565
+    image: https://archaeology.kz/static/heritages/735b90b4568125ed6c3f678819b6e058/ff2759df58c631fca91924b247965e8d.jpg
+- id: arch_451
+  ref: 204
+  topics:
+  - Түркістан облысы
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Акмечеть (Акмолда), пещера
+    kk: Ақмешіт (Ақмолда) үңгірі
+    en: Akmeshit, the cave
+  url:
+    ru: https://archaeology.kz/ru/heritages/451-aqmeshit-aqmolda-ungiri
+    kk: https://archaeology.kz/heritages/451-aqmeshit-aqmolda-ungiri
+    en: https://archaeology.kz/en/heritages/451-aqmeshit-aqmolda-ungiri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Байдибекский район
+    period: '0'
+    category: ''
+    type: Памятник природы
+    kind: Сакральные объекты
+    lat: 43.00630765022069
+    lon: 69.70417381002912
+    image: https://archaeology.kz/static/heritages/941e1aaaba585b952b62c14a3a175a61/98c53456508aa4002dd500345a3735e1.jpg
+- id: arch_166
+  ref: 205
+  topics:
+  - Кызылординская область
+  author: Тажекеев Әзілхан Әуезханұлы, Archaeology.kz
+  title:
+    ru: Марал ишан, мавзолей
+    kk: Марал ишан кесенесі
+    en: Maral Ishaan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/166-maral-ishan-kesenesi
+    kk: https://archaeology.kz/heritages/166-maral-ishan-kesenesi
+    en: https://archaeology.kz/en/heritages/166-maral-ishan-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Кармакшинский район
+    period: 1801 – 1900
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 45.51772962887126
+    lon: 64.27391408741188
+    image: https://archaeology.kz/static/heritages/7e7757b1e12abcb736ab9a754ffb617a/df84718287cf54ed1de382d6840f1a10.jpg
+- id: arch_151
+  ref: 206
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Айкожа, мавзолей
+    kk: Айқожа кесенесі
+    en: Aikozha, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/151-aiqozha-kesenesi
+    kk: https://archaeology.kz/heritages/151-aiqozha-kesenesi
+    en: https://archaeology.kz/en/heritages/151-aiqozha-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Жанакорганский район
+    period: 1801 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.51652663614862
+    lon: 67.54827153840263
+    image: https://archaeology.kz/static/heritages/a8f15eda80c50adb0e71943adc8015cf/28309db59ac4a46e269faa45dee2f228.jpg
+- id: arch_304
+  ref: 207
+  topics:
+  - Восточно-Казахстанская область
+  author: Оралбай Ерден Қуанышбекұлы, Archaeology.kz
+  title:
+    ru: Сарыколь – памятник эпохи древних тюрков
+    kk: Сарыкөл көне түркі кешені
+    en: Sarykol is a monument of the ancient Turkic period
+  url:
+    ru: https://archaeology.kz/ru/heritages/304-sarykol-kone-turki-kesheni
+    kk: https://archaeology.kz/heritages/304-sarykol-kone-turki-kesheni
+    en: https://archaeology.kz/en/heritages/304-sarykol-kone-turki-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Абайский район
+    period: 501 – 800
+    category: ''
+    type: Комплекс
+    kind: Памятники археологии
+    lat: 48.697403
+    lon: 78.943304
+    image: https://archaeology.kz/static/heritages/37bc2f75bf1bcfe8450a1a41c200364c/ecdf2639e60ff5845fa252baf728f0d9.jpg
+- id: arch_186
+  ref: 208
+  topics:
+  - Түркістан облысы
+  author: Железняков Борис Анатольевич, Archaeology.kz
+  title:
+    ru: Аксумбе (Акбикеш), караульная башня
+    kk: Ақсүмбе (Ақбикеш) қарауыл мұнарасы
+    en: Aksumbe (Akbikesh), the guard tower
+  url:
+    ru: https://archaeology.kz/ru/heritages/186-aqsumbe-aqbikesh-qarauyl-munarasy
+    kk: https://archaeology.kz/heritages/186-aqsumbe-aqbikesh-qarauyl-munarasy
+    en: https://archaeology.kz/en/heritages/186-aqsumbe-aqbikesh-qarauyl-munarasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сузакский район
+    period: 901 – 1250
+    category: Памятники истории и культуры республиканского значения
+    type: Башня
+    kind: Сооружения монументального искусства
+    lat: 44.45096515871239
+    lon: 67.55037736176496
+    image: https://archaeology.kz/static/heritages/9872ed9fc22fc182d371c3e9ed316094/70db6f628f5e34a78b55ea9e8a955bad.jpg
+- id: arch_299
+  ref: 209
+  topics:
+  - Восточно-Казахстанская область
+  author: Оралбай Ерден Қуанышбекұлы, Archaeology.kz
+  title:
+    ru: Памятники Кокентау
+    kk: Көкентау ескерткіштері
+    en: Kokentau
+  url:
+    ru: https://archaeology.kz/ru/heritages/299-kokentau-eskertkishteri
+    kk: https://archaeology.kz/heritages/299-kokentau-eskertkishteri
+    en: https://archaeology.kz/en/heritages/299-kokentau-eskertkishteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область
+    period: 2100 до н.э. – 1801 до н.э.
+    category: ''
+    type: Поселение, Петроглиф, Комплекс
+    kind: Памятники археологии
+    lat: 49.8684707628043
+    lon: 79.59546953010741
+    image: https://archaeology.kz/static/heritages/ef0d3930a7b6c95bd2b32ed45989c61f/b9e7f2ba0dffb36887e146545efaee26.jpg
+- id: arch_37
+  ref: 210
+  topics:
+  - Ақтөбе облысы
+  author: Бекназаров Рахым Ағыбайұлы, Archaeology.kz
+  title:
+    ru: Карасакал, некрополь
+    kk: Қарасақал қорымы
+    en: Karasakal, necropolis
+  url:
+    ru: https://archaeology.kz/ru/heritages/37-qarasaqal-qorymy
+    kk: https://archaeology.kz/heritages/37-qarasaqal-qorymy
+    en: https://archaeology.kz/en/heritages/37-qarasaqal-qorymy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Байганинский район
+    period: 1601 – 1700
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь
+    kind: Ансамбли и комплексы
+    lat: 47.55252532273406
+    lon: 55.87052877639828
+    image: https://archaeology.kz/static/heritages/a5bfc9e07964f8dddeb95fc584cd965d/3825a9660c249d1b33f711a204d8701b.jpg
+- id: arch_225
+  ref: 211
+  topics:
+  - Түркістан облысы
+  author: Сатенова Марал Ратаевна, Archaeology.kz
+  title:
+    ru: Домалак ана, мавзолей
+    kk: Домалақ ана кесенесі
+    en: Domalak ana, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/225-domalaq-ana-kesenesi
+    kk: https://archaeology.kz/heritages/225-domalaq-ana-kesenesi
+    en: https://archaeology.kz/en/heritages/225-domalaq-ana-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Байдибекский район
+    period: 1456 – 1996
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.87504415307689
+    lon: 69.67018069310006
+    image: https://archaeology.kz/static/heritages/d1c38a09acc34845c6be3a127a5aacaf/c2946ebff8c43282e9ed6472914c0e21.jpg
+- id: arch_273
+  ref: 212
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Тугел батыр, стела
+    kk: Түгел батыр құлпытасы
+    en: Tugel Batyr, the stele
+  url:
+    ru: https://archaeology.kz/ru/heritages/273-tugel-batyr-qulpytasy
+    kk: https://archaeology.kz/heritages/273-tugel-batyr-qulpytasy
+    en: https://archaeology.kz/en/heritages/273-tugel-batyr-qulpytasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Иртышский район
+    period: 1750 – 2003
+    category: ''
+    type: Стела
+    kind: Сакральные объекты
+    lat: 52.973914
+    lon: 73.612836
+    image: https://archaeology.kz/static/heritages/4734ba6f3de83d861c3176a6273cac6d/b21fcf59963496535d44255118ed9611.jpg
+- id: arch_155
+  ref: 213
+  topics:
+  - Кызылординская область
+  author: Тажекеев Әзілхан Әуезханұлы, Archaeology.kz
+  title:
+    ru: Бегим ана, башня
+    kk: Бегім ана мұнарасы
+    en: Begim ana, the tower
+  url:
+    ru: https://archaeology.kz/ru/heritages/155-begim-ana-munarasy
+    kk: https://archaeology.kz/heritages/155-begim-ana-munarasy
+    en: https://archaeology.kz/en/heritages/155-begim-ana-munarasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Аральский район
+    period: 901 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Башня
+    kind: Сооружения монументального искусства
+    lat: 45.75907068219228
+    lon: 61.2295530677601
+    image: https://archaeology.kz/static/heritages/2a79ea27c279e471f4d180b08d62b00a/ba327a147c37202f60dd67e25d31801d.jpg
+- id: arch_445
+  ref: 214
+  topics:
+  - Улытауская область
+  author: Байтілеу Дархан Айтжанұлы, Archaeology.kz
+  title:
+    ru: Алтыншокы, гора
+    kk: Алтыншоқы тауы
+    en: Altynshoky, the mountain
+  url:
+    ru: https://archaeology.kz/ru/heritages/445-altynshoqy-tauy
+    kk: https://archaeology.kz/heritages/445-altynshoqy-tauy
+    en: https://archaeology.kz/en/heritages/445-altynshoqy-tauy
+  license: Институт археологии им. А.Х. Маргулана, Archaeology.kz
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Улытауская область
+    period: '0'
+    category: ''
+    type: Памятник природы
+    kind: Сакральные объекты
+    lat: 48.7777843494676
+    lon: 66.45921052117592
+    image: https://archaeology.kz/static/heritages/67f7fb873eaf29526a11a9b7ac33bfac/f20d068f87af81e28afe76c037f9db5b.jpg
+- id: arch_302
+  ref: 215
+  topics:
+  - Восточно-Казахстанская область
+  author: Сатенова Марал Ратаевна, Archaeology.kz
+  title:
+    ru: Козы Корпеш – Баян сулу, мавзолей
+    kk: Қозы Көрпеш – Баян сұлу кесенесі
+    en: Kozy Korpesh-Bayan Sulu, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/302-qozy-korpesh-bayan-sulu-kesenesi
+    kk: https://archaeology.kz/heritages/302-qozy-korpesh-bayan-sulu-kesenesi
+    en: https://archaeology.kz/en/heritages/302-qozy-korpesh-bayan-sulu-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Аягозский район
+    period: 901 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 47.29411190239181
+    lon: 79.70345941197426
+    image: https://archaeology.kz/static/heritages/577bcc914f9e55d5e4e4f82f9f00e7d4/9fe8290be6bc2b92be8e5bcc58685f54.jpg
+- id: arch_252
+  ref: 216
+  topics:
+  - Түркістан облысы
+  author: Ержігітова Айсұлу Асқарқызы, Archaeology.kz
+  title:
+    ru: Укаш ата, мавзолей и святой колодец
+    kk: Үкаша ата мазары мен құдығы
+    en: Ukash ata, the mausoleum and the holy well
+  url:
+    ru: https://archaeology.kz/ru/heritages/252-ukasha-ata-mazary-men-qudygy
+    kk: https://archaeology.kz/heritages/252-ukasha-ata-mazary-men-qudygy
+    en: https://archaeology.kz/en/heritages/252-ukasha-ata-mazary-men-qudygy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы
+    period: 801 – 1000
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей, Колодец
+    kind: Сакральные объекты
+    lat: 43.61572582902364
+    lon: 68.26179131189323
+    image: https://archaeology.kz/static/heritages/03c6b06952c750899bb03d998e631860/0d1e513ee0c8e4a67c9c44e6d9e6906b.jpg
+- id: arch_280
+  ref: 217
+  topics:
+  - Северо-Казахстанская область
+  author: Маликова Сауле Зейнуллиновна, Archaeology.kz
+  title:
+    ru: Кулсары батыр, мазар
+    kk: Құлсары батыр мазары
+    en: Kulsary batyr, a mazaar
+  url:
+    ru: https://archaeology.kz/ru/heritages/280-qulsary-batyr-mazary
+    kk: https://archaeology.kz/heritages/280-qulsary-batyr-mazary
+    en: https://archaeology.kz/en/heritages/280-qulsary-batyr-mazary
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Северо-Казахстанская область, Есильский район
+    period: 1776 – 2011
+    category: ''
+    type: Мазар
+    kind: Сооружения монументального искусства
+    lat: 53.86915912664423
+    lon: 68.39540182639742
+    image: https://archaeology.kz/static/heritages/92c8c96e4c37100777c7190b76d28233/15385944a4ddbf03f3960d503314a369.jpg
+- id: arch_270
+  ref: 218
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Каз дауысты Казыбек бий, соре тас
+    kk: Қаз дауысты Қазыбек бидің сөре тасы
+    en: Kaz Dauysty Kazybek bi, the sore tas
+  url:
+    ru: https://archaeology.kz/ru/heritages/270-qaz-dauysty-qazybek-bidin-sore-tasy
+    kk: https://archaeology.kz/heritages/270-qaz-dauysty-qazybek-bidin-sore-tasy
+    en: https://archaeology.kz/en/heritages/270-qaz-dauysty-qazybek-bidin-sore-tasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Баянаульский район
+    period: 1764 – 1800
+    category: ''
+    type: Соре тас
+    kind: Сакральные объекты
+    lat: 50.361793
+    lon: 75.082276
+    image: https://archaeology.kz/static/heritages/39059724f73a9969845dfe4146c5660e/21a465f18c8ebeae0b41498c7e449ef7.jpg
+- id: arch_39
+  ref: 219
+  topics:
+  - Ақтөбе облысы
+  author: Ақан Онғар, Archaeology.kz
+  title:
+    ru: Кызылуйик, святилище
+    kk: Қызылүйік ғибадатханасы
+    en: Kyzyluyik, the sanctuary
+  url:
+    ru: https://archaeology.kz/ru/heritages/39-qyzyluiik-gibadathanasy
+    kk: https://archaeology.kz/heritages/39-qyzyluiik-gibadathanasy
+    en: https://archaeology.kz/en/heritages/39-qyzyluiik-gibadathanasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Байганинский район
+    period: 400 до н.э. – 101 до н.э.
+    category: ''
+    type: Храм
+    kind: Памятники археологии
+    lat: 46.328364593373
+    lon: 56.48964831337773
+    image: https://archaeology.kz/static/heritages/d67d8ab4f4c10bf22aa353e27879133c/01bddf677aab7569c903da3484a40f85.jpg
+- id: arch_169
+  ref: 220
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Сараман-Коса (Сарман-кожа), башня
+    kk: Сараман қоса (Сарман қожа) мұнарасы
+    en: Saraman-Kosa (Sarman-Kozha), the tower.
+  url:
+    ru: https://archaeology.kz/ru/heritages/169-saraman-qosa-sarman-qozha-munarasy
+    kk: https://archaeology.kz/heritages/169-saraman-qosa-sarman-qozha-munarasy
+    en: https://archaeology.kz/en/heritages/169-saraman-qosa-sarman-qozha-munarasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Казалинский район
+    period: 901 – 1100
+    category: Памятники истории и культуры республиканского значения
+    type: Башня
+    kind: Сооружения монументального искусства
+    lat: 45.25668229798902
+    lon: 61.79667072727224
+    image: https://archaeology.kz/static/heritages/3636638817772e42b59d74cff571fbb3/5bba65a96eedc3e0d9e2c88bc8954ef0.jpg
+- id: arch_246
+  ref: 221
+  topics:
+  - Түркістан облысы
+  author: Смагулов Ерболат Акижанович, Archaeology.kz
+  title:
+    ru: Сауран, некрополь Каракан ата
+    kk: Сауран, Қарақан ата зираты
+    en: Sauran, the necropolis of the Karakan ata
+  url:
+    ru: https://archaeology.kz/ru/heritages/246-sauran-qaraqan-ata-ziraty
+    kk: https://archaeology.kz/heritages/246-sauran-qaraqan-ata-ziraty
+    en: https://archaeology.kz/en/heritages/246-sauran-qaraqan-ata-ziraty
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Кентау
+    period: 1 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Город
+    kind: Памятники археологии
+    lat: 43.5154061842768
+    lon: 67.7679090050447
+    image: https://archaeology.kz/static/heritages/38db3aed920cf82ab059bfccbd02be6a/58e0f042f393358787488c488716a7c6.jpg
+- id: arch_272
+  ref: 222
+  topics:
+  - Павлодар облысы
+  author: Батталов Қайрат Қанатұлы, Archaeology.kz
+  title:
+    ru: Таймас аулие, мавзолей
+    kk: Таймас әулие кесене
+    en: Taymas aulie, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/272-taimas-aulie-kesene
+    kk: https://archaeology.kz/heritages/272-taimas-aulie-kesene
+    en: https://archaeology.kz/en/heritages/272-taimas-aulie-kesene
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Павлодар облысы, Иртышский район
+    period: 1901 – 2000
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 53.305406
+    lon: 74.702315
+    image: https://archaeology.kz/static/heritages/7a614fd06c325499f1680b9896beedeb/c25cb02acd7f1b4247a11a411060ec81.jpg
+- id: arch_99
+  ref: 223
+  topics:
+  - Жамбылская область
+  author: Билялова Гүлмира Әлімғазықызы, Archaeology.kz
+  title:
+    ru: Отеген батыр, мавзолей
+    kk: Өтеген батыр кесенесі
+    en: Otegen Batyr, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/99-otegen-batyr-kesenesi
+    kk: https://archaeology.kz/heritages/99-otegen-batyr-kesenesi
+    en: https://archaeology.kz/en/heritages/99-otegen-batyr-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Кордайский район
+    period: 1770 – 1800
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 42.96573855430696
+    lon: 74.99904805290845
+    image: https://archaeology.kz/static/heritages/ac627ab1ccbdb62ec96e702f07f6425b/41f7bf216478d61b42fd94d0a9231e06.jpg
+- id: arch_153
+  ref: 224
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Асан ата, мавзолей
+    kk: Асан ата кесенесі
+    en: Asan ata, the mausoleum.
+  url:
+    ru: https://archaeology.kz/ru/heritages/153-asan-ata-kesenesi
+    kk: https://archaeology.kz/heritages/153-asan-ata-kesenesi
+    en: https://archaeology.kz/en/heritages/153-asan-ata-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Шиелийский район
+    period: 1501 – 1600
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 44.28816575935177
+    lon: 66.53634392420786
+    image: https://archaeology.kz/static/heritages/b3e3e393c77e35a4a3f3cbd1e429b5dc/1db0a8d29d5558144812bd0ab276c73e.jpg
+- id: arch_255
+  ref: 225
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Исхак ата, сакральный комплекс
+    kk: Ысқақ ата киелі кешені
+    en: Iskhak ata, the sacral complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/255-ysqaq-ata-kieli-kesheni
+    kk: https://archaeology.kz/heritages/255-ysqaq-ata-kieli-kesheni
+    en: https://archaeology.kz/en/heritages/255-ysqaq-ata-kieli-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Казыгуртский район
+    period: 1401 – 1900
+    category: ''
+    type: Комплекс, Мавзолей
+    kind: Ансамбли и комплексы
+    lat: 41.74815767457731
+    lon: 69.58566964651109
+    image: https://archaeology.kz/static/heritages/fe131d7f5a6b38b23cc967316c13dae2/40bc0af87b64584efbdc594d725fcb2a.jpg
+- id: arch_160
+  ref: 226
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Котибар батыр, башня
+    kk: Көтібар батыр мұнарасы
+    en: Kotibar Batyr, the tower
+  url:
+    ru: https://archaeology.kz/ru/heritages/160-kotibar-batyr-munarasy
+    kk: https://archaeology.kz/heritages/160-kotibar-batyr-munarasy
+    en: https://archaeology.kz/en/heritages/160-kotibar-batyr-munarasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Сырдарьинский район
+    period: 1833 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Башня
+    kind: Сооружения монументального искусства
+    lat: 44.8862837694408
+    lon: 65.27420912622495
+    image: https://archaeology.kz/static/heritages/b73ce398c39f506af761d2277d853a92/57e1aca1d5baddc60b02f14ce33f9680.jpg
+- id: arch_142
+  ref: 227
+  topics:
+  - Костанайская Область
+  author: Хасенова Бахыт Молдашевна, Archaeology.kz
+  title:
+    ru: Екидин, памятник
+    kk: Екідің ескерткіштері
+    en: Yekidin
+  url:
+    ru: https://archaeology.kz/ru/heritages/142-ekidin-eskertkishteri
+    kk: https://archaeology.kz/heritages/142-ekidin-eskertkishteri
+    en: https://archaeology.kz/en/heritages/142-ekidin-eskertkishteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Костанайская Область, город Аркалык
+    period: 1001 – 1200
+    category: Памятники истории и культуры республиканского значения
+    type: Ритуальный комплекс
+    kind: Памятники археологии
+    lat: 49.52985539747528
+    lon: 66.14796817644445
+    image: https://archaeology.kz/static/heritages/a8baa56554f96369ab93e4f3bb068c22/e8a080829ea16a35ebc6bd8b501cc196.jpg
+- id: arch_392
+  ref: 228
+  topics:
+  - Түркістан облысы
+  author: Смагулов Ерболат Акижанович, Archaeology.kz
+  title:
+    ru: Карнак, сакральный комплекс
+    kk: Қарнақ, киелі кешені
+    en: Karnak, the sacral complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/392-qarnaq-kieli-kesheni
+    kk: https://archaeology.kz/heritages/392-qarnaq-kieli-kesheni
+    en: https://archaeology.kz/en/heritages/392-qarnaq-kieli-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Кентау
+    period: '1870'
+    category: ''
+    type: Комплекс
+    kind: Сакральные объекты
+    lat: 43.50948643470742
+    lon: 68.34502209654731
+    image: https://archaeology.kz/static/heritages/f73b76ce8949fe29bf2a537cfa420e8f/7afb79300b920c99c4287a570e8e79f9.jpg
+- id: arch_162
+  ref: 229
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Карасопы, мавзолей
+    kk: Қарасопы кесенесі
+    en: Karasopy, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/162-qarasopy-kesenesi
+    kk: https://archaeology.kz/heritages/162-qarasopy-kesenesi
+    en: https://archaeology.kz/en/heritages/162-qarasopy-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, Жанакорганский район
+    period: 1801 – 1870
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.85038508732782
+    lon: 67.23175445422648
+    image: https://archaeology.kz/static/heritages/82aa4b0af34c2313a562076992e50aa3/a3ac59b747c34cb3251a6ce5ccd05a0f.jpg
+- id: arch_43
+  ref: 230
+  topics:
+  - Ақтөбе облысы
+  author: Мамиров Талгат Базарбаевич, Archaeology.kz
+  title:
+    ru: Толеубулак, грот
+    kk: Төлеубұлақ үңгірі
+    en: Toleubulak, grotto
+  url:
+    ru: https://archaeology.kz/ru/heritages/43-toleubulaq-ungiri
+    kk: https://archaeology.kz/heritages/43-toleubulaq-ungiri
+    en: https://archaeology.kz/en/heritages/43-toleubulaq-ungiri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Мугалжарский район
+    period: 35000 до н.э. – 10000 до н.э.
+    category: Памятники истории и культуры местного значения
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 49.24828974811495
+    lon: 58.57787312981092
+    image: https://archaeology.kz/static/heritages/17e62166fc8586dfa4d1bc0e1742c08b/526cfd2122a246bf00b3013a82f6a034.jpg
+- id: arch_102
+  ref: 231
+  topics:
+  - Жамбылская область
+  author: Чулакова Найля Пангереевна, Archaeology.kz
+  title:
+    ru: Шокай датка, мавзолей
+    kk: Шоқай датқа кесенесі
+    en: Shokai datka, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/102-shoqai-datqa-kesenesi
+    kk: https://archaeology.kz/heritages/102-shoqai-datqa-kesenesi
+    en: https://archaeology.kz/en/heritages/102-shoqai-datqa-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Сарысуский район
+    period: 1801 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 43.73005090070775
+    lon: 69.9270689118957
+    image: https://archaeology.kz/static/heritages/ec8956637a99787bd197eacd77acce5e/7016d0c430812b35ebe27af98064c7e4.jpg
+- id: arch_369
+  ref: 232
+  topics:
+  - Кызылординская область
+  author: Курманалина Нургуль Нурсултановна, Archaeology.kz
+  title:
+    ru: Айтбай, мечеть
+    kk: Айтбай мешіті
+    en: Aitbay, the mosque
+  url:
+    ru: https://archaeology.kz/ru/heritages/369-aitbai-meshiti
+    kk: https://archaeology.kz/heritages/369-aitbai-meshiti
+    en: https://archaeology.kz/en/heritages/369-aitbai-meshiti
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Кызылординская область, город Кызылорда
+    period: 1878 – 1980
+    category: Памятники истории и культуры республиканского значения
+    type: Мечеть
+    kind: Сооружения монументального искусства
+    lat: 44.83934261758889
+    lon: 65.49344223262673
+    image: https://archaeology.kz/static/heritages/0c74b7f78409a4022a2c4c5a5ca3ee19/18015bf4623e7c9a6810e4ffacde046a.jpg
+- id: arch_368
+  ref: 233
+  topics:
+  - Костанайская Область
+  author: Наурызбаева Эльмира Кенжеғалиқызы, Archaeology.kz
+  title:
+    ru: Марал ишан, мечеть
+    kk: Марал ишан мешіті
+    en: Maral Ishaan, the mosque
+  url:
+    ru: https://archaeology.kz/ru/heritages/368-maral-ishan-meshiti
+    kk: https://archaeology.kz/heritages/368-maral-ishan-meshiti
+    en: https://archaeology.kz/en/heritages/368-maral-ishan-meshiti
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Костанайская Область, город Костанай
+    period: 1879 – 1893
+    category: ''
+    type: Мечеть
+    kind: Сооружения монументального искусства
+    lat: 53.21126882819814
+    lon: 63.63928276617601
+    image: https://archaeology.kz/static/heritages/cf004fdc76fa1a4f25f62e0eb5261ca3/75bb4bd31260d756be93f09f30a3f3ea.jpg
+- id: arch_237
+  ref: 234
+  topics:
+  - Түркістан облысы
+  author: Мамиров Талгат Базарбаевич, Archaeology.kz
+  title:
+    ru: Караунгур, пещерная стоянка
+    kk: Қараүңгір, үңгірлі тұрағы
+    en: Karaungur, cave site
+  url:
+    ru: https://archaeology.kz/ru/heritages/237-qaraungir-ungirli-turagy
+    kk: https://archaeology.kz/heritages/237-qaraungir-ungirli-turagy
+    en: https://archaeology.kz/en/heritages/237-qaraungir-ungirli-turagy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Тюлькубасский район
+    period: 5000 – 3001
+    category: ''
+    type: Стоянка
+    kind: Памятники археологии
+    lat: 50.76208221781143
+    lon: 57.13636779924748
+    image: https://archaeology.kz/static/heritages/539fd53b59e3bb12d203f45a912eeaf2/3ed298e912d99050f9516318fcf73d1f.jpg
+- id: arch_454
+  ref: 235
+  topics:
+  - Түркістан облысы
+  author: Тоқтабай Ахмет Уалханұлы, Archaeology.kz
+  title:
+    ru: Ордабасы – символ единения народа
+    kk: Ордабасы – халық бірлігінің нышаны
+    en: Ordabasy is a symbol of people's unity
+  url:
+    ru: https://archaeology.kz/ru/heritages/454-ordabasy-halyq-birliginin-nyshany
+    kk: https://archaeology.kz/heritages/454-ordabasy-halyq-birliginin-nyshany
+    en: https://archaeology.kz/en/heritages/454-ordabasy-halyq-birliginin-nyshany
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Ордабасинский район
+    period: 1723 – 1994
+    category: ''
+    type: Исторический ландшафт
+    kind: Сакральные объекты
+    lat: 42.31101079526319
+    lon: 69.24634782815652
+    image: https://archaeology.kz/static/heritages/e44fea3bec53bcea3b7513ccef5857ac/1a662ca002a123f51c4597d77b3062f9.jpg
+- id: arch_41
+  ref: 236
+  topics:
+  - Ақтөбе облысы
+  author: Ақан Онғар, Archaeology.kz
+  title:
+    ru: Тасастау, группа святилищ
+    kk: Тасастау ғибадатханалар тобы
+    en: Tasastau, a group of sanctuaries
+  url:
+    ru: https://archaeology.kz/ru/heritages/41-tasastau-gibadathanalar-toby
+    kk: https://archaeology.kz/heritages/41-tasastau-gibadathanalar-toby
+    en: https://archaeology.kz/en/heritages/41-tasastau-gibadathanalar-toby
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Ақтөбе облысы, Байганинский район
+    period: 400 до н.э. – 101 до н.э.
+    category: Памятники истории и культуры местного значения
+    type: Храм
+    kind: Памятники археологии
+    lat: 46.59275372175561
+    lon: 56.00633223386789
+    image: https://archaeology.kz/static/heritages/3416a75f4cea9109507cacd8e2f2aefc/daf19dad588ba9f3da4b6f7f67c33f59.jpg
+- id: arch_279
+  ref: 237
+  topics:
+  - Северо-Казахстанская область
+  author: Маликова Сауле Зейнуллиновна, Archaeology.kz
+  title:
+    ru: Кожаберген жырау, место захоронения
+    kk: Қожаберген жыраудың жерленген жері
+    en: Kozhabergen zhyrau, the burial site
+  url:
+    ru: https://archaeology.kz/ru/heritages/279-qozhabergen-zhyraudyn-zherlengen-zheri
+    kk: https://archaeology.kz/heritages/279-qozhabergen-zhyraudyn-zherlengen-zheri
+    en: https://archaeology.kz/en/heritages/279-qozhabergen-zhyraudyn-zherlengen-zheri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Северо-Казахстанская область, Жамбылский район
+    period: 1762 – 1999
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сакральные объекты
+    lat: 54.37266834097067
+    lon: 66.9821791460728
+    image: https://archaeology.kz/static/heritages/d395771085aab05244a4fb8fd91bf4ee/e4db8a8d5c77c8cb233ffe539502414d.jpg
+- id: arch_223
+  ref: 238
+  topics:
+  - Түркістан облысы
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Весидж, город
+    kk: Весидж қаласы
+    en: Vesidzh, the city
+  url:
+    ru: https://archaeology.kz/ru/heritages/223-vesidzh-qalasy
+    kk: https://archaeology.kz/heritages/223-vesidzh-qalasy
+    en: https://archaeology.kz/en/heritages/223-vesidzh-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Отырарский район
+    period: 1 – 1500
+    category: ''
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.520682
+    lon: 67.189449
+    image: https://archaeology.kz/static/heritages/115f89503138416a242f40fb7d7f338e/b801978f65595605dbc96524349a8a4e.jpg
+- id: arch_188
+  ref: 239
+  topics:
+  - Түркістан облысы
+  author: Марьяшев Алексей Николаевич, Archaeology.kz
+  title:
+    ru: Арпаузен, петроглифы
+    kk: Арпаөзен петроглифтері
+    en: Arpauzen, the petroglyphs.
+  url:
+    ru: https://archaeology.kz/ru/heritages/188-arpaozen-petroglifteri
+    kk: https://archaeology.kz/heritages/188-arpaozen-petroglifteri
+    en: https://archaeology.kz/en/heritages/188-arpaozen-petroglifteri
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сузакский район
+    period: 3300 до н.э. – 1900
+    category: ''
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 42.89605669997459
+    lon: 69.97669359679647
+    image: https://archaeology.kz/static/heritages/9dcb88e0137649590b755372b040afad/9fa8296a91ecfca1a8242856521cc1dc.jpg
+- id: arch_84
+  ref: 240
+  topics:
+  - Жамбылская область
+  author: Байпақов Карл Молдахметұлы, Archaeology.kz
+  title:
+    ru: Актобе, городище
+    kk: Ақтөбе қаласы
+    en: Aktobe, the hillfort
+  url:
+    ru: https://archaeology.kz/ru/heritages/84-aqtobe-qalasy
+    kk: https://archaeology.kz/heritages/84-aqtobe-qalasy
+    en: https://archaeology.kz/en/heritages/84-aqtobe-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Шуский район
+    period: 401 – 1300
+    category: Памятники истории и культуры международного значения
+    type: Городище
+    kind: Памятники археологии
+    lat: 43.22879779633134
+    lon: 74.05011316955694
+    image: https://archaeology.kz/static/heritages/68d30a9594728bc39aa24be94b319d21/7478102ba464a1eaf8b94310045a6632.jpg
+- id: arch_63
+  ref: 241
+  topics:
+  - Город Алматы
+  author: Archaeology.kz
+  title:
+    ru: Райымбек батыр, мавзолей
+    kk: Райымбек батыр кесенесі
+    en: Raiymbek Batyr, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/63-raiymbek-batyr-kesenesi
+    kk: https://archaeology.kz/heritages/63-raiymbek-batyr-kesenesi
+    en: https://archaeology.kz/en/heritages/63-raiymbek-batyr-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Город Алматы, Жетысуский район
+    period: 1780 – 1994
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 43.26524149366686
+    lon: 76.90685838305
+    image: https://archaeology.kz/static/heritages/03afdbd66e7929b125f8597834fa83a4/87b9596300df7f928c8a6fe4d8a57d0e.jpg
+- id: arch_174
+  ref: 242
+  topics:
+  - Маңғыстау облысы
+  author: Ақан Онғар, Archaeology.kz
+  title:
+    ru: Айгырлы-2, святилище
+    kk: Айғырлы-2 ғибадатханасы
+    en: Aigyrly 2, the sanctuary
+  url:
+    ru: https://archaeology.kz/ru/heritages/174-aigyrly-2-gibadathanasy
+    kk: https://archaeology.kz/heritages/174-aigyrly-2-gibadathanasy
+    en: https://archaeology.kz/en/heritages/174-aigyrly-2-gibadathanasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Тупкараганский район
+    period: 500 до н.э. – 301 до н.э.
+    category: ''
+    type: Храм
+    kind: Памятники археологии
+    lat: 43.847916
+    lon: 51.958492
+    image: https://archaeology.kz/static/heritages/bf8229696f7a3bb4700cfddef19fa23f/ef0d800f9bc3374f7e5c313b53e80879.jpg
+- id: arch_97
+  ref: 243
+  topics:
+  - Жамбылская область
+  author: Горячев Александр Анатольевич, Archaeology.kz
+  title:
+    ru: Ойжайлау, петроглифы
+    kk: Ойжайлау петроглифтер
+    en: Oizhailau, petroglyphs
+  url:
+    ru: https://archaeology.kz/ru/heritages/97-oizhailau-petroglifter
+    kk: https://archaeology.kz/heritages/97-oizhailau-petroglifter
+    en: https://archaeology.kz/en/heritages/97-oizhailau-petroglifter
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Жамбылская область, Кордайский район
+    period: 3300 до н.э. – 1500
+    category: ''
+    type: Петроглиф
+    kind: Памятники археологии
+    lat: 43.46367209025545
+    lon: 74.96676204330488
+    image: https://archaeology.kz/static/heritages/e2ef524fbf3d9fe611d5a8e90fefdc9c/9d77e4cf1d4d21614aff18a9a18e57c6.jpg
+- id: arch_449
+  ref: 244
+  topics:
+  - Маңғыстау облысы
+  author: Астафьев Андрей Евгеньевич, Archaeology.kz
+  title:
+    ru: Отпантау, гора
+    kk: Отпантау тауы
+    en: Otpantau, the mountain
+  url:
+    ru: https://archaeology.kz/ru/heritages/449-otpantau-tauy
+    kk: https://archaeology.kz/heritages/449-otpantau-tauy
+    en: https://archaeology.kz/en/heritages/449-otpantau-tauy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Мангистауский район
+    period: '0'
+    category: ''
+    type: Памятник природы
+    kind: Сакральные объекты
+    lat: 44.18778182177083
+    lon: 51.8893048339953
+    image: https://archaeology.kz/static/heritages/d61e4bbd6393c9111e6526ea173a7c8b/05bd93e04e21067a1a87bee5c8d5a548.jpg
+- id: arch_219
+  ref: 245
+  topics:
+  - Түркістан облысы
+  author: Ёлгин Юрий Андреевич, Archaeology.kz
+  title:
+    ru: Баба ата, медресе
+    kk: Баб Ата медресесі
+    en: Baba ata, the madrass
+  url:
+    ru: https://archaeology.kz/ru/heritages/219-bab-ata-medresesi
+    kk: https://archaeology.kz/heritages/219-bab-ata-medresesi
+    en: https://archaeology.kz/en/heritages/219-bab-ata-medresesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Сузакский район
+    period: 1850 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Медресе
+    kind: Сооружения монументального искусства
+    lat: 43.59005514476124
+    lon: 69.33976501876562
+    image: https://archaeology.kz/static/heritages/c0e190d8267e36708f955d7ab048990d/ac2cfeb7f1c7b824d4b99e4e4c25024d.jpg
+- id: arch_453
+  ref: 246
+  topics:
+  - город Шымкент
+  author: Байтанаев Бауыржан Әбішұлы, Archaeology.kz
+  title:
+    ru: Мартобе, поселение
+    kk: Мартөбе қаласы
+    en: Martobe, the settlement
+  url:
+    ru: https://archaeology.kz/ru/heritages/453-martobe-qalasy
+    kk: https://archaeology.kz/heritages/453-martobe-qalasy
+    en: https://archaeology.kz/en/heritages/453-martobe-qalasy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: город Шымкент
+    period: 1 – 400
+    category: ''
+    type: Городище
+    kind: Памятники археологии
+    lat: 42.37736281457607
+    lon: 69.76097882201007
+    image: https://archaeology.kz/static/heritages/49ae49a23f67c759bf4fc791ba842aa2/dfc4554dcbf822b45b9b6961e54b7050.jpg
+- id: arch_364
+  ref: 247
+  topics:
+  - Костанайская Область
+  author: Наурызбаева Эльмира Кенжеғалиқызы, Archaeology.kz
+  title:
+    ru: Баймырза аулие, мавзолей
+    kk: Баймырза әулие кесенесі
+    en: Baymyrza aulie, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/364-baimyrza-aulie-kesenesi
+    kk: https://archaeology.kz/heritages/364-baimyrza-aulie-kesenesi
+    en: https://archaeology.kz/en/heritages/364-baimyrza-aulie-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Костанайская Область, Джангельдинский район
+    period: '1829'
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 49.71809862216102
+    lon: 63.55014471691883
+    image: https://archaeology.kz/static/heritages/bac9162b47c56fc8a4d2a519803d51b3/a3237126c5bd2d3c2dd4fad749c103cd.jpg
+- id: arch_140
+  ref: 248
+  topics:
+  - Костанайская Область
+  author: Наурызбаева Эльмира Кенжеғалиқызы, Archaeology.kz
+  title:
+    ru: Абдигапар хан, мавзолей
+    kk: Әбдіғапар хан кесенесі
+    en: Abdigapar Khan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/140-abdigapar-han-kesenesi
+    kk: https://archaeology.kz/heritages/140-abdigapar-han-kesenesi
+    en: https://archaeology.kz/en/heritages/140-abdigapar-han-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Костанайская Область, Амангельдинский район
+    period: 1919 – 0
+    category: ''
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 49.654936
+    lon: 66.123198
+    image: https://archaeology.kz/static/heritages/1385974ed5904a438616ff7bdb3f7439/67bc07b145b05910eb66a53dc5b18041.jpg
+- id: arch_276
+  ref: 249
+  topics:
+  - Северо-Казахстанская область
+  author: Касеналин Айбар Ерланович, Archaeology.kz
+  title:
+    ru: Ботай, поселение
+    kk: Ботай қонысы
+    en: Botai, the settlement
+  url:
+    ru: https://archaeology.kz/ru/heritages/276-botai-qonysy
+    kk: https://archaeology.kz/heritages/276-botai-qonysy
+    en: https://archaeology.kz/en/heritages/276-botai-qonysy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Северо-Казахстанская область, Айыртауский район
+    period: 4000 до н.э. – 2000 до н.э.
+    category: Памятники истории и культуры республиканского значения
+    type: Поселение
+    kind: Памятники археологии
+    lat: 53.1989283065938
+    lon: 67.6569659393726
+    image: https://archaeology.kz/static/heritages/db8e1af0cb3aca1ae2d0018624204529/27391c2a73ebe81c2902131ff0a10bd9.jpg
