@@ -1,0 +1,9 @@
+line-length = 150
+[lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E402"]
+[lint.per-file-ignores]
+# длинные строки здесь — тексты интерфейса и промпта на трёх языках
+"app/i18n.py" = ["E501"]
+"app/llm.py" = ["E501"]
+"app/main.py" = ["E501"]

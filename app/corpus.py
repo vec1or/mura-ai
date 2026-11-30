@@ -89,14 +89,18 @@ def _split_long(p: str) -> list[str]:
 def chunk_text(text: str, src: Source) -> list[tuple[str, str, str]]:
     """[(section, text, type)]. Абзацы с преданием не смешиваются с историческими сведениями."""
     chunks, cur, cur_sec, cur_type = [], "", None, None
+    prev_intro = False  # предыдущий абзац — вводная фраза к преданию, оканчивающаяся двоеточием
     for section, p in _paragraphs(text):
         for piece in _split_long(p):
             ptype = classify(piece, src)
+            if prev_intro and section == cur_sec:
+                ptype = "legend"  # текст самого предания после «...мынадай аңыз бар:»
+            prev_intro = ptype == "legend" and piece.rstrip().endswith(":")
             if cur:
                 flush = section != cur_sec or ptype != cur_type or len(cur) + len(piece) > TARGET_CHARS
-                if flush and ptype == "legend" and cur_type != "legend" and len(cur) < 160 and section == cur_sec:
-                    cur_type = "legend"  # короткая вводная фраза («есть такое предание:») уходит вместе с преданием
-                elif flush:
+                if flush and ptype == cur_type == "legend" and cur.rstrip().endswith(":"):
+                    flush = False  # вводная фраза и текст предания остаются одним фрагментом
+                if flush:
                     chunks.append((cur_sec or "", cur.strip(), cur_type))
                     cur = ""
             if not cur:

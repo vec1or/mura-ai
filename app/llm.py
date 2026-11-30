@@ -5,14 +5,21 @@
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
-from typing import Callable, Iterator
+from typing import Callable
 
 import anthropic
 
 from app.config import LLM_EFFORT, LLM_MODEL
 from app.corpus import Source
 from app.retriever import Hit
+
+log = logging.getLogger("mura.llm")
+
+# Ограничения для живого демо: не ждать минутами и не уходить в бесконечные повторы.
+REQUEST_TIMEOUT_S = 60.0
+MAX_RETRIES = 2
 
 LANG_NAMES = {"kk": "Kazakh (қазақ тілі)", "ru": "Russian", "en": "English"}
 TYPE_LABEL = {"fact": "historical source information", "legend": "FOLK LEGEND / oral tradition (not a verified historical fact)"}
@@ -47,6 +54,7 @@ class Answer:
     model: str = ""
     error: str | None = None
     offline: bool = False
+    truncated: bool = False  # ответ обрезан по max_tokens
 
     @property
     def text(self) -> str:
@@ -111,7 +119,7 @@ def generate(question: str, hits: list[Hit], sources: dict[str, Source], lang: s
              history: list[dict] | None = None, on_text: Callable[[str], None] | None = None) -> Answer:
     if not hits:
         return Answer([], hits)
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(timeout=REQUEST_TIMEOUT_S, max_retries=MAX_RETRIES)
     kwargs = dict(
         model=LLM_MODEL,
         max_tokens=8000,
@@ -119,33 +127,41 @@ def generate(question: str, hits: list[Hit], sources: dict[str, Source], lang: s
         output_config={"effort": LLM_EFFORT},
         messages=_build_messages(question, hits, sources, history or []),
     )
+
+    def run(stream_mgr):
+        with stream_mgr as stream:
+            for delta in stream.text_stream:
+                if on_text:
+                    on_text(delta)
+            return stream.get_final_message()
+
     try:
         try:
-            stream_mgr = _stream(client, **kwargs)
-            with stream_mgr as stream:
-                for delta in stream.text_stream:
-                    if on_text:
-                        on_text(delta)
-                final = stream.get_final_message()
+            final = run(_stream(client, **kwargs))
         except anthropic.BadRequestError as e:
+            # API/SDK не принял параметр fallbacks — повторяем тот же запрос без него (один раз)
             if "fallback" not in str(e).lower():
                 raise
-            with client.messages.stream(**kwargs) as stream:
-                for delta in stream.text_stream:
-                    if on_text:
-                        on_text(delta)
-                final = stream.get_final_message()
+            final = run(client.messages.stream(**kwargs))
     except anthropic.AuthenticationError:
         return Answer([], hits, error="auth")
     except anthropic.RateLimitError:
         return Answer([], hits, error="rate_limit")
+    except anthropic.APITimeoutError:
+        return Answer([], hits, error="timeout")
     except anthropic.APIConnectionError:
         return Answer([], hits, error="connection")
     except anthropic.APIStatusError as e:
         return Answer([], hits, error=f"api:{e.status_code}")
+    except Exception:  # noqa: BLE001 — пользователю не показываем внутренние детали, только в лог
+        log.exception("Unexpected error while generating answer")
+        return Answer([], hits, error="unexpected")
     if final.stop_reason == "refusal":
         return Answer([], hits, model=final.model, error="refusal")
-    return Answer(_parse(final, hits), hits, model=final.model)
+    segments = _parse(final, hits)
+    if not "".join(s.text for s in segments).strip():
+        return Answer([], hits, model=final.model, error="empty")
+    return Answer(segments, hits, model=final.model, truncated=final.stop_reason == "max_tokens")
 
 
 def offline_answer(hits: list[Hit]) -> Answer:

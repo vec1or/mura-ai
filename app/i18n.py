@@ -51,6 +51,11 @@ T = {
         "ru": "Не удалось обратиться к модели. Ниже показаны найденные фрагменты.",
         "en": "Could not reach the model. The retrieved fragments are shown below.",
     },
+    "truncated": {
+        "kk": "Жауап тым ұзын болып, қысқартылды. Сұрақты нақтылап көріңіз.",
+        "ru": "Ответ оказался слишком длинным и был обрезан. Попробуйте уточнить вопрос.",
+        "en": "The answer was too long and was cut off. Try a more specific question.",
+    },
     "clear": {"kk": "Диалогты тазалау", "ru": "Очистить диалог", "en": "Clear chat"},
     "mode_llm": {"kk": "Модель", "ru": "Модель", "en": "Model"},
     "mode_offline": {"kk": "Офлайн режим (кілт жоқ)", "ru": "Офлайн-режим (нет ключа)", "en": "Offline mode (no key)"},

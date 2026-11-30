@@ -54,7 +54,7 @@ class Retriever:
         q = embed([query], "query")
         scores, ids = self.index.search(q, min(len(self.chunks), 40))
         cands = []
-        for s, i in zip(scores[0], ids[0]):
+        for s, i in zip(scores[0], ids[0], strict=True):
             c = self.chunks[int(i)]
             if topic and topic not in c.topics:
                 continue

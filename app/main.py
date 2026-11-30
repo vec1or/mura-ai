@@ -14,7 +14,7 @@ from app import config  # noqa: E402
 from app.corpus import Chunk, load_sources  # noqa: E402
 from app.i18n import LANG_LABELS, t  # noqa: E402
 from app.llm import Answer, generate, offline_answer  # noqa: E402
-from app.retriever import Hit, Retriever  # noqa: E402
+from app.retriever import Retriever  # noqa: E402
 
 st.set_page_config(page_title="Mura AI", page_icon="🕌", layout="wide")
 
@@ -159,6 +159,8 @@ def render_answer(ans: Answer):
                 marks.append(m)
         parts.append("".join(marks))
     st.markdown("".join(parts), unsafe_allow_html=True)
+    if ans.truncated:
+        st.caption(t("truncated", lang))
     if used:
         with st.expander(f"📎 {t('sources_used', lang)} ({len(used)})", expanded=True):
             for hi in used:
@@ -215,7 +217,7 @@ with tab_chat:
     if not ss.messages:
         st.caption(t("examples", lang))
         cols = st.columns(3)
-        for col, q in zip(cols, t("example_qs", lang)):
+        for col, q in zip(cols, t("example_qs", lang), strict=False):
             if col.button(q, use_container_width=True):
                 ss.pending = q
     for m in ss.messages:
@@ -287,7 +289,7 @@ with tab_src:
         chunks = [c for c in retriever.chunks if c.source_id == src.id]
         n_leg = sum(c.type == "legend" for c in chunks)
         with st.expander(f"[{src.ref}] {src.author} — {src.title_for(lang)}  ·  {len(chunks)} {t('fragments', lang)}"):
-            links = " · ".join(f'<a href="{u}" target="_blank">{l.upper()}</a>' for l, u in src.url.items())
+            links = " · ".join(f'<a href="{u}" target="_blank">{lg.upper()}</a>' for lg, u in src.url.items())
             st.markdown(f'<div class="small">{links} · {html.escape(src.license)} · {t("type_legend", lang)}: {n_leg}</div>',
                         unsafe_allow_html=True)
             show = [c for c in chunks if c.type in ftype and (c.lang == lang or not any(x.lang == lang for x in chunks))]

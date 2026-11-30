@@ -1,0 +1,56 @@
+"""Корпус: разбиение на фрагменты, удаление списка литературы, разметка преданий."""
+from app.corpus import Source, build_chunks, chunk_text, classify, load_sources
+
+
+def make_src(markers=("аңыз", "предани", "legend")):
+    return Source(id="t", ref=0, topics=["otrar"], author="a", title={"ru": "t"}, url={"ru": "u"},
+                  license="", default_type="fact", legend_markers=list(markers))
+
+
+def test_classify_word_start_only():
+    src = make_src()
+    # «маңызды» содержит подстроку «аңыз», но это не предание
+    assert classify("Мешіттің тарихи маңыздылығы ешқандай күмән келтірмейді.", src) == "fact"
+    assert classify("Ел арасында мынадай аңыз бар.", src) == "legend"
+    assert classify("По народному преданию, бык рушил стены.", src) == "legend"
+
+
+def test_bibliography_and_duplicates_removed():
+    text = "Первый абзац о мавзолее.\nПервый абзац о мавзолее.\nИсточники\nИванов И. Книга. – М., 1990."
+    chunks = chunk_text(text, make_src())
+    joined = " ".join(c[1] for c in chunks)
+    assert joined.count("Первый абзац") == 1
+    assert "Иванов" not in joined
+
+
+def test_legend_not_merged_with_facts():
+    text = ("Мавзолей построен из жжёного кирпича, высота 12 м.\n"
+            "По народному преданию, бык разрушал стены мазара.\n"
+            "В 1909 году мечеть перестроили.")
+    chunks = chunk_text(text, make_src())
+    types = [c[2] for c in chunks]
+    assert types == ["fact", "legend", "fact"]
+
+
+def test_short_intro_joins_legend():
+    text = "Осыған орай ел арасында таралған мынадай аңыз бар:\n«Көк өгіз келіп, дуалдарды құлатып кетеді...»"
+    chunks = chunk_text(text, make_src())
+    assert len(chunks) == 1 and chunks[0][2] == "legend"
+
+
+def test_real_corpus_sanity():
+    chunks = build_chunks()
+    sources = load_sources()
+    assert len(sources) == 4
+    assert {c.lang for c in chunks} == {"kk", "ru", "en"}
+    # у каждого источника есть фрагменты; предания есть, но их меньшинство
+    assert {c.source_id for c in chunks} == set(sources)
+    n_leg = sum(c.type == "legend" for c in chunks)
+    assert 0 < n_leg < len(chunks) / 4
+    # легенда о быке размечена как предание на всех трёх языках
+    bull = [c for c in chunks if c.source_id == "arystanbab_museum"
+            and any(k in c.text.lower() for k in ("көк өгіз", "голубом быке", "blue bull"))]
+    assert {c.lang for c in bull} == {"kk", "ru", "en"}
+    assert all(c.type == "legend" for c in bull)
+    # в фрагменты не попал список литературы
+    assert not any(c.text.startswith(("Источники", "Деректер")) for c in chunks)
