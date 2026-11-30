@@ -33,6 +33,10 @@ terms:
   - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy], entity: true}
   - {kk: [жоңғар], ru: [джунгар, жонгар, джунгар], en: [dzungar, jungar, zhungar]}
   - {kk: [сақтар, сақтард, сақтың, сақ тайпа], ru: [саки, саков, сакам, сакск, сакас], en: [saka, sakas, sacae], entity: true}
+  - {kk: [тәуке], ru: [тауке, тявка], en: [tauke, tauke khan], entity: true}
+  - {kk: [жеті жарғы], ru: [жеты жаргы, жети жаргы, семь установлений], en: [jeti zhargy, zhety zhargy, seven laws], entity: true}
+  - {kk: [абылай], ru: [абылай, аблай], en: [ablai, abylai, abylay], entity: true}
+  - {kk: [кенесары], ru: [кенесары], en: [kenesary], entity: true}
   # --- нематериальное наследие, фольклор, тюркское наследие ---
   - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}

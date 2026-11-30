@@ -151,6 +151,9 @@ def split_claims(text: str, max_claims: int = 6) -> list[str]:
     for i, sent in enumerate(sents):
         # «…построил Чингисхан, и строительство завершено» — два утверждения через запятую
         sub = [s.strip() for s in re.split(r",\s+(?:и\s+|және\s+|and\s+)?", sent)]
+        # казахское «…қабылданды және Есік қорғанынан…» — два утверждения без запятой (только длинные части)
+        sub = [y.strip() for x in sub for y in (re.split(r"\s+және\s+", x) if all(
+            len(z) >= 30 for z in re.split(r"\s+және\s+", x)) else [x])]
         if len(sub) > 1 and all(len(s) >= 20 for s in sub):
             parts.append(sub[0] if i == 0 else with_topic(sub[0]))
             parts.extend(with_topic(s, matched_concepts(sent)) for s in sub[1:])
@@ -294,7 +297,7 @@ class Retriever:
         return picked
 
 
-def search_claims(r: "Retriever", text: str, lang: str | None, per_claim: int = 4, limit: int = 12) -> list[Hit]:
+def search_claims(r: "Retriever", text: str, lang: str | None, per_claim: int = 4, limit: int = 18) -> list[Hit]:
     """Проверка факта: каждое утверждение ищется отдельно (смесь утверждений в одном запросе размывает выдачу),
     результаты объединяются без дублей; сначала лучшие фрагменты каждого утверждения по очереди."""
     lists = [r.search(c, lang=lang, k=per_claim) for c in split_claims(text)]

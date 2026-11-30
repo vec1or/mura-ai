@@ -1,0 +1,32 @@
+# Набор для режима «Проверить текст»: тексты с намеренными ошибками (прислал автор, 01.12.2026).
+# Для каждой ошибки — источники базы, которые её опровергают, и ключевые слова опровергающего места;
+# засчитывается, если среди найденных есть фрагмент из ожидаемого источника с одним из ключевых слов.
+# expect_sources: [] — опровержения в базе нет, честный ответ модели: «нет в источниках».
+# Запуск (бесплатно, без Claude): python scripts/eval_factcheck.py
+texts:
+  - id: f_ru
+    lang: ru
+    text: "После победы в Булантинской битве в 1727 году объединённое казахское войско под командованием Абылай-хана освободило Туркестан, и на совете в Ордабасы было принято решение перенести столицу Казахского ханства в Улытау. Подробные письменные хроники этого сражения, составленные придворными летописцами в том же году, хранятся в мавзолее Ходжи Ахмеда Ясави, который был построен Кереем и Жанибеком в честь основания ханства в 1465 году."
+    errors:
+      - {what: "при Буланты командовал Абулхаир, не Абылай", contains: [Абулхаир, Abulkhair, Әбілқайыр], expect_sources: [arch_118, arch_45, arch_454]}
+      - {what: "Ордабасы — до Буланты", contains: ["1726"], expect_sources: [arch_118, arch_454]}
+      - {what: "письменных свидетельств битвы нет", contains: [письменных свидетельств, written evidence, жазба], expect_sources: [arch_118]}
+      - {what: "мавзолей Ясави построен по приказу Тимура", contains: [Тимур, Timur, Темір], expect_sources: [unesco_yasawi, arch_239]}
+      - {what: "столицу в Улытау не переносили", expect_sources: []}
+  - id: f_kk
+    lang: kk
+    text: "1465 жылы Керей мен Жәнібек сұлтандар Әбілқайыр ханмен бірігіп, Жоңғар хандығын талқандаған соң Түркістан қаласында Қожа Ахмет Ясауи кесенесін салдырды. Осы оқиғадан кейін 1726 жылы Ордабасы құрылтайы өтіп, онда қазақтың алғашқы заңдар жинағы «Жеті Жарғы» қабылданды және Есік қорғанынан табылған «Алтын адам» сол жиынның басты рәмізіне айналды."
+    errors:
+      - {what: "Керей мен Жәнібек Әбілқайырдан бөлініп кетті", contains: [Моғолстан, Шу мен Талас, Moghulistan, Могулистан, Шу и Талас], expect_sources: [wiki_kazakh_khanate]}
+      - {what: "Ясауи кесенесін Әмір Темір салдырды", contains: [Тимур, Timur, Темір], expect_sources: [unesco_yasawi, arch_239]}
+      - {what: "«Жеті жарғы» — Тәуке хан тұсында", contains: [Жеті жарғы, Жеті Жарғы, Jeti Zhargy, Жеты жаргы], expect_sources: [wiki_kazakh_khanate, arch_122, arch_279, arch_358]}
+      - {what: "«Алтын адам» — сақ дәуірі, Есік қорғаны", contains: [Алтын адам, Golden Man, Золот], expect_sources: [arch_54, wiki_saka]}
+  - id: f_en
+    lang: en
+    text: "Founded in 1465 by Kerei and Janibek along the Irtysh River, the Kazakh Khanate immediately established its permanent capital in Astana. During the Battle of Anyrakai in 1730, Kazakh forces led by Kenesary Khan used artillery supplied by the Ming Dynasty to defeat the Golden Horde, an event documented in stone inscriptions inside the Issyk kurgan."
+    errors:
+      - {what: "ханство возникло в долинах Шу и Таласа", contains: [Шу и Талас, Шу мен Талас, Chu, Talas, Moghulistan], expect_sources: [wiki_kazakh_khanate]}
+      - {what: "Аныракай — против джунгар, Абулхаир", contains: [Anyrakai, Аныракай, Аңырақай], expect_sources: [arch_63, arch_454, arch_45]}
+      - {what: "Кенесары — XIX век", contains: [Кенесары, Kenesary, Kenesary], expect_sources: [wiki_kazakh_khanate, arch_115, arch_166, arch_368, arch_371]}
+      - {what: "Иссык — сакский курган", contains: [Иссык, Issyk, Есік], expect_sources: [arch_54, wiki_saka]}
+      - {what: "династия Мин пала в 1644", expect_sources: []}
