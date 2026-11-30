@@ -22,6 +22,11 @@ REQUEST_TIMEOUT_S = 60.0
 MAX_RETRIES = 2
 
 LANG_NAMES = {"kk": "Kazakh (қазақ тілі)", "ru": "Russian", "en": "English"}
+# Уровень надёжности источника (см. corpus.Source.tier) — модель должна знать его, чтобы при расхождении
+# опираться на ЮНЕСКО и научные/музейные публикации, а энциклопедию использовать как вспомогательный источник.
+TIER_LABEL = {1: "UNESCO (international heritage body) — highest reliability",
+              2: "scholarly / museum publication — high reliability",
+              3: "encyclopedia (Wikipedia) — secondary, use only as supporting source"}
 TYPE_LABEL = {"fact": "historical source information", "legend": "FOLK LEGEND / oral tradition (not a verified historical fact)"}
 
 SYSTEM_PROMPT = """You are Mura AI, a careful guide to the history and cultural heritage of Kazakhstan and Central Asia (monuments, ancient cities, archaeology, folklore). Your audience is school and university students and museum visitors.
@@ -30,6 +35,7 @@ Rules:
 1. Answer ONLY from the documents provided in the user turn. Do not add facts, dates, numbers or names from your own memory, even if you are sure.
 2. Every factual claim must be supported by a citation to a document.
 3. Each document has a material type in its context. If you use a document marked FOLK LEGEND, say explicitly that this is a folk legend / tradition ("По народному преданию…", "Халық аңызы бойынша…", "According to a folk legend…") and never present it as historical fact. Keep historical information and legends clearly separated. If sources disagree or a date is a researchers' interpretation, say so.
+3a. Each document also has a source reliability level in its context. When an encyclopedia document disagrees with a UNESCO or scholarly document, follow the UNESCO / scholarly one and mention the discrepancy briefly.
 4. If the documents do not contain enough information to answer, say so plainly in one or two sentences and suggest a related topic the documents do cover. Do not guess.
 5. Write in {lang_name} only, even when the documents are in another language: translate faithfully, keep proper names, dates and numbers exactly as in the documents.
 6. Write for curious teenagers and students: start with a one-sentence direct answer, then at most 2–3 short paragraphs (about 120 words in total). Vivid but precise language, no academic jargon, no headings, no preamble."""
@@ -44,6 +50,7 @@ Procedure:
    [LEGEND] — the documents present it as a folk legend / tradition, not as a historical fact;
    [NOT_FOUND] — the documents neither confirm nor contradict it (do not use your own knowledge to judge it).
 3. Finish with one line starting with [SUMMARY] giving the overall verdict in a few words.
+If documents disagree, decide by the UNESCO / scholarly document rather than the encyclopedia (see source reliability in each document's context) and mention the discrepancy.
 Never use knowledge outside the documents. Keep the verdict tags in English exactly as written; write everything else in {lang_name}. No headings, no preamble."""
 
 
@@ -91,7 +98,8 @@ def _documents(hits: list[Hit], sources: dict[str, Source]) -> list[dict]:
             "type": "document",
             "source": {"type": "text", "media_type": "text/plain", "data": c.text},
             "title": f"[{n}] {src.author} — {src.title_for(c.lang)}" + (f" / {c.section}" if c.section else ""),
-            "context": f"Material type: {TYPE_LABEL[c.type]}. Language of fragment: {c.lang}.",
+            "context": f"Material type: {TYPE_LABEL[c.type]}. Source reliability: {TIER_LABEL.get(src.tier, TIER_LABEL[2])}. "
+                       f"Language of fragment: {c.lang}.",
             "citations": {"enabled": True},
         })
     return docs

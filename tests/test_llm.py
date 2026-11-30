@@ -94,6 +94,7 @@ def test_answer_with_citations(fake):
     docs = h["client"].calls[0][1]["messages"][-1]["content"]
     assert all(d.get("citations") == {"enabled": True} for d in docs if d["type"] == "document")
     assert "FOLK LEGEND" in docs[1]["context"]
+    assert "Source reliability:" in docs[0]["context"]
 
 
 def test_client_has_bounded_timeout_and_retries(fake):
