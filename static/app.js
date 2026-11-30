@@ -196,7 +196,36 @@
   const bindCards = (root) => $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
 
   // ---------------- исследовать: карта ----------------
-  let map = null, layer = null, chosen = null, baseModern = null, baseAncient = null;
+  let map = null, layer = null, chosen = null, baseModern = null, baseAncient = null, borderLayer = null, borderYear = null;
+  // Только эпохи, где границы набора historical-basemaps согласуются с источниками Mura AI
+  // (проверка по Отрару, Туркестану, Таразу, Караганде, Атырау). Для -1500, -500, 600, 1000, 1400 набор
+  // противоречит научным источникам (напр., 600 г. — Казахстан пуст, хотя Байпаков: Западнотюркский каганат).
+  const BORDER_YEARS = [1650];
+  const borderCache = {};
+  const PALETTE = ["#C9973B", "#1F7A73", "#B4552F", "#6B5BA8", "#3F7FB0", "#8A6E3B", "#4E8A3E", "#A0446A"];
+  const hue = (s) => PALETTE[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
+  const polityName = (n) => { const tr = (window.BORDER_NAMES || {})[n]; return tr && tr[st.lang] ? tr[st.lang] : n; };
+  async function drawBorders(year) {
+    // ближайший год из набора historical-basemaps
+    let y = year === null ? null : BORDER_YEARS.reduce((a, b) => Math.abs(b - year) < Math.abs(a - year) ? b : a);
+    if (y !== null && Math.abs(y - year) > 120) y = null;  // для этой эпохи надёжных границ нет
+    $("#borderInfo").textContent = year === null ? "" : (y === null ? t("no_borders") : `${t("borders_for")} ${fmtYear(y)}`);
+    if (y === borderYear) return;
+    borderYear = y;
+    if (borderLayer) { map.removeLayer(borderLayer); borderLayer = null; }
+    if (y === null) return;
+    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson`)).json());
+    if (borderYear !== y) return;
+    borderLayer = L.geoJSON(data, {
+      filter: (f) => f.properties.name,
+      style: (f) => ({ color: hue(f.properties.name), weight: 1.5, dashArray: "5 4", fillColor: hue(f.properties.name), fillOpacity: 0.16 }),
+      onEachFeature: (f, l) => {
+        const n = f.properties.name, tr = polityName(n);
+        l.bindTooltip(tr === n ? esc(n) : `${esc(tr)}<br><small>${esc(n)}</small>`, { sticky: true });
+      },
+    }).addTo(map);
+    borderLayer.bringToBack();
+  }
   function initExplore() {
     if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
     map = L.map("map", { scrollWheelZoom: false }).setView([47.5, 67], 4.4);
@@ -227,6 +256,7 @@
     if (!map.hasLayer(want)) { map.removeLayer(other); want.addTo(map); want.bringToBack(); }
     $("#map").classList.toggle("ancient", !all);
     $("#eraNote").classList.toggle("hidden", all);
+    drawBorders(all ? null : y);
     layer.clearLayers();
     shown.forEach((p) => {
       const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });

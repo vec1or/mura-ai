@@ -1,0 +1,2 @@
+historical-basemaps by André Ourednik, https://github.com/aourednik/historical-basemaps, GPL-3.0.
+Borders are approximate (per the dataset authors). Files: {"-1500": "world_bc1500", "-500": "world_bc500", "600": "world_600", "1000": "world_1000", "1400": "world_1400", "1650": "world_1650"}
