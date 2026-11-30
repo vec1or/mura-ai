@@ -33,8 +33,14 @@ def _roman_to_int(s: str) -> int | None:
     return total if 2 <= total <= 2100 and len(s) >= 2 else None
 
 
+# Разделители тысяч: «80 000», «80,000», «80 000» (неразрывный/узкий пробел) → «80000».
+# Группа — ровно 3 цифры, поэтому «38,7» (десятичная дробь) и «1727, 1728» (перечисление) не затрагиваются.
+_THOUSANDS_RE = re.compile(r"(?<![\d.,])\d{1,3}(?:[    ,]\d{3})+(?![\d.,]\d)")
+
+
 def numbers(text: str) -> set[str]:
     """Нормализованные числа: '38.7' и '38,7' совпадают; римские века переводятся в арабские."""
+    text = _THOUSANDS_RE.sub(lambda m: re.sub(r"\D", "", m.group()), text)
     out = {m.group().replace(",", ".") for m in _NUM_RE.finditer(text)}
     for m in _ROMAN_RE.finditer(text):
         v = _roman_to_int(m.group(1))

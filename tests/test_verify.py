@@ -67,9 +67,18 @@ def test_summary_sentence_number_only_in_chunk_is_not_enough():
     hits = [NS(chunk=NS(text="Войско численностью 30 000 чел. Битва в 1727 г."))]
     segs = [_seg("Войско насчитывало 30 000 человек.", []), _seg("Битва была в 1727 г.", ["Битва в 1727 г."])]
     first, _ = check_answer(segs, hits)
-    assert not first.ok and first.unmatched == {"30", "000"}
+    assert not first.ok and first.unmatched == {"30000"}
 
 
 def test_uncited_numbers_without_any_quotes_stay_flagged():
     first, = check_answer([_seg("Мавзолей построен в 1395 году.", [])], [])
     assert not first.ok
+
+
+def test_thousands_separators_match_across_languages():
+    assert numbers("около 80 000 человек") == numbers("about 80,000 people") == {"80000"}
+    assert numbers("30 000 чел.") == {"30000"}
+    assert numbers("высота 38,7 м") == {"38.7"}
+    assert numbers("в 1727, 1728 гг.") == {"1727", "1728"}
+    c = check_segment("С обеих сторон билось около 80 000 человек.", ["about 80,000 people fought"], [])
+    assert c.ok

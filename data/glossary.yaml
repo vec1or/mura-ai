@@ -28,6 +28,10 @@ terms:
   - {kk: [керей хан, керей мен], ru: [керей], en: [kerey, kerei], entity: true}
   - {kk: [жәнібек], ru: [жанибек, джанибек], en: [janibek, zhanibek], entity: true}
   - {kk: [әбілқайыр, әбілхайыр], ru: [абулхаир, абулхайр, абу-л-хайр], en: [abulkhair, abu'l-khayr, abulkhayr], entity: true}
+  - {kk: [аңырақай], ru: [аныракай, анракай], en: [anyrakai, anyrakay, anrakay], entity: true}
+  - {kk: [бұланты], ru: [буланты, булантин], en: [bulanty], entity: true}
+  - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy], entity: true}
+  - {kk: [жоңғар], ru: [джунгар, жонгар, джунгар], en: [dzungar, jungar, zhungar]}
   # --- нематериальное наследие, фольклор, тюркское наследие ---
   - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}

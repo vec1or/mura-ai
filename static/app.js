@@ -136,7 +136,7 @@
         ? `<div class="check warn">⚠ ${esc(t("verify_bad", { n: a.verify.bad }))}</div>`
         : `<div class="check ok">✓ ${esc(t("verify_ok"))}</div>`);
     }
-    addListen(left, a.segments.map((x) => x.text).join(" "));
+    addListen(left, a.segments.map((x) => x.text).join(" "), a.lang || st.lang);
     if (mode === "answer" && a.more && a.more.length) {
       left.insertAdjacentHTML("beforeend", `<div class="more"><div class="evh">${esc(t("learn_more"))}</div>${a.more.map((m) =>
         `<button class="chip" data-t="${esc(m.title)}">${m.tier === 1 ? "🏛 " : "📜 "}${esc(m.title)} →</button>`).join("")}</div>`);
@@ -160,8 +160,8 @@
     return vs.find((v) => LOCALES[lang].some((l) => v.lang.toLowerCase().startsWith(l.toLowerCase()))) || null;
   }
   if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
-  function addListen(el, text) {
-    const v = voiceFor(st.lang);
+  function addListen(el, text, lang) {
+    const v = voiceFor(lang);  // голос — по языку ответа, а не интерфейса
     if (!v || !text.trim()) return;  // нет голоса для языка — не читаем чужим голосом
     const clean = text.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, "");
     const b = document.createElement("button");

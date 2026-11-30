@@ -25,6 +25,7 @@ from app import config, geo_i18n
 from app.cache import AnswerCache
 from app.corpus import Chunk, load_sources
 from app.geo import places
+from app.lang import detect_lang
 from app.llm import Answer, generate, offline_answer
 from app.retriever import Retriever, search_claims
 from app.verify import check_answer
@@ -191,9 +192,11 @@ def did_you_know(lang: str = "ru"):
 
 @app.post("/api/ask")
 def ask(body: AskIn):
-    lang = body.lang if body.lang in config.LANGS else "ru"
+    ui = body.lang if body.lang in config.LANGS else "ru"
     mode = body.mode if body.mode in MODES else "answer"
     q = body.q.strip()
+    # отвечаем на языке вопроса (спросили по-английски на русском сайте — ответ по-английски); подписи — на языке сайта
+    lang = detect_lang(q, ui)
     history = [{"role": h.get("role"), "content": str(h.get("content", ""))[:4000]}
                for h in body.history if h.get("role") in ("user", "assistant") and h.get("content")]
     if mode == "factcheck":
@@ -206,15 +209,18 @@ def ask(body: AskIn):
         def line(obj):
             return json.dumps(obj, ensure_ascii=False) + "\n"
 
+        def final(ans):
+            return line({"type": "final", "answer": {**answer_json(ans, ui), "lang": lang}})
+
         if not hits:
-            yield line({"type": "final", "answer": answer_json(Answer([], []), lang)})
+            yield final(Answer([], []))
             return
         cached = cache().get(cache_q, lang, None) if not history else None
         if cached:
-            yield line({"type": "final", "answer": answer_json(cached, lang)})
+            yield final(cached)
             return
         if not config.has_api_key():
-            yield line({"type": "final", "answer": answer_json(offline_answer(hits), lang)})
+            yield final(offline_answer(hits))
             return
         yield line({"type": "sources", "count": len(hits)})
         qu: queue.Queue = queue.Queue()
@@ -245,7 +251,7 @@ def ask(body: AskIn):
         ans = result["ans"]
         if not history:
             cache().put(cache_q, lang, None, ans)
-        yield line({"type": "final", "answer": answer_json(ans, lang)})
+        yield final(ans)
 
     return StreamingResponse(stream(), media_type="application/x-ndjson")
 

@@ -113,7 +113,7 @@ LEXICAL_CAP = 0.04
 TITLE_BONUS = 0.02  # источник, о котором прямо спрашивают (имя в названии / «ЮНЕСКО» → уровень 1)
 
 
-PER_SOURCE = 3
+PER_SOURCE = 2
 
 
 def _diversify(cands: list) -> list:

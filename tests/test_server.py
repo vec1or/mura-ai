@@ -23,7 +23,7 @@ def client(tmp_path_factory):
 
 def fake_generate(calls):
     def gen(q, hits, sources, lang, history=None, on_text=None, mode="answer"):
-        calls.append({"q": q, "n_hits": len(hits), "mode": mode, "history": history})
+        calls.append({"q": q, "n_hits": len(hits), "mode": mode, "history": history, "lang": lang})
         if on_text:
             on_text("Мавзолей ")
             on_text("строили по приказу Тимура.")
@@ -136,3 +136,12 @@ def test_health_reports_readiness(client):
     server.retriever()
     h = client.get("/api/health").json()
     assert h["ready"] is True and "model" in h and "llm" in h
+
+
+def test_answer_language_follows_question_not_interface(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(server, "generate", fake_generate(calls))
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+    q = "What was the significance of the Battle of Anyrakai?"
+    ans = read_stream(client.post("/api/ask", json={"q": q, "lang": "ru"}))[-1]["answer"]
+    assert calls[-1]["lang"] == "en" and ans["lang"] == "en"
