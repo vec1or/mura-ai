@@ -1,0 +1,34 @@
+# Коллекции на главном экране: с чего начать изучение. Вопросы проверены поиском (scripts/eval.py).
+collections:
+  - id: turkestan
+    icon: building-mosque
+    title: {kk: "Түркістан және Ясауи", ru: "Туркестан и Ясави", en: "Turkestan and Yasawi"}
+    subtitle: {kk: "Темір дәуірінің шедеврі", ru: "Шедевр эпохи Тимура", en: "A Timurid masterpiece"}
+    questions:
+      kk: ["Қожа Ахмет Ясауи кесенесін кім салдырды?", "Ясауи кесенесі неге аяқталмай қалды?", "Арыстанбаб пен Ясауиді байланыстыратын аңыз қандай?"]
+      ru: ["По чьему приказу строили мавзолей Ясави?", "Почему мавзолей Ясави не достроили?", "Как легенда связывает Ясави и Арыстанбаба?"]
+      en: ["Who ordered the Yasawi mausoleum to be built?", "Why was the Yasawi mausoleum never completed?", "How does legend link Yasawi and Arystan Bab?"]
+  - id: silk_road
+    icon: route
+    title: {kk: "Жібек жолы және Отырар", ru: "Шёлковый путь и Отрар", en: "Silk Road and Otrar"}
+    subtitle: {kk: "Керуендер мен ежелгі қалалар", ru: "Караваны и древние города", en: "Caravans and ancient cities"}
+    questions:
+      kk: ["Жібек жолының Тянь-Шань дәлізі қашан қалыптасты?", "Отырар алқабы қай өзендерден су алды?", "Құйрықтөбедегі сарайдан не табылды?"]
+      ru: ["Когда сложился Тянь-Шаньский коридор Шёлкового пути?", "Из каких рек получал воду Отрарский оазис?", "Что нашли археологи на Куйрыктобе?"]
+      en: ["When did the Tian-shan corridor of the Silk Roads take shape?", "Which rivers supplied the Otrar oasis?", "What was found in the palace at Kuyryktobe?"]
+  - id: turkic
+    icon: book
+    title: {kk: "Түркі мұрасы", ru: "Тюркское наследие", en: "Turkic heritage"}
+    subtitle: {kk: "Қорқыт ата және эпостар", ru: "Коркыт ата и эпосы", en: "Korkyt Ata and epics"}
+    questions:
+      kk: ["Қорқыт ата мұрасы дегеніміз не?", "Айтыс дегеніміз не?", "Қобыз Қорқыт ата әуендерінде қалай қолданылады?"]
+      ru: ["Что такое наследие Коркыт ата?", "Что такое айтыс?", "Как звучит кобыз в мелодиях Коркыт ата?"]
+      en: ["What is the heritage of Korkyt Ata?", "What is aitys?", "How is the kobyz used in Korkyt Ata's music?"]
+  - id: traditions
+    icon: tent
+    title: {kk: "Дәстүр мен салт", ru: "Традиции и обычаи", en: "Traditions and customs"}
+    subtitle: {kk: "Киіз үйден асыққа дейін", ru: "От юрты до асыков", en: "From the yurt to assyks"}
+    questions:
+      kk: ["Киіз үйді кім және қалай жасайды?", "Беташар салты қалай өтеді?", "Асық ойыны неге маңызды?"]
+      ru: ["Кто и как делает юрту?", "Как проходит обряд беташар?", "Чем важна игра в асыки?"]
+      en: ["Who makes a yurt and how?", "How does the betashar ritual work?", "Why do assyk games matter?"]

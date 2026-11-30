@@ -1,0 +1,253 @@
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const st = { lang: localStorage.getItem("mura_lang") || "ru", mode: "answer", history: [], busy: false, meta: null, places: [], game: null };
+  const t = (k, vars) => { let s = (I18N[k] || {})[st.lang] ?? k; for (const [a, b] of Object.entries(vars || {})) s = s.replace(`{${a}}`, b); return s; };
+
+  // ---------------- язык и навигация ----------------
+  function applyLang() {
+    document.documentElement.lang = st.lang;
+    $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
+    $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
+    setMode(st.mode);
+    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras();
+    if (map) { loadPlaces(); }
+    if (st.game) loadGame();
+  }
+  $$(".langs button").forEach((b) => b.onclick = () => { st.lang = b.dataset.lang; localStorage.setItem("mura_lang", st.lang); applyLang(); });
+
+  function route() {
+    const v = (location.hash || "#ask").slice(1);
+    ["ask", "explore", "about"].forEach((x) => $("#view-" + x).classList.toggle("hidden", x !== v));
+    $$("nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
+    if (v === "explore") initExplore();
+    window.scrollTo({ top: 0 });
+  }
+  window.addEventListener("hashchange", route);
+
+  // ---------------- главный экран ----------------
+  async function loadMeta() {
+    st.meta = await (await fetch(`/api/meta?lang=${st.lang}`)).json();
+    renderStats(); renderColls();
+  }
+  function renderStats() {
+    const m = st.meta; if (!m) return;
+    $("#stats").innerHTML = [[m.stats.sources, "stat_sources"], [m.stats.unesco, "stat_unesco"], [m.stats.places, "stat_places"], [3, "stat_langs"]]
+      .map(([n, k]) => `<span><b>${n}</b> ${t(k)}</span>`).join("");
+  }
+  const ICONS = { "building-mosque": "🕌", route: "🐫", book: "📜", tent: "⛺" };
+  function renderColls() {
+    const m = st.meta; if (!m) return;
+    $("#colls").innerHTML = m.collections.map((c) => `
+      <div class="coll"><div class="ic">${ICONS[c.icon] || "◈"}</div>
+        <h3>${esc(c.title[st.lang])}</h3><small>${esc(c.subtitle[st.lang])}</small>
+        ${c.questions[st.lang].map((q) => `<button class="q" data-q="${esc(q)}">${esc(q)} →</button>`).join("")}
+      </div>`).join("");
+    $$("#colls .q").forEach((b) => b.onclick = () => { setMode("answer"); ask(b.dataset.q); });
+  }
+  async function loadDyk() {
+    try {
+      const d = await (await fetch(`/api/didyouknow?lang=${st.lang}`)).json();
+      $("#dyk").innerHTML = `<div class="ic">💡</div><div><b>${t("dyk")}</b><div class="txt">${esc(d.text)}</div>
+        <div class="src">${esc(d.explain)}</div></div><button title="↻" aria-label="next">↻</button>`;
+      $("#dyk button").onclick = loadDyk;
+    } catch { $("#dyk").classList.add("hidden"); }
+  }
+
+  // ---------------- поле ввода ----------------
+  const qEl = $("#q");
+  function setMode(m) {
+    st.mode = m;
+    $$(".modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+    qEl.placeholder = t(m === "answer" ? "ph_answer" : "ph_check");
+    $("#hint").innerHTML = esc(t(m === "answer" ? "hint_answer" : "hint_check")) +
+      (m === "factcheck" ? ` · <a href="#" id="ex">${esc(t("try_example"))}</a>` : "");
+    const ex = $("#ex"); if (ex) ex.onclick = (e) => { e.preventDefault(); qEl.value = t("example_check"); grow(); qEl.focus(); };
+  }
+  $$(".modes button").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
+  const grow = () => { qEl.style.height = "auto"; qEl.style.height = Math.min(qEl.scrollHeight, 180) + "px"; };
+  qEl.addEventListener("input", grow);
+  qEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(qEl.value); } });
+  $("#send").onclick = () => ask(qEl.value);
+
+  // ---------------- вопрос → потоковый ответ ----------------
+  async function ask(q) {
+    q = (q || "").trim(); if (!q || st.busy) return;
+    st.busy = true; $("#send").disabled = true; qEl.value = ""; grow();
+    $("#landing").classList.add("hidden"); $("#landing2").classList.add("hidden");
+    $("#composer").classList.add("docked");
+    const turn = document.createElement("div"); turn.className = "turn";
+    const modeTag = st.mode === "factcheck" ? `<small>${esc(t("mode_check").replace(/^\S+\s/, ""))}</small>` : "";
+    turn.innerHTML = `<div class="qbubble">${modeTag}${esc(q)}</div>
+      <div class="grid2"><div class="left"><div class="thinking"><span class="dots"><span></span><span></span><span></span></span><span class="status">${esc(t("searching"))}</span></div><div class="answer"></div></div><div class="right"></div></div>`;
+    $("#thread").appendChild(turn);
+    turn.scrollIntoView({ behavior: "smooth", block: "start" });
+    const mode = st.mode;
+    let text = "";
+    try {
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q, lang: st.lang, mode, history: mode === "answer" ? st.history.slice(-4) : [] }) });
+      const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { done, value } = await reader.read(); if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i; while ((i = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === "sources") $(".status", turn).textContent = t("writing", { n: ev.count });
+          else if (ev.type === "delta") { $(".thinking", turn)?.remove(); text += ev.text; const a = $(".answer", turn); a.classList.add("typing"); a.innerHTML = decorate(esc(text)); }
+          else if (ev.type === "final") renderAnswer(turn, ev.answer, mode);
+        }
+      }
+      if (mode === "answer") st.history.push({ role: "user", content: q }, { role: "assistant", content: text });
+    } catch (e) {
+      $(".left", turn).innerHTML = `<div class="note">${esc(t("err"))}</div>`;
+    }
+    st.busy = false; $("#send").disabled = false; qEl.focus();
+  }
+
+  const decorate = (html) => html.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, (_, k) => `<span class="verdict v-${k}">${esc(t("v_" + k))}</span>`);
+
+  function renderAnswer(turn, a, mode) {
+    const left = $(".left", turn), right = $(".right", turn);
+    $(".thinking", turn)?.remove();
+    const ans = $(".answer", turn); ans.classList.remove("typing");
+    if (a.no_answer || (!a.segments.length && !a.related.length)) {
+      ans.innerHTML = ""; left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t("no_answer"))}</div>`);
+      $("#landing2").classList.remove("hidden"); return;
+    }
+    if (!a.segments.length) {
+      ans.innerHTML = "";
+      left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t(a.error ? "err" : "offline"))}</div>`);
+      right.innerHTML = `<div class="evh">${esc(t("related"))}</div>` + a.related.map((c) => card(c)).join("");
+      bindCards(right); return;
+    }
+    ans.innerHTML = a.segments.map((s) => {
+      const cites = s.cites.map((n) => `<button class="cite" data-n="${n}">${n}</button>`).join("");
+      const tip = s.unmatched.length ? ` title="${esc(t("verify_bad", { n: 1 }))}: ${esc(s.unmatched.join(", "))}"` : "";
+      return `<span class="seg${s.ok ? "" : " bad"}"${tip}>${decorate(esc(s.text))}</span>${cites}`;
+    }).join("");
+    if (a.verify && a.verify.facts) {
+      left.insertAdjacentHTML("beforeend", a.verify.bad
+        ? `<div class="check warn">⚠ ${esc(t("verify_bad", { n: a.verify.bad }))}</div>`
+        : `<div class="check ok">✓ ${esc(t("verify_ok"))}</div>`);
+    }
+    if (a.cached) left.insertAdjacentHTML("beforeend", `<div class="hint" style="margin-top:8px">${esc(t("cached"))}</div>`);
+    if (a.truncated) left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t("truncated"))}</div>`);
+    right.innerHTML = `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
+    bindCards(right);
+    $$(".cite", ans).forEach((b) => b.onclick = () => {
+      const el = $(`.ev[data-n="${b.dataset.n}"]`, right); if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash", "open"); setTimeout(() => el.classList.remove("flash"), 1600);
+    });
+  }
+
+  function highlight(text, quotes) {
+    let html = esc(text);
+    [...quotes].sort((a, b) => b.length - a.length).forEach((q) => { const e = esc(q.trim()); if (e.length >= 8 && html.includes(e)) html = html.replace(e, `<mark>${e}</mark>`); });
+    return html;
+  }
+  function card(c) {
+    const quote = c.quotes && c.quotes.length ? c.quotes[0] : c.text.slice(0, 220) + (c.text.length > 220 ? "…" : "");
+    return `<div class="ev" data-n="${c.n ?? ""}">
+      <div class="top">${c.n ? `<span class="num">${c.n}</span>` : ""}<span class="tag t${c.tier}">${esc(t("t" + c.tier))}</span>
+        <span class="tag ${c.type === "legend" ? "tl" : "tf"}">${esc(t(c.type))}</span><span class="tag tlang">${esc(c.lang.toUpperCase())}</span></div>
+      <div class="title">${esc(c.title)}</div><div class="author">${esc(c.author)}</div>
+      <blockquote>${esc(quote)}</blockquote>
+      <div class="full">${highlight(c.text, c.quotes || [])}</div>
+      <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
+    </div>`;
+  }
+  const bindCards = (root) => $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
+
+  // ---------------- исследовать: карта ----------------
+  let map = null, layer = null, chosen = null;
+  function initExplore() {
+    if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
+    map = L.map("map", { scrollWheelZoom: false }).setView([47.5, 67], 4.4);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 12 }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+    $("#year").oninput = drawPlaces;
+    loadPlaces(); loadGame();
+  }
+  function renderEras() {
+    $("#eras").innerHTML = ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
+    $$("#eras button").forEach((b) => b.onclick = () => { const e = ERAS[+b.dataset.i]; $("#year").value = e.y ?? 2000; st.allEras = e.y === null; drawPlaces(); });
+    st.allEras = st.allEras ?? true;
+  }
+  const fmtYear = (y) => y < 0 ? ({ kk: `б.з.д. ${-y}`, ru: `${-y} до н.э.`, en: `${-y} BCE` })[st.lang] : String(y);
+  async function loadPlaces() { st.places = await (await fetch(`/api/places?lang=${st.lang}`)).json(); drawPlaces(); }
+  function drawPlaces() {
+    if (!layer) return;
+    const y = +$("#year").value; const all = st.allEras !== false && y >= 2000;
+    $$("#eras button").forEach((b) => { const e = ERAS[+b.dataset.i]; b.classList.toggle("on", all ? e.y === null : e.y === y); });
+    const shown = st.places.filter((p) => all || !p.period || (p.period[0] <= y && p.period[1] >= y));
+    $("#eraLabel").textContent = all ? `${t("all_eras")} · ${shown.length} ${t("sites_shown")}` : `${fmtYear(y)} · ${shown.length} ${t("sites_shown")}`;
+    layer.clearLayers();
+    shown.forEach((p) => {
+      const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });
+      m.bindTooltip(esc(p.title)); m.on("click", () => showPlace(p)); m.addTo(layer);
+    });
+  }
+  function showPlace(p) {
+    chosen = p.id;
+    $("#placePanel").innerHTML = `<div class="place">${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<div class="body">
+      <h3>${esc(p.title)}</h3><div class="meta"><b>${esc(t("region"))}:</b> ${esc(p.region || "—")}<br><b>${esc(t("period"))}:</b> ${esc(p.period_text || "—")}<br><b>${esc(t("type"))}:</b> ${esc(p.type || "—")}</div>
+      ${p.image ? `<div class="hint">${esc(t("photo"))}</div>` : ""}
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="tell">${esc(t("tell_me"))}</button><a class="btn ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
+      <div id="placeAns" style="margin-top:14px"></div></div></div>`;
+    $("#tell").onclick = async () => {
+      const box = $("#placeAns"); box.innerHTML = `<div class="thinking"><span class="dots"><span></span><span></span><span></span></span>${esc(t("searching"))}</div>`;
+      const id = p.id; const a = await (await fetch(`/api/place/${encodeURIComponent(id)}?lang=${st.lang}`)).json();
+      if (chosen !== id) return;
+      box.innerHTML = `<div class="answer" style="font-size:.98rem"></div><div class="right" style="margin-top:12px"></div>`;
+      const fake = document.createElement("div"); fake.innerHTML = `<div class="left"></div>`;
+      if (a.segments.length) {
+        $(".answer", box).innerHTML = a.segments.map((s) => `<span>${esc(s.text)}</span>${s.cites.map((n) => `<span class="cite">${n}</span>`).join("")}`).join("");
+        $(".right", box).innerHTML = a.evidence.slice(0, 2).map((c) => card(c)).join(""); bindCards(box);
+      } else {
+        $(".answer", box).innerHTML = `<div class="note">${esc(t(a.error ? "err" : "offline"))}</div>`;
+        $(".right", box).innerHTML = a.related.slice(0, 2).map((c) => card(c)).join(""); bindCards(box);
+      }
+    };
+  }
+
+  // ---------------- игра ----------------
+  async function loadGame() {
+    const items = await (await fetch(`/api/game?lang=${st.lang}`)).json();
+    st.game = { items, i: 0, score: 0, streak: 0, answered: null };
+    drawGame();
+  }
+  function drawGame() {
+    const g = st.game; const box = $("#game"); if (!g) return;
+    if (g.i >= g.items.length) {
+      box.innerHTML = `<h2>${esc(t("game_title"))}</h2><div class="claim">${esc(t("g_done", { s: g.score, n: g.items.length }))}</div><button class="btn ghost" id="again">${esc(t("g_again"))}</button>`;
+      $("#again").onclick = loadGame; return;
+    }
+    const it = g.items[g.i];
+    box.innerHTML = `<h2>🎲 ${esc(t("game_title"))}</h2><div class="sub">${esc(t("game_sub"))}</div>
+      <div class="score"><span>${esc(t("g_q"))}: ${g.i + 1}/${g.items.length}</span><span>${esc(t("g_score"))}: ${g.score}</span><span>${esc(t("g_streak"))}: ${g.streak >= 2 ? "🔥 " : ""}${g.streak}</span></div>
+      <div class="claim">«${esc(it.claim)}»</div><div id="gbody"></div>`;
+    if (g.answered === null) {
+      $("#gbody").innerHTML = `<div class="choices">${["fact", "myth", "legend"].map((v) => `<button data-v="${v}">${esc(t("g_" + v))}</button>`).join("")}</div>`;
+      $$("#gbody button").forEach((b) => b.onclick = () => {
+        g.answered = b.dataset.v; const ok = g.answered === it.verdict; g.score += ok ? 1 : 0; g.streak = ok ? g.streak + 1 : 0; drawGame();
+      });
+    } else {
+      const ok = g.answered === it.verdict;
+      $("#gbody").innerHTML = `<div class="verdictbox ${ok ? "ok" : "no"}"><b>${esc(t(ok ? "g_right" : "g_wrong"))}</b> ${esc(it.explain)}</div>
+        ${it.evidence ? card(it.evidence) : ""}<button class="btn ghost" id="gnext" style="margin-top:6px">${esc(t("g_next"))}</button>`;
+      bindCards($("#gbody"));
+      $("#gnext").onclick = () => { g.i += 1; g.answered = null; drawGame(); };
+    }
+  }
+
+  // ---------------- о проекте ----------------
+  function renderAbout() {
+    $("#steps").innerHTML = STEPS[st.lang].map(([h, p]) => `<div class="step"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("");
+    $("#tiers").innerHTML = TIERS[st.lang].map(([h, p], i) => `<div class="step"><span class="tag t${i + 1}">${esc(h)}</span><p style="margin-top:10px">${esc(p)}</p></div>`).join("");
+  }
+
+  applyLang(); route(); loadMeta();
+})();

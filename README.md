@@ -40,8 +40,10 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 copy .env.example .env        # затем вставьте ANTHROPIC_API_KEY в .env
 .venv\Scripts\python scripts\build_index.py
-.venv\Scripts\streamlit run app\main.py
+.venv\Scripts\python -m uvicorn app.server:app --port 8000   # новый веб-интерфейс: http://localhost:8000
 ```
+
+Старый интерфейс на Streamlit (`app/main.py`) сохранён как резерв: `.venv\Scripts\streamlit run app\main.py`.
 
 Без ключа приложение работает в **офлайн-режиме**: показывает найденные фрагменты источников без генерации ответа.
 

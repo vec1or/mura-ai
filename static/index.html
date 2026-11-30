@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mura AI — история Казахстана с доказательствами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#ask"><span class="logo-mark">◈</span>Mura AI</a>
+    <nav>
+      <a href="#ask" data-view="ask">💬 <span data-i="nav_ask"></span></a>
+      <a href="#explore" data-view="explore">🗺️ <span data-i="nav_explore"></span></a>
+      <a href="#about" data-view="about">ℹ️ <span data-i="nav_about"></span></a>
+    </nav>
+    <div class="langs">
+      <button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== Спросить ===== -->
+  <section id="view-ask">
+    <div id="landing">
+      <div class="hero">
+        <h1 data-i="hero_title" data-html></h1>
+        <p data-i="hero_sub"></p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+    <div id="thread"></div>
+    <div class="composer" id="composer">
+      <div class="modes">
+        <button data-mode="answer" class="on" data-i="mode_answer"></button>
+        <button data-mode="factcheck" data-i="mode_check"></button>
+      </div>
+      <div class="row">
+        <textarea id="q" rows="1"></textarea>
+        <button class="send" id="send" aria-label="send">↑</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <div id="landing2">
+      <div class="dyk" id="dyk"></div>
+      <h2 class="sect" data-i="start_here"></h2>
+      <div class="colls" id="colls"></div>
+    </div>
+  </section>
+
+  <!-- ===== Исследовать ===== -->
+  <section id="view-explore" class="hidden">
+    <div class="hero" style="padding-top:36px"><h1 data-i="explore_title" data-html></h1><p data-i="explore_sub"></p></div>
+    <div class="slider">
+      <div class="lbl"><span data-i="era"></span><b id="eraLabel"></b></div>
+      <input type="range" id="year" min="-3000" max="2000" step="50" value="2000">
+      <div class="era" id="eras"></div>
+    </div>
+    <div class="explore-grid">
+      <div id="map"></div>
+      <div id="placePanel"><div class="place"><div class="empty" data-i="pick_place"></div></div></div>
+    </div>
+    <div class="game" id="game"></div>
+  </section>
+
+  <!-- ===== О проекте ===== -->
+  <section id="view-about" class="hidden">
+    <div class="hero" style="padding-top:36px"><h1 data-i="about_title" data-html></h1><p data-i="about_sub"></p></div>
+    <div class="steps" id="steps"></div>
+    <h2 class="sect" data-i="tiers_title"></h2>
+    <div class="steps" id="tiers"></div>
+    <h2 class="sect" data-i="honest_title"></h2>
+    <div class="note" data-i="honest" style="font-size:.95rem;line-height:1.6"></div>
+  </section>
+</main>
+<footer>ITFest 2026 · History &amp; Culture in Motion · Mura AI · Қалжан Даниал Бахытұлы</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/i18n.js?v=2"></script>
+<script src="/static/app.js?v=2"></script>
+</body>
+</html>

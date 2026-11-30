@@ -1,0 +1,258 @@
+"""Mura AI — веб-сервер (FastAPI) для нового интерфейса.
+
+Запуск:  python -m uvicorn app.server:app --port 8000
+Ядро (поиск, Claude, проверка цитат, кэш) — то же, что в Streamlit-версии.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import queue
+import random
+import sqlite3
+import threading
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from app import config
+from app.cache import AnswerCache
+from app.corpus import Chunk, load_sources
+from app.geo import places
+from app.llm import Answer, generate, offline_answer
+from app.retriever import Retriever
+from app.verify import check_answer
+
+log = logging.getLogger("mura.server")
+STATIC = Path(__file__).resolve().parent.parent / "static"
+MODES = {"answer", "factcheck"}
+
+app = FastAPI(title="Mura AI", docs_url=None, redoc_url=None)
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+# ---------------- ресурсы (загружаются один раз) ----------------
+_lock = threading.Lock()
+_ret: list[Retriever] = []
+
+
+def retriever() -> Retriever:
+    """Модель поиска грузится один раз; параллельные первые запросы ждут одну загрузку, а не запускают свою."""
+    if not _ret:
+        with _lock:
+            if not _ret:
+                r = Retriever()
+                r.search("warmup", k=1)
+                _ret.append(r)
+    return _ret[0]
+
+
+@lru_cache(maxsize=1)
+def n_fragments() -> int:
+    con = sqlite3.connect(config.DB_PATH)
+    try:
+        return con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+    finally:
+        con.close()
+
+
+@lru_cache(maxsize=1)
+def sources():
+    return load_sources()
+
+
+@lru_cache(maxsize=1)
+def cache() -> AnswerCache:
+    return AnswerCache(retriever().chunks)
+
+
+def _yaml(name: str):
+    return yaml.safe_load((config.DATA_DIR / name).read_text(encoding="utf-8"))
+
+
+@app.on_event("startup")
+def warm() -> None:
+    # прогрев в фоне: страница открывается сразу, модель поиска догружается параллельно
+    threading.Thread(target=lambda: (retriever(), sources(), cache()), daemon=True).start()
+
+
+# ---------------- сериализация ----------------
+def source_card(c: Chunk, lang: str, n: int | None = None, quotes: list[str] | None = None) -> dict:
+    s = sources()[c.source_id]
+    return {
+        "n": n, "source_id": s.id, "title": s.title_for(c.lang), "author": s.author, "tier": s.tier,
+        "type": c.type, "lang": c.lang, "url": s.url_for(c.lang), "license": s.license, "section": c.section,
+        "text": c.text, "quotes": [q for q in (quotes or []) if q and q.strip()],
+        "region": (s.meta or {}).get("location", ""), "period": (s.meta or {}).get("period", ""),
+    }
+
+
+def answer_json(ans: Answer, lang: str) -> dict:
+    out = {"error": ans.error, "offline": ans.offline, "cached": ans.cached, "truncated": ans.truncated,
+           "segments": [], "evidence": [], "related": []}
+    if ans.offline or ans.error or not ans.segments:
+        out["related"] = [source_card(h.chunk, lang) for h in ans.hits[:4]]
+        out["no_answer"] = not ans.hits
+        return out
+    used = ans.used_hit_indices()
+    num = {hi: n for n, hi in enumerate(used, 1)}
+    checks = check_answer(ans.segments, ans.hits)
+    for seg, chk in zip(ans.segments, checks, strict=True):
+        out["segments"].append({
+            "text": seg.text,
+            "cites": sorted({num[c.hit_index] for c in seg.citations}),
+            "ok": chk.ok, "unmatched": sorted(chk.unmatched),
+        })
+    for hi in used:
+        quotes = [c.cited_text for s in ans.segments for c in s.citations if c.hit_index == hi]
+        out["evidence"].append(source_card(ans.hits[hi].chunk, lang, num[hi], quotes))
+    out["related"] = [source_card(h.chunk, lang) for i, h in enumerate(ans.hits) if i not in used][:3]
+    out["verify"] = {"facts": sum(c.has_facts for c in checks), "bad": sum(not c.ok for c in checks)}
+    return out
+
+
+# ---------------- API ----------------
+class AskIn(BaseModel):
+    q: str = Field(min_length=1, max_length=1500)
+    lang: str = "ru"
+    mode: str = "answer"
+    history: list[dict] = Field(default_factory=list, max_length=8)
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/health")
+def health():
+    ready = bool(_ret)
+    return {"ready": ready, "llm": config.has_api_key(), "model": config.LLM_MODEL}
+
+
+@app.get("/api/meta")
+def meta(lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    src = sources()
+    return {
+        "stats": {"sources": len(src), "fragments": n_fragments(), "places": len(places(src, lang)),
+                  "unesco": sum(1 for s in src.values() if s.tier == 1)},
+        "collections": _yaml("collections.yaml")["collections"],
+        "llm": config.has_api_key(),
+    }
+
+
+@app.get("/api/didyouknow")
+def did_you_know(lang: str = "ru"):
+    """Карточка «А вы знали?» — только подтверждённые факты из игры, с источником."""
+    items = [i for i in _yaml("myths.yaml")["items"] if i["verdict"] == "fact"]
+    it = random.choice(items)
+    return {"text": it["claim"].get(lang) or it["claim"]["ru"], "explain": it["explain"].get(lang, ""),
+            "source": sources()[it["evidence"]["source"]].title_for(lang)}
+
+
+@app.post("/api/ask")
+def ask(body: AskIn):
+    lang = body.lang if body.lang in config.LANGS else "ru"
+    mode = body.mode if body.mode in MODES else "answer"
+    q = body.q.strip()
+    history = [{"role": h.get("role"), "content": str(h.get("content", ""))[:4000]}
+               for h in body.history if h.get("role") in ("user", "assistant") and h.get("content")]
+    if mode == "factcheck":
+        history = []
+    r = retriever()
+    hits = r.search(q, lang=lang, k=8 if mode == "factcheck" else 6)
+    cache_q = q if mode == "answer" else f"[{mode}] {q}"
+
+    def stream():
+        def line(obj):
+            return json.dumps(obj, ensure_ascii=False) + "\n"
+
+        if not hits:
+            yield line({"type": "final", "answer": answer_json(Answer([], []), lang)})
+            return
+        cached = cache().get(cache_q, lang, None) if not history else None
+        if cached:
+            yield line({"type": "final", "answer": answer_json(cached, lang)})
+            return
+        if not config.has_api_key():
+            yield line({"type": "final", "answer": answer_json(offline_answer(hits), lang)})
+            return
+        yield line({"type": "sources", "count": len(hits)})
+        qu: queue.Queue = queue.Queue()
+        result: dict = {}
+
+        def work():
+            try:
+                result["ans"] = generate(q, hits, sources(), lang, history=history,
+                                         on_text=lambda d: qu.put(("delta", d)), mode=mode)
+            except Exception:  # noqa: BLE001 — внутренние детали только в лог
+                log.exception("generation failed")
+                result["ans"] = Answer([], hits, error="unexpected")
+            qu.put(("done", None))
+
+        threading.Thread(target=work, daemon=True).start()
+        while True:
+            kind, payload = qu.get()
+            if kind == "delta":
+                yield line({"type": "delta", "text": payload})
+            else:
+                break
+        ans = result["ans"]
+        if not history:
+            cache().put(cache_q, lang, None, ans)
+        yield line({"type": "final", "answer": answer_json(ans, lang)})
+
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+@app.get("/api/places")
+def api_places(lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    return [{"id": p.source_id, "title": p.title, "lat": p.lat, "lon": p.lon, "period": p.period,
+             "period_text": p.period_text, "region": p.region, "type": p.type, "image": p.image, "tier": p.tier,
+             "url": sources()[p.source_id].url_for(lang)} for p in places(sources(), lang)]
+
+
+@app.get("/api/place/{source_id}")
+def api_place(source_id: str, lang: str = "ru"):
+    """Рассказ о памятнике — ответ только по его собственному источнику."""
+    if source_id not in sources():
+        raise HTTPException(404)
+    s = sources()[source_id]
+    q = {"kk": "«{t}» туралы айтып беріңізші: бұл не, қай кезең, неге маңызды?",
+         "ru": "Расскажи о памятнике «{t}»: что это, какой период и чем он важен?",
+         "en": "Tell me about “{t}”: what is it, which period, and why does it matter?"}[lang].format(t=s.title_for(lang))
+    hits = retriever().search(q, lang=lang, source_ids={source_id}, min_score=0.0, k=6)
+    key = f"[place:{source_id}] {q}"
+    ans = cache().get(key, lang, None)
+    if not ans:
+        ans = generate(q, hits, sources(), lang) if config.has_api_key() else offline_answer(hits)
+        cache().put(key, lang, None, ans)
+    return answer_json(ans, lang)
+
+
+@app.get("/api/game")
+def api_game(lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    chunks = retriever().chunks
+    out = []
+    for it in _yaml("myths.yaml")["items"]:
+        ev = it["evidence"]
+        card = None
+        for lg in [lang] + [x for x in config.LANGS if x != lang]:
+            key = (ev["contains"].get(lg) or "").lower()
+            c = next((c for c in chunks if key and c.source_id == ev["source"] and c.lang == lg and key in c.text.lower()), None)
+            if c:
+                pos = c.text.lower().find(key)
+                card = source_card(c, lang, quotes=[c.text[pos:pos + 180]])
+                break
+        out.append({"id": it["id"], "claim": it["claim"][lang], "verdict": it["verdict"],
+                    "explain": it["explain"][lang], "evidence": card})
+    random.shuffle(out)
+    return out
