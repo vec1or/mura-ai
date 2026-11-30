@@ -1,0 +1,14 @@
+# Официальные видео ЮНЕСКО к источникам (YouTube-ролики, встроенные на страницах ich.unesco.org и whc.unesco.org).
+# Ключ — id источника. Встраиваются через youtube-nocookie.com.
+videos:
+  unesco_yasawi: {youtube: 3g6sDCPVqjI, credit: "UNESCO/NHK", page: "https://whc.unesco.org/en/list/1103/video/"}
+  ich_korkyt: {youtube: bwf8DXUI0Xs, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01399"}
+  ich_aitys: {youtube: hKBG6JmJK0k, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/00997"}
+  ich_kuy: {youtube: f4AAkHMNBhw, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/00996"}
+  ich_orteke: {youtube: tutNpA5-ZGg, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01878"}
+  ich_nauryz: {youtube: 5NfrnoMO0Fs, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/02097"}
+  ich_kuresi: {youtube: QfhVoU7vOt4, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01085"}
+  ich_togyzqumalaq: {youtube: 1ij2lyyBMME, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01597"}
+  ich_falconry: {youtube: WSSJIb20m3U, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01708"}
+  ich_flatbread: {youtube: bCOVtnQE3sE, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01181"}
+  ich_kozhanasyr: {youtube: LuVsJsKE6nQ, credit: "UNESCO ICH", page: "https://ich.unesco.org/en/RL/01705"}

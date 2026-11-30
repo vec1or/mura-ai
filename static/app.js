@@ -136,7 +136,7 @@
     }
     if (a.cached) left.insertAdjacentHTML("beforeend", `<div class="hint" style="margin-top:8px">${esc(t("cached"))}</div>`);
     if (a.truncated) left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t("truncated"))}</div>`);
-    right.innerHTML = `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
+    right.innerHTML = videoBlock(a.video) + `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
     bindCards(right);
     $$(".cite", ans).forEach((b) => b.onclick = () => {
       const el = $(`.ev[data-n="${b.dataset.n}"]`, right); if (!el) return;
@@ -160,6 +160,9 @@
       <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
     </div>`;
   }
+  const videoBlock = (v) => v && /^[A-Za-z0-9_-]{11}$/.test(v.youtube) ? `<div class="evh">▶ ${esc(t("video"))}</div>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
+    <div class="hint" style="margin:4px 0 14px">${esc(v.credit || "UNESCO")} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : "";
   const bindCards = (root) => $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
 
   // ---------------- исследовать: карта ----------------

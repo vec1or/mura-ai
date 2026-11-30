@@ -93,18 +93,37 @@ def source_card(c: Chunk, lang: str, n: int | None = None, quotes: list[str] | N
         "type": c.type, "lang": c.lang, "url": s.url_for(c.lang), "license": s.license, "section": c.section,
         "text": c.text, "quotes": [q for q in (quotes or []) if q and q.strip()],
         "region": (s.meta or {}).get("location", ""), "period": (s.meta or {}).get("period", ""),
+        "video": videos().get(s.id, {}).get("youtube"),
     }
+
+
+@lru_cache(maxsize=1)
+def videos() -> dict:
+    return (_yaml("videos.yaml") or {}).get("videos", {})
+
+
+def video_for(source_ids: list[str]) -> dict | None:
+    """Официальное видео ЮНЕСКО к первому источнику ответа, у которого оно есть."""
+    for sid in source_ids:
+        v = videos().get(sid)
+        if v:
+            return {**v, "source_id": sid, "title": sources()[sid].title_for("en") if sid in sources() else ""}
+    return None
 
 
 def answer_json(ans: Answer, lang: str) -> dict:
     out = {"error": ans.error, "offline": ans.offline, "cached": ans.cached, "truncated": ans.truncated,
-           "segments": [], "evidence": [], "related": []}
+           "segments": [], "evidence": [], "related": [],
+           "video": None}
     if ans.offline or ans.error or not ans.segments:
         out["related"] = [source_card(h.chunk, lang) for h in ans.hits[:4]]
         out["no_answer"] = not ans.hits
+        out["video"] = video_for([h.chunk.source_id for h in ans.hits[:2]])
         return out
     used = ans.used_hit_indices()
     num = {hi: n for n, hi in enumerate(used, 1)}
+    # видео — только от источников, на которые ответ действительно ссылается
+    out["video"] = video_for([ans.hits[i].chunk.source_id for i in used])
     checks = check_answer(ans.segments, ans.hits)
     for seg, chk in zip(ans.segments, checks, strict=True):
         out["segments"].append({

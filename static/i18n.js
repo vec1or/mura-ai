@@ -33,6 +33,7 @@ window.I18N = {
     ru: "Мавзолей Ходжи Ахмеда Ясави построил Чингисхан в XIII веке, и его строительство было полностью завершено. В 2003 году мавзолей внесли в список ЮНЕСКО. Арыстан Баб прожил 600 лет.",
     en: "The Mausoleum of Khoja Ahmed Yasawi was built by Genghis Khan in the 13th century and was fully completed. It was inscribed on the UNESCO list in 2003. Arystan Bab lived for 600 years.",
   },
+  video: { kk: "ЮНЕСКО бейнесі", ru: "Видео ЮНЕСКО", en: "UNESCO video" },
   dyk: { kk: "Білесіз бе?", ru: "А вы знали?", en: "Did you know?" },
   start_here: { kk: "Неден бастаймыз?", ru: "С чего начать", en: "Where to start" },
   evidence: { kk: "Дәлелдер", ru: "Доказательства", en: "Evidence" },
