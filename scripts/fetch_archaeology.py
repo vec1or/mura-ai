@@ -29,6 +29,9 @@ CATALOG = RAW / "catalog.json"
 DETAILS = RAW / "details_ru.json"
 BASE = "https://archaeology.kz"
 LANG_PREFIX = {"ru": "/ru", "en": "/en", "kk": ""}
+REGION_CAP = 10
+# приоритетные коллекции финала: Туркестан/Отрар, Сырдарья (Коркыт ата, Сыганак), Жетысу/Тараз (Шёлковый путь)
+PRIORITY_CAPS = {"Түркістан облысы": 30, "Кызылординская область": 20, "Жамбылская область": 20, "Алматинская область": 12}
 UA = "MuraAI-student-project/0.1 (educational, non-commercial; polite crawler 1 req/s)"
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -133,9 +136,20 @@ def region_of(d: dict) -> str:
 
 def cmd_select(top: int, min_chars: int):
     det = json.loads(DETAILS.read_text(encoding="utf-8"))
-    cands = [(hid, d) for hid, d in det.items() if len(d.get("text", "")) >= min_chars]
+    # только с координатами (для карты) и достаточно подробным описанием; не больше per_region на область,
+    # чтобы база покрывала всю страну, а не одну область
+    cands = [(hid, d) for hid, d in det.items() if len(d.get("text", "")) >= min_chars and d.get("lat")]
     cands.sort(key=lambda x: -len(x[1]["text"]))
-    chosen = cands[:top]
+    per_region: dict[str, int] = {}
+    chosen = []
+    for hid, d in cands:
+        r = region_of(d)
+        if per_region.get(r, 0) >= PRIORITY_CAPS.get(r, REGION_CAP):
+            continue
+        per_region[r] = per_region.get(r, 0) + 1
+        chosen.append((hid, d))
+        if len(chosen) >= top:
+            break
     registry = []
     for hid, d in chosen:
         sid = f"arch_{hid}"
@@ -168,7 +182,7 @@ def cmd_select(top: int, min_chars: int):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["catalog", "details", "select"])
-    ap.add_argument("--top", type=int, default=60)
-    ap.add_argument("--min-chars", type=int, default=2500)
+    ap.add_argument("--top", type=int, default=150)
+    ap.add_argument("--min-chars", type=int, default=600)
     a = ap.parse_args()
     {"catalog": cmd_catalog, "details": cmd_details}.get(a.cmd, lambda: cmd_select(a.top, a.min_chars))()

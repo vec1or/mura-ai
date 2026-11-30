@@ -1,0 +1,315 @@
+# Сгенерировано scripts/import_ich.py — нематериальное культурное наследие ЮНЕСКО (элементы с участием Казахстана)
+sources:
+- id: ich_yurt
+  ref: 200
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Traditional knowledge and skills in making Kyrgyz, Kazakh and Karakalpak yurts
+      (Turkic nomadic dwellings)
+    ru: Традиционные знания и навыки изготовления кыргызской, казахской и каракалпакской
+      юрты
+    kk: Қырғыз, қазақ және қарақалпақ киіз үйін жасаудың дәстүрлі білімі мен дағдылары
+  url:
+    en: https://ich.unesco.org/en/RL/traditional-knowledge-and-skills-in-making-kyrgyz-kazakh-and-karakalpak-yurts-turkic-nomadic-dwellings-02284
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2025)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2025'
+- id: ich_betashar
+  ref: 201
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Betashar, traditional wedding ritual
+    ru: Беташар — традиционный свадебный обряд
+    kk: Беташар — дәстүрлі үйлену салты
+  url:
+    en: https://ich.unesco.org/en/RL/betashar-traditional-wedding-ritual-01746
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2024)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2024'
+- id: ich_nauryz
+  ref: 202
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Nawrouz, Novruz, Nauryz (multinational element)
+    ru: Навруз / Наурыз (многонациональный элемент)
+    kk: Наурыз (көпұлтты элемент)
+  url:
+    en: https://ich.unesco.org/en/RL/nawrouz-novruz-nowrouz-nowrouz-nawrouz-nauryz-nooruz-nowruz-navruz-nevruz-nowruz-navruz-02097
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2024)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2024'
+- id: ich_kozhanasyr
+  ref: 203
+  tier: 1
+  collection: folklore
+  topics:
+  - folklore
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Telling tradition of Nasreddin Hodja / Afendi Kozhanasyr anecdotes
+    ru: Традиция рассказывания анекдотов о Ходже Насреддине / Кожанасыре
+    kk: Қожанасыр әзілдерін айту дәстүрі
+  url:
+    en: https://ich.unesco.org/en/RL/telling-tradition-of-nasreddin-hodja-molla-nesreddin-molla-ependi-apendi-afendi-kozhanasyr-anecdotes-01705
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2022)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2022'
+- id: ich_orteke
+  ref: 204
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: 'Orteke, traditional performing art in Kazakhstan: dance, puppet and music'
+    ru: 'Ортеке — традиционное исполнительское искусство Казахстана: танец, кукла
+      и музыка'
+    kk: 'Ортеке — қазақтың дәстүрлі орындаушылық өнері: би, қуыршақ және музыка'
+  url:
+    en: https://ich.unesco.org/en/RL/orteke-traditional-performing-art-in-kazakhstan-dance-puppet-and-music-01878
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2022)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2022'
+- id: ich_falconry
+  ref: 205
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Falconry, a living human heritage
+    ru: Соколиная охота — живое наследие человечества
+    kk: Құсбегілік — адамзаттың тірі мұрасы
+  url:
+    en: https://ich.unesco.org/en/RL/falconry-a-living-human-heritage-01708
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2021)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2021'
+- id: ich_togyzqumalaq
+  ref: 206
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: 'Traditional intelligence and strategy game: Togyzqumalaq, Toguz Korgool,
+      Mangala/Göçürme'
+    ru: Традиционная интеллектуальная игра тогызкумалак
+    kk: 'Дәстүрлі зияткерлік және стратегиялық ойын: тоғызқұмалақ'
+  url:
+    en: https://ich.unesco.org/en/RL/traditional-intelligence-and-strategy-game-togyzqumalaq-toguz-korgool-mangala-gocurme-01597
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2020)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2020'
+- id: ich_korkyt
+  ref: 207
+  tier: 1
+  collection: turkic
+  topics:
+  - turkic
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Heritage of Dede Qorqud/Korkyt Ata/Dede Korkut, epic culture, folk tales and
+      music
+    ru: 'Наследие Коркыт ата / Деде Коркута: эпическая культура, сказания и музыка'
+    kk: 'Қорқыт ата мұрасы: эпикалық мәдениет, халық ертегілері мен музыкасы'
+  url:
+    en: https://ich.unesco.org/en/RL/heritage-of-dede-qorqud-korkyt-ata-dede-korkut-epic-culture-folk-tales-and-music-01399
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2018)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2018'
+- id: ich_horse_rites
+  ref: 208
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Traditional spring festive rites of the Kazakh horse breeders
+    ru: Традиционные весенние праздничные обряды казахских коневодов
+    kk: Қазақ жылқышыларының дәстүрлі көктемгі мерекелік салттары
+  url:
+    en: https://ich.unesco.org/en/RL/traditional-spring-festive-rites-of-the-kazakh-horse-breeders-01402
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2018)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2018'
+- id: ich_assyk
+  ref: 209
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Kazakh traditional Assyk games
+    ru: Казахские традиционные игры в асыки
+    kk: Қазақтың дәстүрлі асық ойындары
+  url:
+    en: https://ich.unesco.org/en/RL/kazakh-traditional-assyk-games-01086
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2017)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2017'
+- id: ich_kuresi
+  ref: 210
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Kuresi in Kazakhstan
+    ru: Казакша курес
+    kk: Қазақ күресі
+  url:
+    en: https://ich.unesco.org/en/RL/kuresi-in-kazakhstan-01085
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2016)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2016'
+- id: ich_flatbread
+  ref: 211
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: 'Flatbread making and sharing culture: Lavash, Katyrma, Jupka, Yufka'
+    ru: 'Культура приготовления лепёшек: лаваш, катырма, жупка, юфка'
+    kk: 'Нан пісіру және бөлісу мәдениеті: лаваш, қатырма, жұпка, юфка'
+  url:
+    en: https://ich.unesco.org/en/RL/flatbread-making-and-sharing-culture-lavash-katyrma-jupka-yufka-01181
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2016)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2016'
+- id: ich_aitys
+  ref: 212
+  tier: 1
+  collection: folklore
+  topics:
+  - folklore
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Aitysh/Aitys, art of improvisation
+    ru: Айтыс — искусство импровизации
+    kk: Айтыс — суырыпсалма өнері
+  url:
+    en: https://ich.unesco.org/en/RL/aitysh-aitys-art-of-improvisation-00997
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2015)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2015'
+- id: ich_kuy
+  ref: 213
+  tier: 1
+  collection: culture
+  topics:
+  - culture
+  author: UNESCO Intangible Cultural Heritage
+  title:
+    en: Kazakh traditional art of Dombra Kuy
+    ru: Казахское традиционное искусство домбрового кюя
+    kk: Қазақтың дәстүрлі домбыра күйі өнері
+  url:
+    en: https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996
+  license: UNESCO, Representative List of the Intangible Cultural Heritage of Humanity
+    (inscribed 2014)
+  default_type: fact
+  legend_markers: []
+  meta:
+    location: Нематериальное наследие ЮНЕСКО
+    period: ''
+    type: Нематериальное наследие
+    inscribed: '2014'

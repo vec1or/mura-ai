@@ -23,3 +23,25 @@ terms:
   - {kk: [сарай], ru: [дворц, дворец], en: [palace]}
   - {kk: [қазба], ru: [раскоп], en: [excavation]}
   - {kk: [алқаб], ru: [оазис], en: [oasis]}
+  # --- нематериальное наследие, фольклор, тюркское наследие ---
+  - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
+  - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}
+  - {kk: [күй], ru: [кюй], en: [kuy]}
+  - {kk: [домбыра], ru: [домбр], en: [dombra, dombyra]}
+  - {kk: [қорқыт], ru: [коркыт, коркут], en: [korkyt, qorqud, korkut]}
+  - {kk: [қобыз], ru: [кобыз], en: [kobyz]}
+  - {kk: [наурыз], ru: [наурыз, навруз], en: [nauryz, nowruz]}
+  - {kk: [асық], ru: [асык], en: [assyk]}
+  - {kk: [күрес], ru: [курес], en: [kuresi, wrestling]}
+  - {kk: [тоғызқұмалақ], ru: [тогызкумалак], en: [togyzqumalaq]}
+  - {kk: [беташар], ru: [беташар], en: [betashar]}
+  - {kk: [құсбегі, бүркіт], ru: [соколин, беркут], en: [falconry, eagle]}
+  - {kk: [қымыз, жылқы], ru: [кумыс, коневод, лошад], en: [koumiss, horse]}
+  - {kk: [ортеке], ru: [ортеке], en: [orteke, puppet]}
+  - {kk: [қожанасыр], ru: [насреддин, кожанасыр], en: [nasreddin]}
+  - {kk: [ақын], ru: [акын], en: [akyn]}
+  - {kk: [эпос, жыр], ru: [эпос], en: [epic]}
+  - {kk: [жібек жолы], ru: [шёлков, шелков], en: [silk road]}
+  - {kk: [петроглиф, таңбалы], ru: [петроглиф], en: [petroglyph, rock art]}
+  - {kk: [обасы, оба, қорған], ru: [курган], en: [kurgan, barrow]}
+  - {kk: [қалашық, қала орны], ru: [городищ], en: [settlement, hillfort]}

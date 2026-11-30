@@ -21,3 +21,11 @@ queries:
      kk: "Көк өгіз туралы аңыз не айтады?", ru: "Что говорит легенда о голубом быке?", en: "What does the legend of the blue bull say?"}
   - {id: p10, expect_sources: [arystanbab_archaeology, arystanbab_museum], kind: fact,
      kk: "Арыстанбаб Ясауиге кім болған?", ru: "Кем был Арыстан Баб для Ясави?", en: "Who was Arystan Bab to Yasawi?"}
+  - {id: p11, expect_sources: [ich_korkyt], kind: fact,
+     kk: "Қорқыт ата мұрасы ЮНЕСКО тізіміне қашан енгізілді?", ru: "Когда наследие Коркыт ата внесли в список ЮНЕСКО?", en: "When was the heritage of Korkyt Ata inscribed by UNESCO?"}
+  - {id: p12, expect_sources: [ich_aitys], kind: fact,
+     kk: "Айтыс дегеніміз не?", ru: "Что такое айтыс?", en: "What is aitys?"}
+  - {id: p13, expect_sources: [ich_yurt], kind: fact,
+     kk: "Киіз үйді кім және қалай жасайды?", ru: "Кто и как делает юрту?", en: "Who makes a yurt and how?"}
+  - {id: p14, expect_sources: [unesco_silkroads], kind: fact,
+     kk: "Жібек жолының Тянь-Шань дәлізі қашан қалыптасты?", ru: "Когда сложился Тянь-Шаньский коридор Шёлкового пути?", en: "When did the Tian-shan corridor of the Silk Roads take shape?"}

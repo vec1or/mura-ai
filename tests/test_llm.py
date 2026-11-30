@@ -157,3 +157,14 @@ def test_invalid_citation_index_ignored(fake):
     fake(FakeStream(message([text_block("x", [(7, "nope"), (0, "halted")])])))
     ans = llm.generate("q", HITS, SOURCES, "en")
     assert ans.used_hit_indices() == [0]
+
+
+def test_factcheck_mode_uses_own_prompt_and_no_history(fake):
+    h = fake(FakeStream(message([text_block("[CONTRADICTED] «built by Genghis Khan» — UNESCO: by order of Timur.",
+                                             [(0, "halted in 1405")])])))
+    hist = [{"role": "user", "content": "earlier question"}, {"role": "assistant", "content": "earlier answer"}]
+    ans = llm.generate("Built by Genghis Khan", HITS, SOURCES, "en", history=hist, mode="factcheck")
+    kw = h["client"].calls[0][1]
+    assert "FACT-CHECK" in kw["system"] and "[NOT_FOUND]" in kw["system"]
+    assert len(kw["messages"]) == 1  # история чата в проверку факта не попадает
+    assert ans.text.startswith("[CONTRADICTED]")
