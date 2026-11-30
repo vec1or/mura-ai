@@ -78,7 +78,8 @@ class Retriever:
         self.index = faiss.read_index(str(FAISS_PATH))
 
     def search(self, query: str, lang: str | None = None, topic: str | None = None,
-               k: int = TOP_K, min_score: float = MIN_SCORE) -> list[Hit]:
+               k: int = TOP_K, min_score: float = MIN_SCORE, source_ids: set[str] | None = None) -> list[Hit]:
+        """source_ids — искать только в этих источниках (например, вопрос о памятнике, выбранном на карте)."""
         # Двойной поиск: исходный вопрос + вопрос с переводами ключевых терминов (glossary.yaml).
         # Для каждого фрагмента берём лучшую оценку, поэтому расширение не ухудшает исходные совпадения.
         texts = [query]
@@ -86,7 +87,8 @@ class Retriever:
         if extra:
             texts.append(f"{query} ({extra})")
         qv = embed(texts, "query")
-        n = min(len(self.chunks), 40)
+        # с фильтром по теме/источнику ищем по всему индексу, иначе нужные фрагменты могут не попасть в первые 80
+        n = len(self.chunks) if (topic or source_ids) else min(len(self.chunks), 80)
         scores, ids = self.index.search(qv, n)
         best: dict[int, float] = {}
         for row_s, row_i in zip(scores, ids, strict=True):
@@ -95,7 +97,7 @@ class Retriever:
         cands = []
         for i, s in best.items():
             c = self.chunks[i]
-            if topic and topic not in c.topics:
+            if (topic and topic not in c.topics) or (source_ids and c.source_id not in source_ids):
                 continue
             # межъязыковое сходство у e5 систематически ниже, поэтому для фрагментов на другом языке порог мягче
             thr = min_score if (lang is None or c.lang == lang) else min_score - 0.02

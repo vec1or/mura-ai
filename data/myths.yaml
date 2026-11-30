@@ -1,0 +1,122 @@
+# Игра «Миф или факт?». verdict: fact (подтверждено источником) | myth (источник говорит иное) | legend (народное предание).
+# evidence: источник и ключевая фраза (по языкам), по которой находится подтверждающий фрагмент.
+items:
+  - id: m1
+    verdict: fact
+    claim:
+      ru: "Мавзолей Ходжи Ахмеда Ясави построен по приказу Тимура."
+      kk: "Қожа Ахмет Ясауи кесенесі Әмір Темірдің бұйрығымен салынған."
+      en: "The Mausoleum of Khoja Ahmed Yasawi was built by order of Timur."
+    explain:
+      ru: "Факт. UNESCO: мавзолей строили в 1389–1405 годах по приказу Тимура (Тамерлана)."
+      kk: "Факт. ЮНЕСКО: кесене 1389–1405 жылдары Темірдің (Тамерланның) бұйрығымен салынған."
+      en: "Fact. UNESCO: built between 1389 and 1405 by order of Timur (Tamerlane)."
+    evidence: {source: unesco_yasawi, contains: {en: "by order of Timur", ru: "Тимура (Тамерлана)", kk: "by order of Timur"}}
+
+  - id: m2
+    verdict: myth
+    claim:
+      ru: "Строительство мавзолея Ясави было полностью завершено в начале XV века."
+      kk: "Ясауи кесенесінің құрылысы XV ғасырдың басында толық аяқталды."
+      en: "The construction of the Yasawi mausoleum was fully completed in the early 15th century."
+    explain:
+      ru: "Миф. UNESCO: строительство остановилось в 1405 году со смертью Тимура, и здание так и не было завершено."
+      kk: "Миф. ЮНЕСКО: құрылыс 1405 жылы Темір қайтыс болғанда тоқтап, ғимарат ешқашан аяқталмаған."
+      en: "Myth. UNESCO: construction was halted in 1405 with Timur's death and was never completed."
+    evidence: {source: unesco_yasawi, contains: {en: "never completed", ru: "не совсем законченного", kk: "never completed"}}
+
+  - id: m3
+    verdict: legend
+    claim:
+      ru: "Огромный бык разрушал стены мавзолея Ясави, пока Тимур не возвёл мавзолей над могилой Арыстан Баба."
+      kk: "Алып көк өгіз Ясауи мазарының қабырғаларын құлатып, Темір Арыстанбаб кесенесін салғанша тоқтамаған."
+      en: "A giant bull kept destroying the walls of Yasawi's mausoleum until Timur built a mausoleum over Arystan Bab's grave."
+    explain:
+      ru: "Народное предание. Музей-заповедник «Отырар» приводит этот рассказ как легенду, а не как исторический факт."
+      kk: "Халық аңызы. «Отырар» музей-қорығы бұл оқиғаны тарихи факт ретінде емес, аңыз ретінде келтіреді."
+      en: "Folk legend. The Otyrar Museum-Reserve presents this story as a legend, not as a historical fact."
+    evidence: {source: arystanbab_museum, contains: {kk: "көк өгіз", ru: "голубом быке", en: "blue bull"}}
+
+  - id: m4
+    verdict: legend
+    claim:
+      ru: "Арыстан Баб прожил 300 или даже 600 лет."
+      kk: "Арыстан баб 300 немесе тіпті 600 жыл өмір сүрген."
+      en: "Arystan Bab lived for 300 or even 600 years."
+    explain:
+      ru: "Предание. Ю. А. Ёлгин (Archaeology.kz) пишет, что так говорит легенда, записанная А. Черкасовым."
+      kk: "Аңыз. Ю. А. Ёлгин (Archaeology.kz): бұл А. Черкасов жазып алған аңызда айтылады."
+      en: "Legend. Yu. A. Yolgin (Archaeology.kz): this comes from a legend recorded by A. Cherkasov."
+    evidence: {source: arystanbab_archaeology, contains: {ru: "300 или даже 600 лет", en: "300 or even 600", kk: "600"}}
+
+  - id: m5
+    verdict: fact
+    claim:
+      ru: "Купол над главным залом мавзолея Ясави — самый большой в Центральной Азии."
+      kk: "Ясауи кесенесінің бас залының күмбезі — Орталық Азиядағы ең үлкен күмбез."
+      en: "The dome over the main hall of the Yasawi mausoleum is the largest in Central Asia."
+    explain:
+      ru: "Факт. UNESCO: коническо-сферический купол над главным залом (Казандык) — крупнейший в Центральной Азии."
+      kk: "Факт. ЮНЕСКО: бас зал (Қазандық) үстіндегі конус-сфералық күмбез — Орталық Азиядағы ең үлкені."
+      en: "Fact. UNESCO: the conic-spherical dome over the Main Hall (Kazandyk) is the largest in Central Asia."
+    evidence: {source: unesco_yasawi, contains: {en: "the largest in Central Asia", ru: "the largest in Central Asia", kk: "the largest in Central Asia"}}
+
+  - id: m6
+    verdict: myth
+    claim:
+      ru: "Мавзолей Ясави возводили китайские мастера."
+      kk: "Ясауи кесенесін қытай шеберлері салған."
+      en: "The Yasawi mausoleum was built by Chinese master builders."
+    explain:
+      ru: "Миф. UNESCO: над зданием работали персидские мастера; их решения затем использовали в Самарканде."
+      kk: "Миф. ЮНЕСКО: ғимаратты парсы шеберлері салған; олардың шешімдері кейін Самарқандта қолданылған."
+      en: "Myth. UNESCO: Persian master builders worked on it; their solutions were later used in Samarkand."
+    evidence: {source: unesco_yasawi, contains: {en: "Persian master builders", ru: "персидские зодчие", kk: "Persian master builders"}}
+
+  - id: m7
+    verdict: fact
+    claim:
+      ru: "Мавзолей Ходжи Ахмеда Ясави внесён в Список всемирного наследия ЮНЕСКО в 2003 году."
+      kk: "Қожа Ахмет Ясауи кесенесі 2003 жылы ЮНЕСКО-ның Бүкіләлемдік мұра тізіміне енгізілді."
+      en: "The Mausoleum of Khoja Ahmed Yasawi was inscribed on the UNESCO World Heritage List in 2003."
+    explain:
+      ru: "Факт. UNESCO: объект внесён в Список всемирного наследия в 2003 году по критериям (i), (iii), (iv)."
+      kk: "Факт. ЮНЕСКО: нысан 2003 жылы (i), (iii), (iv) критерийлері бойынша тізімге енгізілген."
+      en: "Fact. UNESCO: inscribed in 2003 under criteria (i), (iii) and (iv)."
+    evidence: {source: unesco_yasawi, contains: {en: "in 2003", ru: "2003 году", kk: "in 2003"}}
+
+  - id: m8
+    verdict: myth
+    claim:
+      ru: "Отрарский оазис орошали воды Амударьи."
+      kk: "Отырар алқабын Әмудария суы суарған."
+      en: "The Otrar oasis was irrigated by the Amu Darya."
+    explain:
+      ru: "Миф. К. М. Байпаков: основными источниками воды оазиса были Арысь и Сырдарья."
+      kk: "Миф. К. М. Байпақов: алқапты сумен қамтамасыз еткен негізгі өзендер — Арыс және Сырдария."
+      en: "Myth. K. M. Baipakov: the oasis was supplied by the Arys and the Syr Darya."
+    evidence: {source: otrar_oasis, contains: {ru: "Арысь и Сырдарья", kk: "Арыс және Сырдария", en: "Arys and Syr Darya"}}
+
+  - id: m9
+    verdict: fact
+    claim:
+      ru: "Последняя крупная перестройка мавзолея-мечети Арыстан Баб была в 1971 году."
+      kk: "Арыстан баб кесене-мешітінің соңғы ірі қайта құрылысы 1971 жылы болды."
+      en: "The last major reconstruction of the Arystan Bab mausoleum-mosque took place in 1971."
+    explain:
+      ru: "Факт. Ю. А. Ёлгин (Archaeology.kz): последняя крупная перестройка относится к 1971 году."
+      kk: "Факт. Ю. А. Ёлгин (Archaeology.kz): соңғы ірі қайта құрылыс 1971 жылға жатады."
+      en: "Fact. Yu. A. Yolgin (Archaeology.kz): the last major reconstruction dates to 1971."
+    evidence: {source: arystanbab_archaeology, contains: {ru: "1971 году", kk: "1971", en: "1971"}}
+
+  - id: m10
+    verdict: fact
+    claim:
+      ru: "На городище Куйрыктобе нашли резные деревянные доски, украшавшие дворец."
+      kk: "Құйрықтөбе қалашығынан сарайды безендірген оюлы ағаш тақтайлар табылған."
+      en: "Carved wooden boards that decorated a palace were found at the Kuyryktobe site."
+    explain:
+      ru: "Факт. К. М. Байпаков: пожар «законсервировал» уникальные резные доски, украшавшие стены парадного зала дворца."
+      kk: "Факт. К. М. Байпақов: өрт зал қабырғаларын безендірген оюлы тақтайлардың шіруін тоқтатып, оларды сақтап қалған."
+      en: "Fact. K. M. Baipakov: a fire 'preserved' unique carved boards that decorated the palace hall."
+    evidence: {source: otrar_oasis, contains: {ru: "резные доски", en: "carved", kk: "оюлы тақтайлар"}}

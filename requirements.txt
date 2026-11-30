@@ -4,3 +4,4 @@ sentence-transformers>=3.0
 faiss-cpu>=1.8
 python-dotenv>=1.0
 pyyaml>=6.0
+beautifulsoup4>=4.12

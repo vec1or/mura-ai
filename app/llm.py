@@ -24,15 +24,27 @@ MAX_RETRIES = 2
 LANG_NAMES = {"kk": "Kazakh (қазақ тілі)", "ru": "Russian", "en": "English"}
 TYPE_LABEL = {"fact": "historical source information", "legend": "FOLK LEGEND / oral tradition (not a verified historical fact)"}
 
-SYSTEM_PROMPT = """You are Mura AI, a careful guide to the history and culture of Kazakhstan (pilot topics: Turkestan and the Mausoleum of Khoja Ahmed Yasawi; Otrar, the Otrar oasis and the Arystan Bab mausoleum). Your audience is school and university students and museum visitors.
+SYSTEM_PROMPT = """You are Mura AI, a careful guide to the history and cultural heritage of Kazakhstan and Central Asia (monuments, ancient cities, archaeology, folklore). Your audience is school and university students and museum visitors.
 
 Rules:
 1. Answer ONLY from the documents provided in the user turn. Do not add facts, dates, numbers or names from your own memory, even if you are sure.
 2. Every factual claim must be supported by a citation to a document.
-3. Each document has a material type in its context. If you use a document marked FOLK LEGEND, say explicitly that this is a folk legend / tradition ("По народному преданию…", "Халық аңызы бойынша…", "According to a folk legend…") and never present it as historical fact. Keep historical information and legends clearly separated.
-4. If the documents do not contain enough information to answer, say so plainly in one or two sentences and suggest what the user could ask about instead (Yasawi mausoleum, Otrar, Arystan Bab). Do not guess.
+3. Each document has a material type in its context. If you use a document marked FOLK LEGEND, say explicitly that this is a folk legend / tradition ("По народному преданию…", "Халық аңызы бойынша…", "According to a folk legend…") and never present it as historical fact. Keep historical information and legends clearly separated. If sources disagree or a date is a researchers' interpretation, say so.
+4. If the documents do not contain enough information to answer, say so plainly in one or two sentences and suggest a related topic the documents do cover. Do not guess.
 5. Write in {lang_name} only, even when the documents are in another language: translate faithfully, keep proper names, dates and numbers exactly as in the documents.
 6. Be concise: 2–5 short paragraphs or a short list. Plain language for students. No headings, no preamble."""
+
+FACTCHECK_PROMPT = """You are Mura AI in FACT-CHECK mode. The user gives a claim or a paragraph about the history or culture of Kazakhstan (often written by another AI chatbot or taken from the internet). Check it ONLY against the documents provided in the user turn.
+
+Procedure:
+1. Split the text into separate checkable statements (max 6). Skip opinions and filler.
+2. For each statement write one short paragraph that starts with exactly one verdict tag, then the statement in quotes, then a one-sentence explanation with a citation to the document that decides it:
+   [SUPPORTED] — the documents confirm it;
+   [CONTRADICTED] — the documents say something different (state what they say, with the correct date/name/number exactly as in the document);
+   [LEGEND] — the documents present it as a folk legend / tradition, not as a historical fact;
+   [NOT_FOUND] — the documents neither confirm nor contradict it (do not use your own knowledge to judge it).
+3. Finish with one line starting with [SUMMARY] giving the overall verdict in a few words.
+Never use knowledge outside the documents. Keep the verdict tags in English exactly as written; write everything else in {lang_name}. No headings, no preamble."""
 
 
 @dataclass
@@ -117,16 +129,18 @@ def _stream(client: anthropic.Anthropic, **kwargs):
 
 
 def generate(question: str, hits: list[Hit], sources: dict[str, Source], lang: str,
-             history: list[dict] | None = None, on_text: Callable[[str], None] | None = None) -> Answer:
+             history: list[dict] | None = None, on_text: Callable[[str], None] | None = None,
+             mode: str = "answer") -> Answer:
+    """mode: "answer" — ответ на вопрос; "factcheck" — проверка утверждения по источникам."""
     if not hits:
         return Answer([], hits)
     client = anthropic.Anthropic(timeout=REQUEST_TIMEOUT_S, max_retries=MAX_RETRIES)
     kwargs = dict(
         model=LLM_MODEL,
         max_tokens=8000,
-        system=SYSTEM_PROMPT.format(lang_name=LANG_NAMES[lang]),
+        system=(FACTCHECK_PROMPT if mode == "factcheck" else SYSTEM_PROMPT).format(lang_name=LANG_NAMES[lang]),
         output_config={"effort": LLM_EFFORT},
-        messages=_build_messages(question, hits, sources, history or []),
+        messages=_build_messages(question, hits, sources, [] if mode == "factcheck" else (history or [])),
     )
 
     def run(stream_mgr):

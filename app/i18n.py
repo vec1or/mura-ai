@@ -99,3 +99,8 @@ T = {
 
 def t(key: str, lang: str):
     return T[key][lang]
+
+# Тексты новых разделов (проверка факта, карта, игра, база наследия) — в отдельном файле
+from app.i18n_extra import NEW as _NEW  # noqa: E402
+
+T.update(_NEW)

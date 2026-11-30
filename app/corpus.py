@@ -27,6 +27,11 @@ class Source:
     license: str
     default_type: str
     legend_markers: list[str] = field(default_factory=list)
+    # Метаданные: регион, период, тип памятника, координаты, изображение; tier — уровень надёжности источника
+    # (1 — международная организация/ЮНЕСКО, 2 — научное или музейное учреждение РК, 3 — энциклопедия)
+    meta: dict = field(default_factory=dict)
+    tier: int = 2
+    collection: str = "monuments"
 
     def title_for(self, lang: str) -> str:
         return self.title.get(lang) or self.title.get("en") or next(iter(self.title.values()))
@@ -47,8 +52,14 @@ class Chunk:
 
 
 def load_sources() -> dict[str, Source]:
-    raw = yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))
-    return {s["id"]: Source(**s) for s in raw["sources"]}
+    """Все реестры источников: data/sources.yaml (ручной) + data/sources_*.yaml (собранные скриптами)."""
+    out: dict[str, Source] = {}
+    for path in [SOURCES_YAML, *sorted(SOURCES_YAML.parent.glob("sources_*.yaml"))]:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for s in raw.get("sources", []):
+            if s["id"] not in out:
+                out[s["id"]] = Source(**s)
+    return out
 
 
 def _paragraphs(text: str) -> list[tuple[str, str]]:

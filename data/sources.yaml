@@ -9,6 +9,9 @@
 sources:
   - id: unesco_yasawi
     ref: 1
+    tier: 1
+    collection: monuments
+    meta: {location: "Түркістан облысы, Түркістан", period: "1389 – 1405", type: "Мавзолей", lat: 43.29769, lon: 68.27106}
     topics: [turkestan]
     author: UNESCO World Heritage Centre
     title:
@@ -24,6 +27,9 @@ sources:
 
   - id: otrar_oasis
     ref: 2
+    tier: 2
+    collection: cities
+    meta: {location: "Түркістан облысы, Отырарский район", period: "-100 – 1800", type: "Городище"}
     topics: [otrar]
     author: "К. М. Байпаков / K. M. Baipakov, Archaeology.kz"
     title:
@@ -40,6 +46,9 @@ sources:
 
   - id: arystanbab_archaeology
     ref: 3
+    tier: 2
+    collection: monuments
+    meta: {location: "Түркістан облысы, Отырарский район", period: "1101 – 2000", type: "Мавзолей", lat: 42.85172, lon: 68.26816}
     topics: [otrar, turkestan]
     author: "Ю. А. Ёлгин / Yu. A. Yolgin, Archaeology.kz"
     title:
@@ -56,6 +65,8 @@ sources:
 
   - id: arystanbab_museum
     ref: 4
+    tier: 2
+    collection: folklore
     topics: [otrar, turkestan]
     author: "Музей-заповедник «Отырар» / Otyrar Museum-Reserve"
     title:
