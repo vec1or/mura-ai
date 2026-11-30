@@ -202,6 +202,43 @@
   // (проверка по Отрару, Туркестану, Таразу, Караганде, Атырау). Для -1500, -500, 600, 1000, 1400 набор
   // противоречит научным источникам (напр., 600 г. — Казахстан пуст, хотя Байпаков: Западнотюркский каганат).
   const BORDER_YEARS = [1650];
+  // ---- ареал эпохи: памятники каталога Института археологии с узкой датировкой ----
+  let eraData = null, eraLayer = null, eraKey = null;
+  function hull(pts) {  // выпуклая оболочка (монотонная цепь), точки [lat, lon]
+    const p = pts.map((x) => [x[1], x[0]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return [];
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (const q of p.slice().reverse()) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)).map(([x, y]) => [y, x]);
+  }
+  const fmtRange = (r) => `${fmtYear(r[0])} — ${fmtYear(r[1])}`;
+  async function drawEra(year) {
+    if (!eraData) eraData = await (await fetch("/static/eras.json?v=1")).json();
+    let key = null;
+    if (year !== null) {
+      const keys = Object.keys(eraData.eras).map(Number);
+      const k = keys.reduce((a, b) => Math.abs(b - year) < Math.abs(a - year) ? b : a);
+      if (Math.abs(k - year) <= 150) key = String(k);
+    }
+    if (key === eraKey) return;
+    eraKey = key;
+    if (eraLayer) { map.removeLayer(eraLayer); eraLayer = null; }
+    if (key === null) { $("#eraInfo").textContent = ""; return; }
+    const era = eraData.eras[key];
+    eraLayer = L.layerGroup();
+    const h = hull(era.points);
+    if (h.length) L.polygon(h, { color: "#C9973B", weight: 2, dashArray: "6 5", fillColor: "#C9973B", fillOpacity: 0.1, interactive: false }).addTo(eraLayer);
+    era.points.forEach(([lat, lon, title, period, url]) => {
+      const m = L.circleMarker([lat, lon], { radius: 3, stroke: false, fillColor: "#B4552F", fillOpacity: 0.75 });
+      m.bindTooltip(`${esc(title)}<br><small>${esc(period)}</small>`);
+      m.on("click", () => window.open(url, "_blank", "noopener"));
+      m.addTo(eraLayer);
+    });
+    eraLayer.addTo(map);
+    $("#eraInfo").textContent = t("era_area", { n: era.points.length, r: fmtRange(era.range) });
+  }
   const borderCache = {};
   const PALETTE = ["#C9973B", "#1F7A73", "#B4552F", "#6B5BA8", "#3F7FB0", "#8A6E3B", "#4E8A3E", "#A0446A"];
   const hue = (s) => PALETTE[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
@@ -258,6 +295,7 @@
     $("#map").classList.toggle("ancient", !all);
     $("#eraNote").classList.toggle("hidden", all);
     drawBorders(all ? null : y);
+    drawEra(all ? null : y);
     layer.clearLayers();
     shown.forEach((p) => {
       const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });

@@ -186,3 +186,5 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .chip:hover { border-color: var(--teal); color: var(--teal); }
 
 .warming { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--gold); margin: 8px 2px 0; }
+
+.era-area { margin-top: 6px; color: var(--legend); font-weight: 600; }

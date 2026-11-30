@@ -84,6 +84,11 @@ window.I18N = {
     ru: "Для этой эпохи открытые данные о границах противоречат нашим научным источникам — поэтому не показываем.",
     en: "For this era the open border data contradicts our scholarly sources — so we don't show it.",
   },
+  era_area: {
+    kk: "🟠 Дәуір ареалы ({r}): осы кезеңмен мерзімделген {n} ескерткіш — Ә. Марғұлан атындағы Археология институтының каталогы бойынша. Нүктені басыңыз — каталогтағы карточка ашылады.",
+    ru: "🟠 Ареал эпохи ({r}): {n} памятников, датированных этим временем, по каталогу Института археологии им. А. Х. Маргулана. Нажмите на точку — откроется карточка в каталоге.",
+    en: "🟠 Era area ({r}): {n} sites dated to this period in the Margulan Institute of Archaeology catalogue. Click a dot to open its catalogue card.",
+  },
   borders_for: { kk: "Шекаралар картасы:", ru: "Карта границ на", en: "Borders as of" },
   all_eras: { kk: "Барлық дәуір", ru: "Все эпохи", en: "All eras" },
   pick_place: { kk: "Картадан ескерткішті таңдаңыз", ru: "Выберите памятник на карте", en: "Pick a site on the map" },
