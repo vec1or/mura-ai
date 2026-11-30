@@ -19,6 +19,7 @@ from app import config  # noqa: E402
 from app.corpus import load_sources  # noqa: E402
 from app.llm import generate  # noqa: E402
 from app.retriever import Retriever  # noqa: E402
+from app.verify import check_answer  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--retrieval", action="store_true", help="проверить только поиск, без вызова LLM")
@@ -39,12 +40,15 @@ for i, q in enumerate(queries, 1):
         retr_ok = bool(found & set(q["expect_sources"]))
     row = {"#": i, "lang": q["lang"], "kind": q["kind"], "question": q["q"],
            "top_score": f"{hits[0].score:.3f}" if hits else "-", "found_sources": ",".join(sorted(found)),
-           "retrieval_ok": retr_ok, "answer": "", "citations": "", "answer_ok": None}
+           "retrieval_ok": retr_ok, "answer": "", "citations": "", "facts_verified": "", "answer_ok": None}
     if not args.retrieval:
         ans = generate(q["q"], hits, sources, q["lang"])
         text = ans.text
         row["answer"] = text if not ans.error else f"ERROR {ans.error}"
         row["citations"] = len(ans.used_hit_indices())
+        checks = check_answer(ans.segments, hits)
+        # фрагменты с датами/числами, подтверждённые цитатой с теми же числами
+        row["facts_verified"] = f"{sum(c.ok for c in checks if c.has_facts)}/{sum(c.has_facts for c in checks)}"
         if q["kind"] == "none":
             # ожидаем отсутствие цитат (модель сообщает, что в базе нет сведений) или пустой поиск
             row["answer_ok"] = (not hits) or row["citations"] == 0
@@ -74,6 +78,9 @@ for lang in config.LANGS:
     ans = [r["answer_ok"] for r in sub if r["kind"] != "none" and r["answer_ok"] is not None]
     non = [r["answer_ok"] for r in sub if r["kind"] == "none" and r["answer_ok"] is not None]
     lines.append(f"| {lang} | {sum(ret)}/{len(ret)} | {sum(ans)}/{len(ans) if ans else '—'} | {sum(non)}/{len(non) if non else '—'} |")
+fv = [tuple(map(int, r["facts_verified"].split("/"))) for r in rows if r["facts_verified"]]
+if fv:
+    lines += ["", f"Даты и числа, подтверждённые цитатами (app/verify.py): {sum(a for a, _ in fv)}/{sum(b for _, b in fv)}"]
 lines += ["", f"Итого поиск: {rate('retrieval_ok', ['fact', 'legend'])}; ответы: {rate('answer_ok', ['fact', 'legend'])}; "
           f"«нет в базе»: {rate('answer_ok', ['none'])}", "", "## Ответы", ""]
 for r in rows:

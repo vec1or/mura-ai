@@ -15,6 +15,7 @@ from app.corpus import Chunk, load_sources  # noqa: E402
 from app.i18n import LANG_LABELS, t  # noqa: E402
 from app.llm import Answer, generate, offline_answer  # noqa: E402
 from app.retriever import Retriever  # noqa: E402
+from app.verify import check_answer  # noqa: E402
 
 st.set_page_config(page_title="Mura AI", page_icon="🕌", layout="wide")
 
@@ -35,6 +36,10 @@ html, body, [class*="css"], .stMarkdown, .stChatMessage { font-family: 'Noto San
 .card-text mark { background: #FBE8A6; padding: 0 2px; border-radius: 3px; }
 .cite { color: #1F7A7A; font-weight: 700; font-size: .8em; vertical-align: super; margin-left: 1px; }
 .small { color: #6B7F82; font-size: .82rem; }
+.unverified { text-decoration: underline dotted #B0583A; text-underline-offset: 3px; }
+.unverified-mark { color: #B0583A; font-size: .8em; vertical-align: super; cursor: help; }
+.verify-ok { color: #1F7A7A; font-size: .85rem; margin-top: .3rem; }
+.verify-warn { color: #A4502F; font-size: .85rem; margin-top: .3rem; }
 .quest-ok { background:#DCEFEE; padding:10px 14px; border-radius:8px; color:#1B3A3F; }
 .quest-bad { background:#F6E1D8; padding:10px 14px; border-radius:8px; color:#5A2A18; }
 </style>
@@ -149,9 +154,15 @@ def render_answer(ans: Answer):
         return
     used = ans.used_hit_indices()
     num = {hi: n for n, hi in enumerate(used, 1)}
+    checks = check_answer(ans.segments, ans.hits)
     parts = []
-    for seg in ans.segments:
-        parts.append(html.escape(seg.text).replace("\n", "  \n"))
+    for seg, chk in zip(ans.segments, checks, strict=True):
+        body = html.escape(seg.text).replace("\n", "  \n")
+        if not chk.ok:
+            # дата/число без подтверждения цитатой — подчёркиваем и объясняем во всплывающей подсказке
+            tip = html.escape(t("unverified_tip", lang) + (": " + ", ".join(sorted(chk.unmatched)) if chk.unmatched else ""))
+            body = f'<span class="unverified" title="{tip}">{body}</span><span class="unverified-mark" title="{tip}">⚠</span>'
+        parts.append(body)
         marks = []
         for c in seg.citations:
             m = f'<span class="cite">[{num[c.hit_index]}]</span>'
@@ -159,6 +170,12 @@ def render_answer(ans: Answer):
                 marks.append(m)
         parts.append("".join(marks))
     st.markdown("".join(parts), unsafe_allow_html=True)
+    n_fact = sum(c.has_facts for c in checks)
+    n_bad = sum(not c.ok for c in checks)
+    if n_bad:
+        st.markdown(f'<div class="verify-warn">⚠ {t("verify_warn", lang).format(n=n_bad)}</div>', unsafe_allow_html=True)
+    elif n_fact:
+        st.markdown(f'<div class="verify-ok">✓ {t("verify_ok", lang)}</div>', unsafe_allow_html=True)
     if ans.truncated:
         st.caption(t("truncated", lang))
     if used:
