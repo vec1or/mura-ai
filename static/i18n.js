@@ -8,9 +8,9 @@ window.I18N = {
     en: "Ask history — <em>get the proof</em>",
   },
   hero_sub: {
-    kk: "Mura AI Қазақстанның тарихы мен мәдениеті туралы тек ЮНЕСКО, Археология институты және музейлер дереккөздері бойынша жауап береді. Әр тұжырымның жанында — түпнұсқадан алынған дәйексөз.",
-    ru: "Mura AI отвечает об истории и культуре Казахстана только по источникам ЮНЕСКО, Института археологии и музеев. Рядом с каждым утверждением — дословная цитата из оригинала.",
-    en: "Mura AI answers questions about Kazakhstan's history and culture only from UNESCO, the Institute of Archaeology and museums. Every claim comes with a verbatim quote from the original.",
+    kk: "Mura AI Қазақстанның тарихы мен мәдениеті туралы тек ЮНЕСКО, Археология институты, музейлер және энциклопедия дереккөздері бойынша жауап береді. Әр тұжырымның жанында — түпнұсқадан алынған дәйексөз.",
+    ru: "Mura AI отвечает об истории и культуре Казахстана только по источникам ЮНЕСКО, Института археологии, музеев и энциклопедии. Рядом с каждым утверждением — дословная цитата из оригинала.",
+    en: "Mura AI answers questions about Kazakhstan's history and culture only from UNESCO, the Institute of Archaeology, museums and an encyclopedia. Every claim comes with a verbatim quote from the original.",
   },
   stat_sources: { kk: "дереккөз", ru: "источников", en: "sources" },
   stat_unesco: { kk: "ЮНЕСКО материалы", ru: "материалов ЮНЕСКО", en: "UNESCO entries" },
@@ -117,9 +117,9 @@ window.I18N = {
   tiers_title: { kk: "Дереккөздердің сенімділік деңгейі", ru: "Уровни надёжности источников", en: "Source reliability tiers" },
   honest_title: { kk: "Шектеулер", ru: "Честно об ограничениях", en: "Honest limitations" },
   honest: {
-    kk: "Mura AI тек өз дереккөздерін біледі: оларда жоқ нәрсені «білмеймін» дейді. Аударманы және тұжырымдардың мағынасын автор тексереді. Archaeology.kz мәтіндері авторлары мен басылымы көрсетіліп пайдаланылады.",
-    ru: "Mura AI знает только свои источники: чего в них нет, на то честно отвечает «не знаю». Смысл утверждений и качество перевода проверяет автор. Материалы Archaeology.kz используются с указанием авторов и издания; ответ на языке пользователя — перевод, а цитата всегда остаётся оригинальной.",
-    en: "Mura AI only knows its sources and says “I don't know” otherwise. The author reviews meaning and translation quality. Archaeology.kz materials are used with authors and publication credited; the answer is a translation, while the quote always stays in the original.",
+    kk: "Mura AI тек өз дереккөздерін біледі: оларда жоқ нәрсені «білмеймін» дейді. Аударманы және тұжырымдардың мағынасын автор тексереді. Archaeology.kz мәтіндері авторлары мен басылымы көрсетіліп пайдаланылады; Уикипедия мәтіндері — CC BY-SA 4.0 лицензиясымен, авторларына сілтеме беріліп.",
+    ru: "Mura AI знает только свои источники: чего в них нет, на то честно отвечает «не знаю». Смысл утверждений и качество перевода проверяет автор. Материалы Archaeology.kz используются с указанием авторов и издания, статьи Википедии — по лицензии CC BY-SA 4.0 со ссылкой на авторов; ответ на языке пользователя — перевод, а цитата всегда остаётся оригинальной.",
+    en: "Mura AI only knows its sources and says “I don't know” otherwise. The author reviews meaning and translation quality. Archaeology.kz materials are used with authors and publication credited, Wikipedia articles under CC BY-SA 4.0 with attribution; the answer is a translation, while the quote always stays in the original.",
   },
 };
 window.STEPS = {
@@ -128,9 +128,9 @@ window.STEPS = {
   en: [["1 · Semantic search", "multilingual-e5 + FAISS and a term glossary find source fragments in any of the three languages."], ["2 · Answer with quotes", "Claude answers only from the retrieved fragments; each claim is tied to a verbatim quote (Citations API)."], ["3 · Verification", "Dates and numbers are automatically checked against quotes; legends are labelled; not in sources — “I don't know”."]],
 };
 window.TIERS = {
-  kk: [["ЮНЕСКО", "Бүкіләлемдік мұра және материалдық емес мәдени мұра тізімдері"], ["Ғылыми · музей", "Ә. Марғұлан атындағы Археология институты (Archaeology.kz), «Отырар» музей-қорығы"], ["Энциклопедия", "Қосымша дереккөз ретінде ғана"]],
-  ru: [["ЮНЕСКО", "Списки всемирного и нематериального культурного наследия"], ["Научный · музей", "Институт археологии им. А. Х. Маргулана (Archaeology.kz), музей-заповедник «Отырар»"], ["Энциклопедия", "Только как вспомогательный источник"]],
-  en: [["UNESCO", "World Heritage and Intangible Cultural Heritage lists"], ["Scholarly · museum", "Margulan Institute of Archaeology (Archaeology.kz), Otyrar Museum-Reserve"], ["Encyclopedia", "Supporting source only"]],
+  kk: [["ЮНЕСКО", "Бүкіләлемдік мұра және материалдық емес мәдени мұра тізімдері"], ["Ғылыми · музей", "Ә. Марғұлан атындағы Археология институты (Archaeology.kz), «Отырар» музей-қорығы"], ["Энциклопедия", "Уикипедия (CC BY-SA 4.0): Қазақ хандығы мен сақтар туралы мақалалар — қосымша дереккөз ретінде ғана"]],
+  ru: [["ЮНЕСКО", "Списки всемирного и нематериального культурного наследия"], ["Научный · музей", "Институт археологии им. А. Х. Маргулана (Archaeology.kz), музей-заповедник «Отырар»"], ["Энциклопедия", "Википедия (CC BY-SA 4.0): статьи о Казахском ханстве и саках — только как вспомогательный источник"]],
+  en: [["UNESCO", "World Heritage and Intangible Cultural Heritage lists"], ["Scholarly · museum", "Margulan Institute of Archaeology (Archaeology.kz), Otyrar Museum-Reserve"], ["Encyclopedia", "Wikipedia (CC BY-SA 4.0): articles on the Kazakh Khanate and the Saka — supporting source only"]],
 };
 window.ERAS = [
   { kk: "Барлығы", ru: "Все эпохи", en: "All eras", y: null },
