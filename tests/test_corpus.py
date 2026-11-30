@@ -41,7 +41,8 @@ def test_short_intro_joins_legend():
 def test_real_corpus_sanity():
     chunks = build_chunks()
     sources = load_sources()
-    assert len(sources) == 4
+    assert len(sources) >= 4  # база расширяется; базовые 4 источника обязаны быть
+    assert {"unesco_yasawi", "otrar_oasis", "arystanbab_archaeology", "arystanbab_museum"} <= set(sources)
     assert {c.lang for c in chunks} == {"kk", "ru", "en"}
     # у каждого источника есть фрагменты; предания есть, но их меньшинство
     assert {c.source_id for c in chunks} == set(sources)

@@ -80,3 +80,20 @@ sources:
     license: "Официальный сайт музея-заповедника"
     default_type: fact
     legend_markers: [аңыз, легенд, предани, legend, өгіз, бык, bull]
+
+  - id: unesco_silkroads
+    ref: 5
+    tier: 1
+    collection: silk_road
+    meta: {location: "Жетісу (Казахстан, Кыргызстан, Китай)", period: "-200 – 1600", type: "Серийный объект: маршруты Шёлкового пути"}
+    topics: [silk_road]
+    author: UNESCO World Heritage Centre
+    title:
+      en: "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor"
+      ru: "Шёлковый путь: сеть маршрутов коридора Чанъань–Тянь-Шань"
+      kk: "Жібек жолы: Чаньань–Тянь-Шань дәлізінің бағыттар желісі"
+    url:
+      en: https://whc.unesco.org/en/list/1442/
+    license: "Description CC-BY-SA IGO 3.0"
+    default_type: fact
+    legend_markers: []
