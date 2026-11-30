@@ -76,6 +76,7 @@
   // ---------------- вопрос → потоковый ответ ----------------
   async function ask(q) {
     q = (q || "").trim(); if (!q || st.busy) return;
+    if (!st.ready) { st.queued = q; $("#warming").classList.remove("hidden"); return; }
     st.busy = true; $("#send").disabled = true; qEl.value = ""; grow();
     $("#landing").classList.add("hidden"); $("#landing2").classList.add("hidden");
     $("#composer").classList.add("docked");
@@ -355,5 +356,22 @@
     $("#tiers").innerHTML = TIERS[st.lang].map(([h, p], i) => `<div class="step"><span class="tag t${i + 1}">${esc(h)}</span><p style="margin-top:10px">${esc(p)}</p></div>`).join("");
   }
 
-  applyLang(); route(); loadMeta();
+  // ---------------- готовность сервера ----------------
+  // Пока модель поиска загружается (30–60 с после запуска), показываем это и не отправляем вопрос «в пустоту».
+  st.ready = false;
+  async function waitReady() {
+    for (;;) {
+      try {
+        const h = await (await fetch("/api/health")).json();
+        if (h.ready) break;
+      } catch { /* сервер ещё стартует */ }
+      $("#warming").classList.remove("hidden");
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    st.ready = true;
+    $("#warming").classList.add("hidden");
+    if (st.queued) { const q = st.queued; st.queued = null; ask(q); }
+  }
+
+  applyLang(); route(); loadMeta(); waitReady();
 })();

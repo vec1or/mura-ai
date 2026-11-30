@@ -41,6 +41,7 @@ window.I18N = {
   q_try: { kk: "Жақсы! Дереккөздерді оқып, тағы бір рет өтіп көріңіз.", ru: "Неплохо! Загляните в источники и попробуйте ещё раз.", en: "Nice! Check the sources and try again." },
   learn_more: { kk: "Тағы не білуге болады", ru: "Узнать больше", en: "Learn more" },
   tell_about: { kk: "«{t}» туралы айтып беріңізші", ru: "Расскажи подробнее: «{t}»", en: "Tell me more about “{t}”" },
+  warming: { kk: "Mura AI жүктелуде — іздеу моделі дайындалып жатыр (≈30 с). Сұрағыңыз дайын болғанда жіберіледі.", ru: "Mura AI загружается — готовим модель поиска (≈30 с). Вопрос отправится, как только всё будет готово.", en: "Mura AI is starting — loading the search model (≈30 s). Your question will be sent as soon as it's ready." },
   dyk: { kk: "Білесіз бе?", ru: "А вы знали?", en: "Did you know?" },
   start_here: { kk: "Неден бастаймыз?", ru: "С чего начать", en: "Where to start" },
   evidence: { kk: "Дәлелдер", ru: "Доказательства", en: "Evidence" },

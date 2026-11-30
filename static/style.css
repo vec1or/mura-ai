@@ -184,3 +184,5 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .more { margin-top: 18px; }
 .chip { display: inline-block; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 13px; margin: 0 6px 8px 0; font-size: .88rem; text-align: left; }
 .chip:hover { border-color: var(--teal); color: var(--teal); }
+
+.warming { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--gold); margin: 8px 2px 0; }

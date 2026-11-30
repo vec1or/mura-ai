@@ -129,3 +129,10 @@ def test_learn_more_excludes_cited_sources(client, monkeypatch):
     assert ans["more"] and len(ans["more"]) <= 3
     assert not cited & {m["source_id"] for m in ans["more"]}
     assert len({m["source_id"] for m in ans["more"]}) == len(ans["more"])  # без повторов
+
+
+def test_health_reports_readiness(client):
+    client.get("/api/meta")  # модель поиска уже загружена тестовым клиентом
+    server.retriever()
+    h = client.get("/api/health").json()
+    assert h["ready"] is True and "model" in h and "llm" in h
