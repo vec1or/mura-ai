@@ -13,7 +13,7 @@
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras();
-    if (map) { loadPlaces(); }
+    if (map) { eraKey = undefined; loadPlaces(); }
     if (st.game) loadGame();
     if (st.quest) loadQuest();
   }
@@ -215,7 +215,7 @@
   }
   const fmtRange = (r) => `${fmtYear(r[0])} — ${fmtYear(r[1])}`;
   async function drawEra(year) {
-    if (!eraData) eraData = await (await fetch("/static/eras.json?v=1")).json();
+    if (!eraData) eraData = await (await fetch("/static/eras.json?v=2")).json();
     let key = null;
     if (year !== null) {
       const keys = Object.keys(eraData.eras).map(Number);
@@ -230,9 +230,11 @@
     eraLayer = L.layerGroup();
     const h = hull(era.points);
     if (h.length) L.polygon(h, { color: "#C9973B", weight: 2, dashArray: "6 5", fillColor: "#C9973B", fillOpacity: 0.1, interactive: false }).addTo(eraLayer);
-    era.points.forEach(([lat, lon, title, period, url]) => {
+    const catPrefix = { kk: "", ru: "/ru", en: "/en" }[st.lang];
+    era.points.forEach(([lat, lon, titles, per, slug]) => {
+      const url = `https://archaeology.kz${catPrefix}/heritages/${slug}`;
       const m = L.circleMarker([lat, lon], { radius: 3, stroke: false, fillColor: "#B4552F", fillOpacity: 0.75 });
-      m.bindTooltip(`${esc(title)}<br><small>${esc(period)}</small>`);
+      m.bindTooltip(`${esc(titles[st.lang] || titles.ru)}<br><small>${esc(fmtRange(per))}</small>`);
       m.on("click", () => window.open(url, "_blank", "noopener"));
       m.addTo(eraLayer);
     });
@@ -305,7 +307,7 @@
   function showPlace(p) {
     chosen = p.id;
     $("#placePanel").innerHTML = `<div class="place">${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<div class="body">
-      <h3>${esc(p.title)}</h3><div class="meta"><b>${esc(t("region"))}:</b> ${esc(p.region || "—")}<br><b>${esc(t("period"))}:</b> ${esc(p.period_text || "—")}<br><b>${esc(t("type"))}:</b> ${esc(p.type || "—")}</div>
+      <h3>${esc(p.title)}</h3><div class="meta"><b>${esc(t("region"))}:</b> ${esc(p.region || "—")}<br><b>${esc(t("period"))}:</b> ${esc(p.period ? (p.period[0] === p.period[1] ? fmtYear(p.period[0]) : fmtRange(p.period)) : (p.period_text || "—"))}<br><b>${esc(t("type"))}:</b> ${esc(p.type || "—")}</div>
       ${p.image ? `<div class="hint">${esc(t("photo"))}</div>` : ""}
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="tell">${esc(t("tell_me"))}</button><a class="btn ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
       <div id="placeAns" style="margin-top:14px"></div></div></div>`;

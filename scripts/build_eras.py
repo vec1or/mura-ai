@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from app import geo_i18n  # noqa: E402
 from app.geo import parse_period  # noqa: E402
 
 DETAILS = ROOT / "data" / "raw_cache" / "details_ru.json"
@@ -33,8 +34,11 @@ def main():
             per = parse_period(v.get("period"))
             if not per or v.get("lat") is None or per[1] - per[0] > MAX_SPAN or not (per[0] <= b and per[1] >= a):
                 continue
-            pts.append([round(v["lat"], 4), round(v["lon"], 4), v.get("title", ""), v.get("period", ""),
-                        f"https://archaeology.kz/ru/heritages/{hid}-{slugs.get(hid, v.get('slug', ''))}"])
+            t = v.get("title", "")
+            slug = f"{hid}-{slugs.get(hid, v.get('slug', ''))}"
+            # [lat, lon, {kk, ru, en} название, [начало, конец] — форматируется в интерфейсе, id-slug для ссылки по языку]
+            pts.append([round(v["lat"], 4), round(v["lon"], 4),
+                        {lg: geo_i18n.title(t, lg) for lg in ("kk", "ru", "en")}, list(per), slug])
         out["eras"][str(year)] = {"range": [a, b], "points": pts}
         print(year, (a, b), len(pts))
     OUT.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")

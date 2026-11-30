@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import config
+from app import config, geo_i18n
 from app.cache import AnswerCache
 from app.corpus import Chunk, load_sources
 from app.geo import places
@@ -254,7 +254,8 @@ def ask(body: AskIn):
 def api_places(lang: str = "ru"):
     lang = lang if lang in config.LANGS else "ru"
     return [{"id": p.source_id, "title": p.title, "lat": p.lat, "lon": p.lon, "period": p.period,
-             "period_text": p.period_text, "region": p.region, "type": p.type, "image": p.image, "tier": p.tier,
+             "period_text": p.period_text, "region": geo_i18n.region(p.region, lang), "type": geo_i18n.mtype(p.type, lang),
+             "image": p.image, "tier": p.tier,
              "url": sources()[p.source_id].url_for(lang)} for p in places(sources(), lang)]
 
 
