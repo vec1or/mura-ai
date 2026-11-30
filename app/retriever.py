@@ -110,6 +110,7 @@ def matched_concepts(query: str, entities_only: bool = False) -> list[list[str]]
 
 LEXICAL_WEIGHT = 0.025  # максимальная прибавка за одно редкое понятие
 LEXICAL_CAP = 0.04
+TITLE_BONUS = 0.02  # источник, о котором прямо спрашивают (имя в названии / «ЮНЕСКО» → уровень 1)
 
 
 PER_SOURCE = 3
@@ -167,6 +168,22 @@ class Retriever:
         self.index = faiss.read_index(str(FAISS_PATH))
         self._low = [f"{c.section}\n{c.text}".lower() for c in self.chunks]
         self._idf: dict[tuple, tuple[set[int], float]] = {}
+        # названия источников на всех языках и уровень надёжности — для бонуса «вопрос о самом источнике»
+        from app.corpus import load_sources
+        srcs = load_sources()
+        self._titles = {sid: " ".join(s.title.values()).lower() for sid, s in srcs.items()}
+        self._tier = {sid: s.tier for sid, s in srcs.items()}
+        self._by_src: dict[str, list[int]] = {}
+        for i, c in enumerate(self.chunks):
+            self._by_src.setdefault(c.source_id, []).append(i)
+
+    def title_sources(self, query: str) -> set[str]:
+        """Источники, в названии которых есть имя собственное из вопроса («Коркыт ата» → «Наследие Коркыт ата»)."""
+        out = set()
+        for forms in matched_concepts(query, entities_only=True):
+            pat = re.compile("|".join(r"(?<!\w)" + re.escape(f) for f in forms))
+            out |= {sid for sid, title in self._titles.items() if pat.search(title)}
+        return out
 
     def _concept_hits(self, forms: list[str]) -> tuple[set[int], float]:
         """Фрагменты, где встречается понятие (по началу слова), и его нормированный IDF (редкое понятие → ближе к 1)."""
@@ -207,6 +224,19 @@ class Retriever:
             for s, i in zip(row_s, row_i, strict=True):
                 best[int(i)] = max(best.get(int(i), -1.0), float(s))
         bonus = self.lexical_bonus(query)
+        # Источник, о котором прямо спрашивают (имя в названии), всегда попадает в кандидаты и получает прибавку:
+        # иначе английский текст ЮНЕСКО проигрывает по межъязыковому сходству статьям, которые лишь упоминают тему.
+        about = self.title_sources(query)
+        asks_unesco = any(w in query.lower() for w in ("юнеско", "unesco"))
+        for sid in about:
+            for i in self._by_src.get(sid, []):
+                if i not in best:
+                    best[i] = float(np.dot(qv[-1], self.index.reconstruct(i)))
+        for i in best:
+            sid = self.chunks[i].source_id
+            extra = (TITLE_BONUS if sid in about else 0.0) + (TITLE_BONUS if asks_unesco and self._tier.get(sid) == 1 else 0.0)
+            if extra:
+                bonus[i] = bonus.get(i, 0.0) + extra
         cands = []
         for i, s in best.items():
             c = self.chunks[i]
