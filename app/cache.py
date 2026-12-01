@@ -3,8 +3,11 @@
 Зачем: на репетициях и на демо одни и те же вопросы задаются много раз. Кэш делает повторный ответ
 мгновенным и бесплатным, а при сбое сети/API позволяет показать уже проверенный ответ.
 
-Ключ = язык + тема + нормализованный вопрос. Запись действительна, только если не изменились
-корпус (тексты фрагментов), модель и системный промпт — иначе она игнорируется.
+Ключ = язык + тема + нормализованный вопрос. Запись действительна, только если не изменились модель,
+системный промпт и **собственные фрагменты ответа** (каждый хранится как источник + язык + хэш текста).
+Добавление новых источников и сдвиг номеров фрагментов ответ не сбрасывают — только изменение его фрагментов.
+Старые записи (с отпечатком всего корпуса) читаются, пока корпус не изменился, и переводятся в новый формат
+(`upgrade()`).
 Кэшируются только первые вопросы диалога (без истории): ответ на уточнение зависит от контекста.
 """
 from __future__ import annotations
@@ -29,6 +32,14 @@ def normalize(question: str) -> str:
     return re.sub(r"\s+", " ", question.strip().lower()).rstrip("?!. ")
 
 
+def chunk_key(c: Chunk) -> str:
+    return f"{c.source_id}|{c.lang}|{c.type}|" + hashlib.sha1(c.text.encode()).hexdigest()[:16]
+
+
+def model_fingerprint() -> str:
+    return hashlib.sha256(f"{LLM_MODEL}|{LLM_EFFORT}|{SYSTEM_PROMPT}".encode()).hexdigest()[:16]
+
+
 def fingerprint(chunks: list[Chunk]) -> str:
     h = hashlib.sha256()
     for c in chunks:
@@ -41,7 +52,9 @@ class AnswerCache:
     def __init__(self, chunks: list[Chunk], path: Path = CACHE_PATH):
         self.path = path
         self.chunks = chunks
-        self.fp = fingerprint(chunks)
+        self.fp = fingerprint(chunks)          # старый формат: отпечаток всего корпуса
+        self.mfp = model_fingerprint()         # новый формат: модель и промпт
+        self.by_key = {chunk_key(ch): ch for ch in chunks}
         self.data: dict = {}
         if path.exists():
             try:
@@ -56,10 +69,17 @@ class AnswerCache:
 
     def get(self, question: str, lang: str, topic: str | None) -> Answer | None:
         e = self.data.get(self.key(question, lang, topic))
-        if not e or e.get("fp") != self.fp:
+        if not e:
             return None
         try:
-            hits = [Hit(self.chunks[i], s) for i, s in zip(e["hit_ids"], e["scores"], strict=True)]
+            if "hit_keys" in e:
+                if e.get("mfp") != self.mfp or any(k not in self.by_key for k in e["hit_keys"]):
+                    return None  # модель/промпт сменились или изменился один из собственных фрагментов ответа
+                hits = [Hit(self.by_key[k], s) for k, s in zip(e["hit_keys"], e["scores"], strict=True)]
+            else:
+                if e.get("fp") != self.fp:
+                    return None
+                hits = [Hit(self.chunks[i], s) for i, s in zip(e["hit_ids"], e["scores"], strict=True)]
             segs = [Segment(s["text"], [Citation(c[0], c[1]) for c in s["cites"]]) for s in e["segments"]]
         except (IndexError, KeyError, TypeError, ValueError):
             return None
@@ -69,14 +89,32 @@ class AnswerCache:
         if ans.error or ans.offline or ans.cached or not ans.segments:
             return
         self.data[self.key(question, lang, topic)] = {
-            "fp": self.fp,
-            "hit_ids": [h.chunk.id for h in ans.hits],
+            "mfp": self.mfp,
+            "hit_keys": [chunk_key(h.chunk) for h in ans.hits],
             "scores": [round(h.score, 4) for h in ans.hits],
             "segments": [{"text": s.text, "cites": [[c.hit_index, c.cited_text] for c in s.citations]} for s in ans.segments],
             "model": ans.model,
             "truncated": ans.truncated,
         }
         self._save()
+
+    def upgrade(self) -> int:
+        """Переводит записи старого формата, действительные для текущего корпуса, в новый формат."""
+        n = 0
+        for k, e in list(self.data.items()):
+            if "hit_keys" in e or e.get("fp") != self.fp:
+                continue
+            try:
+                keys = [chunk_key(self.chunks[i]) for i in e["hit_ids"]]
+            except (IndexError, KeyError, TypeError):
+                continue
+            new = {kk: v for kk, v in e.items() if kk not in ("fp", "hit_ids")}
+            new.update(mfp=self.mfp, hit_keys=keys)
+            self.data[k] = new
+            n += 1
+        if n:
+            self._save()
+        return n
 
     def _save(self) -> None:
         # атомарная запись: при сбое не остаётся полуфайла

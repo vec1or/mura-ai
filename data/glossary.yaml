@@ -39,6 +39,10 @@ terms:
   - {kk: [кенесары], ru: [кенесары], en: [kenesary], entity: true}
   - {kk: [қозыбасы], ru: [козыбасы, козы-басы, козыбаши, козы-баши], en: [kozybasy, kozy-basy, kozibasy], entity: true}
   - {kk: [негізін қала, тұңғыш хан, алғашқы хан], ru: [основател, основал, основан], en: [founder, founded, founding]}
+  - {kk: [таңбалы, тамғалы], ru: [тамгалы, танбалы], en: [tamgaly, tanbaly], entity: true}
+  - {kk: [жерасты мешіт, жер асты мешіт, жартас мешіт], ru: [подземн мечет, скальн мечет, подземные мечети], en: [underground mosque, rock mosque]}
+  - {kk: [маңғыстау], ru: [мангистау, мангышлак], en: [mangystau, mangyshlak], entity: true}
+  - {kk: [петроглиф, жартас суреттер], ru: [петроглиф, наскальн], en: [petroglyph, rock carving, rock art]}
   # --- нематериальное наследие, фольклор, тюркское наследие ---
   - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}

@@ -53,3 +53,27 @@ def test_corrupted_file_is_ignored(tmp_path):
 
 def test_normalize():
     assert normalize("  Кто построил   мавзолей? ") == "кто построил мавзолей"
+
+
+def test_survives_new_sources_and_shifted_ids(tmp_path):
+    path = tmp_path / "a.json"
+    AnswerCache(CHUNKS, path).put("q", "en", None, answer())
+    # в начало базы добавлен новый источник: номера фрагментов сдвинулись, тексты ответа — те же
+    grown = [Chunk(0, "new", "en", "", "Tamgaly petroglyphs.", "fact", ["x"])] + \
+            [Chunk(c.id + 1, c.source_id, c.lang, c.section, c.text, c.type, c.topics) for c in CHUNKS]
+    got = AnswerCache(grown, path).get("q", "en", None)
+    assert got and got.text == "Halted in 1405." and got.hits[0].chunk.text == CHUNKS[0].text
+
+
+def test_upgrade_old_format_entries(tmp_path):
+    import json
+
+    from app.cache import fingerprint
+    path = tmp_path / "a.json"
+    old = {"en|all|q": {"fp": fingerprint(CHUNKS), "hit_ids": [0, 1], "scores": [0.9, 0.8],
+                        "segments": [{"text": "Halted in 1405.", "cites": [[0, "halted in 1405"]]}], "model": "m", "truncated": False}}
+    path.write_text(json.dumps(old), encoding="utf-8")
+    c = AnswerCache(CHUNKS, path)
+    assert c.get("q", "en", None) is not None and c.upgrade() == 1
+    shifted = [Chunk(9, "new", "en", "", "x", "fact", [])] + CHUNKS
+    assert AnswerCache(shifted, path).get("q", "en", None) is not None

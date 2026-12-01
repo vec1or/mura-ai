@@ -156,3 +156,40 @@ sources:
     license: "CC BY"
     default_type: fact
     legend_markers: [легенд, предани]
+
+  # ЮНЕСКО (уровень 1), тексты дословно со страниц whc.unesco.org (лицензия описаний CC-BY-SA IGO 3.0);
+  # перенесены через браузер, контрольная сумма текста сверена со страницей (01.12.2026).
+  - id: unesco_tamgaly
+    ref: 9
+    tier: 1
+    collection: monuments
+    meta: {location: "Алматинская область, ущелье Танбалы", period: "-1500 – 1900", type: "Петроглиф", lat: 43.8033, lon: 75.5350}
+    topics: [tamgaly]
+    author: UNESCO World Heritage Centre
+    title:
+      en: "Petroglyphs of the Archaeological Landscape of Tanbaly"
+      ru: "Петроглифы археологического ландшафта Танбалы"
+      kk: "Таңбалы археологиялық ландшафтының петроглифтері"
+    url:
+      en: https://whc.unesco.org/en/list/1145/
+      ru: https://whc.unesco.org/ru/list/1145/
+    license: "Description CC-BY-SA IGO 3.0"
+    default_type: fact
+    legend_markers: []
+
+  - id: unesco_mangystau
+    ref: 10
+    tier: 1
+    collection: monuments
+    topics: [mangystau]
+    author: UNESCO World Heritage Centre
+    title:
+      en: "Rock Mosques and Associated Sacred Sites of Mangystau"
+      ru: "Скальные мечети и связанные с ними сакральные объекты Мангистау"
+      kk: "Маңғыстаудың жартас мешіттері және онымен байланысты киелі орындар"
+    url:
+      en: https://whc.unesco.org/en/list/1760/
+      ru: https://whc.unesco.org/ru/list/1760/
+    license: "Description CC-BY-SA IGO 3.0"
+    default_type: fact
+    legend_markers: []

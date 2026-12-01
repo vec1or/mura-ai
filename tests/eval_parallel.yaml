@@ -63,3 +63,8 @@ queries:
      kk: "Есім хан кесенесі туралы не белгілі?", ru: "Что известно о мавзолее Есим хана?", en: "What is known about the mausoleum of Esim Khan?"}
   - {id: p29, expect_sources: [arch_680], kind: fact,
      kk: "Бекет ата жер асты мешіті қайда?", ru: "Где находится подземная мечеть Бекет-ата?", en: "Where is the underground mosque of Beket Ata?"}
+  # --- новые объекты ЮНЕСКО (итерация 46) ---
+  - {id: p30, expect_sources: [unesco_tamgaly, arch_66], kind: fact,
+     kk: "Таңбалы петроглифтері қай дәуірге жатады?", ru: "К какому времени относятся петроглифы Тамгалы?", en: "How old are the petroglyphs of Tamgaly?"}
+  - {id: p31, expect_sources: [unesco_mangystau], kind: fact,
+     kk: "Маңғыстаудың қандай жерасты мешіттері ЮНЕСКО тізіміне енді?", ru: "Какие подземные мечети Мангистау вошли в список ЮНЕСКО?", en: "Which underground mosques of Mangystau are on the UNESCO list?"}

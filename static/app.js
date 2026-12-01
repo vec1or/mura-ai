@@ -290,7 +290,7 @@
     ans.innerHTML = a.segments.map((s) => {
       const cites = s.cites.map((n) => `<button class="cite" data-n="${n}">${n}</button>`).join("");
       const tip = s.unmatched.length ? ` title="${esc(t("verify_bad", { n: 1 }))}: ${esc(s.unmatched.join(", "))}"` : "";
-      return `<span class="seg${s.ok ? "" : " bad"}"${tip}>${decorate(esc(s.text))}</span>${cites}`;
+      return `<span class="seg${s.ok ? "" : " bad"}" data-c=",${s.cites.join(",")},"${tip}>${decorate(esc(s.text))}</span>${cites}`;
     }).join("");
     if (a.disputes && a.disputes.length) left.insertAdjacentHTML("beforeend", a.disputes.map((d) => disputeBlock(d, true)).join(""));
     if (mode === "factcheck") {
@@ -327,6 +327,14 @@
       const el = $(`.ev[data-n="${b.dataset.n}"]`, right); if (!el) return;
       el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash", "open"); setTimeout(() => el.classList.remove("flash"), 1600);
     });
+    // доказательный след в обратную сторону: клик по карточке подсвечивает утверждения ответа, которые на неё ссылаются
+    $$(".ev[data-n]", right).forEach((card) => card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button") || !card.dataset.n) return;
+      const segs = $$(`.seg[data-c*=",${card.dataset.n},"]`, ans);
+      segs.forEach((sg) => sg.classList.add("trail"));
+      if (segs[0] && segs[0].getBoundingClientRect().top < 80) segs[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => segs.forEach((sg) => sg.classList.remove("trail")), 2200);
+    }));
   }
 
   // ---------------- озвучка (аудиогид) ----------------
