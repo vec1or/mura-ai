@@ -689,3 +689,5 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12p
 #disputes .dispute summary::before, #disputes .dispute.k-namesake summary::before { border-color: var(--gold); }
 #disputes .dz-tag, #disputes .k-namesake .dz-tag { background: transparent; color: var(--gold-text); border: 1px solid rgba(133, 96, 15, .45); font-size: .66rem; padding: 1px 7px; }
 #disputes summary { font-weight: 600; font-size: 1.02rem; }
+/* в списке на главной метки не нужны: раздел уже называется «Спорные точки», тип ясен из вопроса */
+#disputes summary .dz-tag { display: none; }
