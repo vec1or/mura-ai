@@ -660,9 +660,11 @@
     } else {
       const ok = g.answered === it.verdict;
       $("#gbody").innerHTML = `<div class="verdictbox ${ok ? "ok" : "no"}"><b>${esc(t(ok ? "g_right" : "g_wrong"))}</b> ${esc(it.explain)}</div>
-        ${it.evidence ? card(it.evidence) : ""}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="gnext">${esc(t("g_next"))}</button><button class="btn ghost" id="gask">💬 ${esc(t("dig_deeper"))}</button></div>`;
+        <div class="next-row"><button class="btn next-btn" id="gnext">${esc(t("g_next"))}</button><button class="btn ghost" id="gask">💬 ${esc(t("dig_deeper"))}</button></div>
+        ${it.evidence ? card(it.evidence) : ""}`;
       bindCards($("#gbody"));
-      $("#gnext").onclick = () => { g.i += 1; g.answered = null; drawGame(); };
+      revealResult($("#gbody"));
+      $("#gnext").onclick = () => { g.i += 1; g.answered = null; drawGame(); toTop(box); };
       $("#gask").onclick = () => askAbout(it.claim);
     }
   }
@@ -704,6 +706,19 @@
   }
   $$(".play-tabs button").forEach((b) => b.onclick = () => setPlay(b.dataset.play));
 
+  // после ответа вердикт и кнопка «Дальше» должны оказаться на экране без ручной прокрутки
+  function revealResult(el) {
+    const btn = $(".next-btn", el); if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    if (r.bottom > innerHeight - 16) window.scrollBy({ top: r.bottom - innerHeight + 120, behavior: "smooth" });
+    btn.focus({ preventScroll: true });  // Enter / пробел — следующий вопрос
+  }
+  // следующий вопрос: если начало блока ушло вверх за экран — вернуть его
+  function toTop(box) {
+    const r = box.getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.4) window.scrollBy({ top: r.top - 70, behavior: "smooth" });
+  }
+
   // ---------------- квест ----------------
   async function loadQuest(keep) {
     const keepIds = keep && st.quest ? st.quest.tasks.map((x) => x.id) : null;
@@ -733,9 +748,10 @@
     } else {
       const ok = q.picked === task.answer;
       $("#qres").innerHTML = `<div class="verdictbox ${ok ? "ok" : "no"}" style="color:var(--ink)"><b>${esc(t(ok ? "g_right" : "g_wrong"))}</b> ${esc(task.explain)}</div>
-        ${task.evidence ? card(task.evidence) : ""}<button class="btn" id="qNext">${esc(t("g_next"))}</button>`;
+        <button class="btn next-btn" id="qNext">${esc(t("g_next"))}</button>${task.evidence ? card(task.evidence) : ""}`;
       bindCards($("#qres"));
-      $("#qNext").onclick = () => { q.i += 1; q.picked = null; drawQuest(); };
+      revealResult($("#qres"));
+      $("#qNext").onclick = () => { q.i += 1; q.picked = null; drawQuest(); toTop(box); };
     }
   }
 

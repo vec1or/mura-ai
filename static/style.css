@@ -304,3 +304,6 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .play-tabs button[data-play="game"].on small { color: rgba(247, 243, 236, .75); }
 @media (max-width: 560px) { .play-tabs { grid-template-columns: 1fr; } }
 .trust-how { display: block; margin-top: 6px; color: var(--ink2); font-size: .78rem; }
+.next-btn { margin: 10px 0 12px; }
+.next-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.next-row .next-btn { margin: 10px 0 12px; }
