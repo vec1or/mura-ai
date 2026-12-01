@@ -4828,3 +4828,225 @@ sources:
     lat: 43.38402761654046
     lon: 76.56921384496361
     image: https://archaeology.kz/static/heritages/642e92efb79421734881b53e1e1b18b6/d9a0ab0183e5e325fca914b402d238c0.jpg
+- id: arch_120
+  ref: 251
+  topics:
+  - Карагандинская область
+  author: Ахатов Ғазиз Аманжолұлы, Archaeology.kz
+  title:
+    ru: Жошы хан, мавзолей
+    kk: Жошы хан кесенесі
+    en: Zhoshy khan, the mausoleum
+  url:
+    ru: https://archaeology.kz/ru/heritages/120-zhoshy-han-kesenesi
+    kk: https://archaeology.kz/heritages/120-zhoshy-han-kesenesi
+    en: https://archaeology.kz/en/heritages/120-zhoshy-han-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Улытауский район
+    period: 1201 – 1300
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Сооружения монументального искусства
+    lat: 48.15528776993338
+    lon: 67.817253042328
+    image: https://archaeology.kz/static/heritages/da4fb5c6e93e74d3df8527599fa62642/5bbe5cf3f6629c04a99e94149763fc1d.jpg
+- id: arch_702
+  ref: 252
+  topics:
+  - Түркістан облысы
+  author: Archaeology.kz
+  title:
+    ru: Мавзолей Есим хана
+    kk: Есім хан кесенесі
+    en: Mausoleum of Esim Khan
+  url:
+    ru: https://archaeology.kz/ru/heritages/702-esim-han-kesenesi
+    kk: https://archaeology.kz/heritages/702-esim-han-kesenesi
+    en: https://archaeology.kz/en/heritages/702-esim-han-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Album of
+    historical and cultural objects and places of general pilgrimage of Kazakhstan.
+    - Astana: KazSRIC, 2018. - 496 pages.'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Туркестан
+    period: 1601 – 1700
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 43.29720089776614
+    lon: 68.27036928242141
+    image: ''
+- id: arch_699
+  ref: 253
+  topics:
+  - Түркістан облысы
+  author: Archaeology.kz
+  title:
+    ru: Мавзолей Рабии Султан Бегим
+    kk: Рәбия Сұлтан Бегім кесенесі
+    en: Mausoleum of Rabiya Sultan Begim
+  url:
+    ru: https://archaeology.kz/ru/heritages/699-rabiya-sultan-begim-kesenesi
+    kk: https://archaeology.kz/heritages/699-rabiya-sultan-begim-kesenesi
+    en: https://archaeology.kz/en/heritages/699-rabiya-sultan-begim-kesenesi
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Альбом историко-культурных
+    объектов и мест всеобщего паломничества Казахстана. – Астана: КазНИИК, 2018. –
+    496 стр.'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Түркістан облысы, Город Туркестан
+    period: 1301 – 1400
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 43.29700341928513
+    lon: 68.2718805425739
+    image: ''
+- id: arch_680
+  ref: 254
+  topics:
+  - Маңғыстау облысы
+  author: Archaeology.kz
+  title:
+    ru: Подземная мечеть Бекет-ата и некрополь старый Бейнеу
+    kk: Бекет ата жерасты мешіті және Ескі Бейнеу қорымы
+    en: Underground mosque Beket-ata and necropolis old Beineu
+  url:
+    ru: https://archaeology.kz/ru/heritages/680-beket-ata-zherasty-meshiti-zhane-eski-beineu-qorymy
+    kk: https://archaeology.kz/heritages/680-beket-ata-zherasty-meshiti-zhane-eski-beineu-qorymy
+    en: https://archaeology.kz/en/heritages/680-beket-ata-zherasty-meshiti-zhane-eski-beineu-qorymy
+  license: Институт археологии им. А.Х. Маргулана, Archaeology.kz
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Маңғыстау облысы, Бейнеуский район
+    period: 1001 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Некрополь, Комплекс, Мечеть
+    kind: Ансамбли и комплексы
+    lat: 45.18454801704164
+    lon: 55.10839790267029
+    image: ''
+- id: arch_298
+  ref: 255
+  topics:
+  - Восточно-Казахстанская область
+  author: Тоқтабай Ахмет Уалханұлы, Archaeology.kz
+  title:
+    ru: Ер Жанибек, мемориальный комплекс.
+    kk: Ер Жәнібек мемориалдық кешені
+    en: Er Zhanibek, the memorial complex
+  url:
+    ru: https://archaeology.kz/ru/heritages/298-er-zhanibek-memorialdyq-kesheni
+    kk: https://archaeology.kz/heritages/298-er-zhanibek-memorialdyq-kesheni
+    en: https://archaeology.kz/en/heritages/298-er-zhanibek-memorialdyq-kesheni
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Жарминский район
+    period: '1792'
+    category: ''
+    type: Комплекс
+    kind: Сооружения монументального искусства
+    lat: 49.3326641649664
+    lon: 81.55705604672183
+    image: https://archaeology.kz/static/heritages/26e359e83860db1d11b6acca57d8ea88/3e29c73a4e784e14534cd523d9847cb8.jpg
+- id: arch_119
+  ref: 256
+  topics:
+  - Карагандинская область
+  author: Ахатов Ғазиз Аманжолұлы, Archaeology.kz
+  title:
+    ru: Домбауыл, культовое сооружение
+    kk: Домбауыл діни-ғұрыптық құрылысы
+    en: Dombauyl, a cult building
+  url:
+    ru: https://archaeology.kz/ru/heritages/119-dombauyl-dini-guryptyq-qurylysy
+    kk: https://archaeology.kz/heritages/119-dombauyl-dini-guryptyq-qurylysy
+    en: https://archaeology.kz/en/heritages/119-dombauyl-dini-guryptyq-qurylysy
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Карагандинская область, Улытауский район
+    period: 1000 – 1300
+    category: Памятники истории и культуры республиканского значения
+    type: Мавзолей
+    kind: Памятники градостроительства и архитектуры
+    lat: 48.19332812298646
+    lon: 67.84479933897964
+    image: https://archaeology.kz/static/heritages/07e1cd7dca89a1678042477183b7ac3f/b7eb9338e23310e76ed978bd987bbe9c.jpg
+- id: arch_732
+  ref: 257
+  topics:
+  - Восточно-Казахстанская область
+  author: Archaeology.kz
+  title:
+    ru: Дом, в котором жил Абай Кунанбайулы
+    kk: Абай Құнанбайұлы тұрған үй
+    en: The house where Abay Kunanbayuly lived
+  url:
+    ru: https://archaeology.kz/ru/heritages/732-abai-qunanbaiuly-turgan-ui
+    kk: https://archaeology.kz/heritages/732-abai-qunanbaiuly-turgan-ui
+    en: https://archaeology.kz/en/heritages/732-abai-qunanbaiuly-turgan-ui
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: «АЛТАЙ –
+    ТҮРКІ ӘЛЕМІНІҢ АЛТЫН БЕСІГІ» Редактор – Даниал Ахметов. – Өскемен; 2018. – 252
+    бет'
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Восточно-Казахстанская область, Город Семей
+    period: 1850 – 1900
+    category: Памятники истории и культуры республиканского значения
+    type: Дом, Памятник архитектуры, Градостроительство
+    kind: Памятники градостроительства и архитектуры
+    lat: 50.40701411717644
+    lon: 80.25626532739138
+    image: ''

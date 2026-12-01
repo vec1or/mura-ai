@@ -56,3 +56,10 @@ queries:
   # --- научная статья Биляловой (2018): локализация Козыбасы ---
   - {id: p26, expect_sources: [sci_bilyalova_2018], kind: fact,
      kk: "Қозыбасы жері қай жерде орналасқан?", ru: "Где находится местность Козыбасы, где провозгласили Казахское ханство?", en: "Where is the Kozybasy area where the Kazakh Khanate was proclaimed?"}
+  # --- памятники, добавленные из каталога по обязательному списку (итерация 33) ---
+  - {id: p27, expect_sources: [arch_120], kind: fact,
+     kk: "Жошы хан кесенесі қай жерде орналасқан?", ru: "Где находится мавзолей Жошы хана?", en: "Where is the mausoleum of Jochi Khan?"}
+  - {id: p28, expect_sources: [arch_702], kind: fact,
+     kk: "Есім хан кесенесі туралы не белгілі?", ru: "Что известно о мавзолее Есим хана?", en: "What is known about the mausoleum of Esim Khan?"}
+  - {id: p29, expect_sources: [arch_680], kind: fact,
+     kk: "Бекет ата жер асты мешіті қайда?", ru: "Где находится подземная мечеть Бекет-ата?", en: "Where is the underground mosque of Beket Ata?"}
