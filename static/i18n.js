@@ -76,6 +76,8 @@ window.I18N = {
     ru: "«Золотой человек» был найден в Берельском кургане! Мавзолей Жошы хана построил Тимур. О Булантинской битве сохранились подробные письменные хроники очевидцев.",
     en: "The “Golden Man” was found in the Berel kurgan! The mausoleum of Jochi Khan was built by Timur. Detailed written eyewitness chronicles of the Battle of Bulanty survive.",
   },
+  limit_rate: { kk: "Сұрақтар тым жиі келіп жатыр — бір минуттан кейін қайталаңыз. Әзірге табылған дереккөз үзінділері көрсетілді.", ru: "Слишком много вопросов подряд — повторите через минуту. Пока показаны найденные фрагменты источников.", en: "Too many questions in a row — try again in a minute. Meanwhile, here are the source fragments found." },
+  limit_daily: { kk: "Бүгінгі жаңа жауаптар лимиті бітті. Сақталған жауаптар жұмыс істейді; жаңа сұраққа табылған дереккөз үзінділері көрсетілді.", ru: "Дневной лимит новых ответов исчерпан. Сохранённые ответы работают; для нового вопроса показаны найденные фрагменты источников.", en: "Today's limit of new answers is reached. Saved answers still work; for a new question, the source fragments found are shown." },
   trust_title: { kk: "Мәтіннің сенімділігі", ru: "Достоверность текста", en: "Text reliability" },
   trust_detail: { kk: "{ok} расталды · {bad} қайшы · {leg} аңыз · {nf} дереккөзде жоқ", ru: "{ok} подтверждено · {bad} опровергнуто · {leg} предание · {nf} нет в источниках", en: "{ok} supported · {bad} contradicted · {leg} legend · {nf} not in sources" },
   on_map: { kk: "Картада", ru: "На карте", en: "On the map" },

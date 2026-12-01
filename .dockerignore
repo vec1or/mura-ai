@@ -4,3 +4,9 @@ __pycache__
 .git
 data/index
 eval_results
+# сырые скачанные данные (Cliopatria 177 МБ, кэш каталога) — в образ не нужны: всё нужное уже в static/ и data/sources/
+data/raw_cache
+data/raw_textbooks
+# локальная таблица лидеров — у развёрнутого сайта своя
+data/cache/leaderboard.sqlite
+.claude

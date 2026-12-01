@@ -16,12 +16,12 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import config, geo_i18n, leaderboard
+from app import config, geo_i18n, leaderboard, limits
 from app.cache import AnswerCache
 from app.corpus import Chunk, load_sources
 from app.geo import places
@@ -213,7 +213,7 @@ def prepare(q: str, ui: str, mode: str) -> tuple[str, list, str]:
 
 
 @app.post("/api/ask")
-def ask(body: AskIn):
+def ask(body: AskIn, request: Request):
     ui = body.lang if body.lang in config.LANGS else "ru"
     mode = body.mode if body.mode in MODES else "answer"
     q = body.q.strip()
@@ -243,6 +243,13 @@ def ask(body: AskIn):
             return
         if not config.has_api_key():
             yield final(offline_answer(hits))
+            return
+        # защита баланса: лимит новых (платных) вопросов на посетителя и на сайт за сутки
+        reason = limits.allow(request.client.host if request.client else "?")
+        if reason:
+            lim = offline_answer(hits)
+            lim.error = f"limit_{reason}"
+            yield final(lim)
             return
         yield line({"type": "sources", "count": len(hits)})
         qu: queue.Queue = queue.Queue()
@@ -406,7 +413,7 @@ def api_places(lang: str = "ru"):
 
 
 @app.get("/api/place/{source_id}")
-def api_place(source_id: str, lang: str = "ru"):
+def api_place(source_id: str, request: Request, lang: str = "ru"):
     """Рассказ о памятнике — ответ только по его собственному источнику."""
     if source_id not in sources():
         raise HTTPException(404)
@@ -418,7 +425,13 @@ def api_place(source_id: str, lang: str = "ru"):
     key = f"[place:{source_id}] {q}"
     ans = cache().get(key, lang, None)
     if not ans:
-        ans = generate(q, hits, sources(), lang) if config.has_api_key() else offline_answer(hits)
+        reason = limits.allow(request.client.host if request.client else "?") if config.has_api_key() else None
+        if config.has_api_key() and not reason:
+            ans = generate(q, hits, sources(), lang)
+        else:
+            ans = offline_answer(hits)
+            if reason:
+                ans.error = f"limit_{reason}"
         cache().put(key, lang, None, ans)
     return answer_json(ans, lang)
 

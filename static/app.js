@@ -259,7 +259,7 @@
     }
     if (!a.segments.length) {
       ans.innerHTML = "";
-      left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t(a.error ? "err" : "offline"))}</div>`);
+      left.insertAdjacentHTML("beforeend", `<div class="note">${esc(t(a.error && a.error.startsWith("limit") ? a.error : a.error ? "err" : "offline"))}</div>`);
       right.innerHTML = `<div class="evh">${esc(t("related"))}</div>` + a.related.map((c) => card(c)).join("");
       bindCards(right); return;
     }
@@ -571,7 +571,7 @@
         $(".answer", box).innerHTML = a.segments.map((s) => `<span>${esc(s.text)}</span>${s.cites.map((n) => `<span class="cite">${n}</span>`).join("")}`).join("");
         $(".right", box).innerHTML = a.evidence.slice(0, 2).map((c) => card(c)).join(""); bindCards(box);
       } else {
-        $(".answer", box).innerHTML = `<div class="note">${esc(t(a.error ? "err" : "offline"))}</div>`;
+        $(".answer", box).innerHTML = `<div class="note">${esc(t(a.error && a.error.startsWith("limit") ? a.error : a.error ? "err" : "offline"))}</div>`;
         $(".right", box).innerHTML = a.related.slice(0, 2).map((c) => card(c)).join(""); bindCards(box);
       }
     };

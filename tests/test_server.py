@@ -262,3 +262,16 @@ def test_map_tours_have_all_stops_with_coordinates(client):
     routes = {r["id"]: r for r in client.get("/api/routes?lang=ru").json()}
     assert len(routes["saka_kurgans"]["stops"]) == 4 and routes["saka_kurgans"]["line"] is False
     assert len(routes["silk_cities"]["stops"]) == 6 and routes["silk_cities"]["line"] is True
+
+
+def test_limit_returns_fragments_not_error_page(client, monkeypatch):
+    from app import limits
+    limits.reset()
+    monkeypatch.setattr(server.config, "has_api_key", lambda: True)
+    monkeypatch.setattr(limits, "DAILY_LIMIT", 1)
+    monkeypatch.setattr(server, "generate", fake_generate([]))
+    q1, q2 = "Что нашли на Куйрыктобе? (лимит 1)", "Что нашли на Куйрыктобе? (лимит 2)"
+    read_stream(client.post("/api/ask", json={"q": q1, "lang": "ru"}))
+    ans = read_stream(client.post("/api/ask", json={"q": q2, "lang": "ru"}))[-1]["answer"]
+    assert ans["error"] == "limit_daily" and ans["related"]
+    limits.reset()
