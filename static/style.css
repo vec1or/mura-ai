@@ -819,3 +819,14 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
   text-shadow: 0 0 3px rgba(255, 252, 244, .95); }
 html[lang="en"] #map::before { content: "N"; }
 @media (max-width: 900px) { #map::before, #map::after { display: none; } }
+
+/* ===== «Исследовать»: панель памятника той же высоты, что карта; длинное объяснение прокручивается внутри ===== */
+@media (min-width: 901px) {
+  #map { position: relative; top: auto; }
+  #placePanel .place { max-height: 520px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(185, 134, 40, .55) transparent; }
+  #placePanel .place::-webkit-scrollbar { width: 8px; }
+  #placePanel .place::-webkit-scrollbar-thumb { background: rgba(185, 134, 40, .5); border-radius: 4px; }
+}
+#placePanel .place img { transition: height .3s ease; }
+#placePanel .place.has-ans img { height: 110px; }
+#placePanel .place .answer { line-height: 1.7; }

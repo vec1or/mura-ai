@@ -660,6 +660,9 @@
       const box = $("#placeAns"); box.innerHTML = `<div class="thinking"><span class="dots"><span></span><span></span><span></span></span>${esc(t("searching"))}</div>`;
       const id = p.id; const a = await (await fetch(`/api/place/${encodeURIComponent(id)}?lang=${st.lang}`)).json();
       if (chosen !== id) return;
+      // панель одной высоты с картой: фото сжимается, панель прокручивается к началу объяснения
+      const pl = $("#placePanel .place"); pl.classList.add("has-ans");
+      setTimeout(() => pl.scrollTo({ top: Math.max(0, box.offsetTop - 12), behavior: "smooth" }), 60);
       box.innerHTML = `<div class="answer" style="font-size:.98rem"></div><div class="right" style="margin-top:12px"></div>`;
       const fake = document.createElement("div"); fake.innerHTML = `<div class="left"></div>`;
       if (a.segments.length) {
