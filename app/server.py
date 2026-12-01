@@ -37,7 +37,7 @@ MODES = {"answer", "factcheck"}
 @asynccontextmanager
 async def lifespan(_app):
     # прогрев в фоне: страница открывается сразу, модель поиска догружается параллельно
-    threading.Thread(target=lambda: (retriever(), sources(), cache()), daemon=True).start()
+    threading.Thread(target=lambda: (retriever(), sources(), cache(), warm_evidence()), daemon=True).start()
     yield
 
 
@@ -277,6 +277,18 @@ def ask(body: AskIn):
     return StreamingResponse(stream(), media_type="application/x-ndjson")
 
 
+def warm_evidence() -> None:
+    """Заранее готовит доказательства споров, игры и квеста на всех языках — первый клик тоже мгновенный."""
+    try:
+        items = [v["evidence"] for d in disputes() for v in d["versions"]]
+        items += [it["evidence"] for it in _yaml("myths.yaml")["items"]] + [t["evidence"] for t in _yaml("quest.yaml")["tasks"]]
+        for ev in items:
+            for lg in config.LANGS:
+                evidence_card(ev, lg)
+    except Exception:  # noqa: BLE001 — прогрев необязателен
+        log.exception("evidence warm-up failed")
+
+
 # ---------------- спорные точки ----------------
 @lru_cache(maxsize=1)
 def disputes() -> list[dict]:
@@ -389,11 +401,19 @@ def api_place(source_id: str, lang: str = "ru"):
 
 
 def evidence_card(ev: dict, lang: str) -> dict | None:
-    """Подтверждающий фрагмент для игры/квеста: сначала на языке интерфейса, затем на других."""
-    chunks = retriever().chunks
+    """Подтверждающий фрагмент для игры/квеста/споров. Данные не меняются во время работы — результат кэшируется
+    (иначе каждый клик «Показать другие» заново перебирал фрагменты и запускал модель для параллельной фразы)."""
+    return _evidence_card(ev["source"], tuple(sorted(ev["contains"].items())), lang)
+
+
+@lru_cache(maxsize=2048)
+def _evidence_card(source: str, contains: tuple, lang: str) -> dict | None:
+    r = retriever()
+    chunks = [r.chunks[i] for i in r._by_src.get(source, [])]  # только фрагменты нужного источника
+    keys = dict(contains)
     for lg in [lang] + [x for x in config.LANGS if x != lang]:
-        key = (ev["contains"].get(lg) or "").lower()
-        c = next((c for c in chunks if key and c.source_id == ev["source"] and c.lang == lg and key in c.text.lower()), None)
+        key = (keys.get(lg) or "").lower()
+        c = next((c for c in chunks if key and c.lang == lg and key in c.text.lower()), None)
         if c:
             pos = c.text.lower().find(key)
             # цитата — с начала предложения (не дальше 150 символов назад), чтобы не начиналась с полуслова

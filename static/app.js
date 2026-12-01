@@ -76,11 +76,12 @@
       // смена языка — те же споры; «Показать другие» и новый заход — сначала невиденные
       const q = !next && dzShown ? `ids=${dzShown.join(",")}` : `exclude=${getSeen("disputes").join(",")}&n=5`;
       const items = await (await fetch(`/api/disputes?lang=${st.lang}&${q}`)).json();
+      box.style.opacity = "";
       dzShown = items.map((d) => d.id);
       markSeen("disputes", dzShown);
       box.innerHTML = items.map((d) => disputeBlock(d, false)).join("") +
         `<button class="btn ghost dz-more" id="dzMore">⟳ ${esc(t("dz_more"))}</button>`;
-      $("#dzMore").onclick = () => loadDisputes(true);
+      $("#dzMore").onclick = (e) => { e.target.disabled = true; e.target.textContent = "⟳ …"; box.style.opacity = ".55"; loadDisputes(true); };
     } catch { box.innerHTML = ""; }
   }
 
