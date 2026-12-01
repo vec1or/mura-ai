@@ -290,3 +290,20 @@ def test_registry_hints():
     # вопрос о теме тезиса: проверенные цитаты об основателях попадают в выдачу даже при непривычной формулировке
     _, hits, _ = server.prepare("Which khans started the Kazakh Khanate?", "en", "answer")
     assert any(w in h.chunk.text for h in hits for w in ("Kerei", "Керей"))
+
+
+def test_term_tooltips_quote_sources(client):
+    terms = client.get("/api/terms").json()
+    assert len(terms) >= 15
+    for tm in terms:
+        d = client.get(f"/api/term/{tm['id']}?lang=kk").json()
+        assert set(d["names"]) == {"kk", "ru", "en"}
+        assert d["quotes"], tm["id"]  # у каждого термина есть хотя бы одна цитата (на kk или другом языке)
+        for q in d["quotes"]:
+            assert q["url"] and q["title"] and len(q["text"]) >= 50
+    # названия мест и омонимы не считаются терминами
+    tamga = next(t for t in server.terms() if t["id"] == "tamga")
+    assert server.term_regex(tamga).search("урочище Тамгалы") is None
+    zhuz = next(t for t in server.terms() if t["id"] == "zhuz")
+    assert server.term_regex(zhuz).search("бес жүз жыл") is None
+    assert client.get("/api/term/nope").status_code == 404

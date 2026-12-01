@@ -330,6 +330,72 @@ def warm_evidence() -> None:
         log.exception("evidence warm-up failed")
 
 
+# ---------------- термины: подсказки с цитатами из источников ----------------
+@lru_cache(maxsize=1)
+def terms() -> list[dict]:
+    return _yaml("terms.yaml")["terms"]
+
+
+def term_regex(term: dict, lang: str | None = None):
+    """Слово, начинающееся с одной из основ термина (на языке lang или на всех), кроме слов из exclude."""
+    import re
+    forms = term["forms"].get(lang, []) if lang else [f for fs in term["forms"].values() for f in fs]
+    if not forms:
+        return None
+    excl = "".join(rf"(?!{re.escape(x)})" for x in term.get("exclude", []))
+    alt = "|".join(re.escape(f) for f in sorted(forms, key=len, reverse=True))
+    return re.compile(rf"(?<!\w){excl}(?:{alt})[\w-]*", re.IGNORECASE)
+
+
+@lru_cache(maxsize=512)
+def term_quotes(tid: str, lang: str, n: int = 2) -> tuple:
+    """До n дословных предложений с термином из разных источников: сначала предложения-определения
+    («Кесене – …»), затем по надёжности (ЮНЕСКО, научные/музейные), затем — где термин ближе к началу."""
+    import re
+    term = next((t for t in terms() if t["id"] == tid), None)
+    rx = term and term_regex(term, lang)
+    if not rx:
+        return ()
+    best: dict[str, tuple] = {}
+    for c in retriever().chunks:
+        if c.lang != lang or (c.type == "legend" and tid != "legend"):
+            continue
+        for sent in re.split(r"(?<=[.!?…])\s+", c.text):
+            m = rx.search(sent)
+            if not m or not 50 <= len(sent) <= 280:
+                continue
+            # предложение-определение («Кесене – …», «Aitys is a …», «Жырау — это …») — первым
+            defin = m.start() < 3 and re.match(r"\s*(?:\([^)]*\)\s*)?(?:[–—-]|is |are |was |were |это |—)", sent[m.end():]) is not None
+            key = (not defin, sources()[c.source_id].tier, m.start() / len(sent), abs(len(sent) - 150))
+            if c.source_id not in best or key < best[c.source_id][0]:
+                best[c.source_id] = (key, sent.strip(), c)
+    out = []
+    for _, sent, c in sorted(best.values(), key=lambda x: x[0])[:n]:
+        src = sources()[c.source_id]
+        out.append({"text": sent, "source_id": src.id, "title": src.title_for(c.lang), "author": src.author,
+                    "tier": src.tier, "lang": c.lang, "url": src.url_for(c.lang)})
+    return tuple(out)
+
+
+@app.get("/api/terms")
+def api_terms():
+    """Список терминов для подсветки: основы на всех языках (текст ответа и цитат бывает на разных языках)."""
+    return [{"id": t["id"], "forms": [f for fs in t["forms"].values() for f in fs], "exclude": t.get("exclude", [])}
+            for t in terms()]
+
+
+@app.get("/api/term/{tid}")
+def api_term(tid: str, lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    term = next((t for t in terms() if t["id"] == tid), None)
+    if term is None:
+        raise HTTPException(404)
+    quotes = list(term_quotes(tid, lang))
+    if not quotes:  # на языке сайта цитаты нет — берём на другом (язык помечен в карточке)
+        quotes = next((list(q) for lg in config.LANGS if lg != lang and (q := term_quotes(tid, lg, 1))), [])
+    return {"id": tid, "names": term["name"], "quotes": quotes}
+
+
 # ---------------- библиотека источников (прозрачность базы) ----------------
 @app.get("/api/sources")
 def api_sources(lang: str = "ru"):

@@ -1,0 +1,66 @@
+# Термины для подсказок в ответах и цитатах (наведение / нажатие на подчёркнутое слово).
+# name — как термин пишется на каждом языке; forms — основы для поиска в тексте (нижний регистр, совпадение по началу слова);
+# exclude — слова, которые начинаются так же, но термином не являются (названия мест и т.п.).
+# Пояснение не пишется вручную: подсказка показывает 1–2 дословные цитаты из источников, где термин встречается
+# (сначала ЮНЕСКО, затем научные и музейные источники) — тот же принцип «только по источникам».
+# Термины подобраны по частоте в корпусе (есть цитаты на всех трёх языках); проверка — tests/test_content.py.
+terms:
+  - id: kesene
+    name: {kk: кесене, ru: мавзолей, en: mausoleum}
+    forms: {kk: [кесене], ru: [мавзоле], en: [mausoleum]}
+  - id: korym
+    name: {kk: қорым, ru: могильник, en: burial ground}
+    forms: {kk: [қорым], ru: [могильник, некропол], en: [necropolis, burial ground]}
+  - id: kurgan
+    name: {kk: қорған (оба), ru: курган, en: kurgan}
+    forms: {kk: [қорған, обасы], ru: [курган], en: [kurgan, barrow]}
+    exclude: [қорғаныс, қорғау, қорғал, қорғай, қорғаушы]   # «оборона, защищать» — не курган
+  - id: tamga
+    name: {kk: таңба (тамға), ru: тамга, en: tamga}
+    forms: {kk: [тамға, таңба], ru: [тамг], en: [tamga]}
+    exclude: [тамғалы, таңбалы, тамгалы, тамгалин, tamgaly, таңбалау]   # названия урочища и «таңбалау» (маркировка) — не термин
+  - id: petroglyph
+    name: {kk: петроглиф, ru: петроглиф, en: petroglyph}
+    forms: {kk: [петроглиф], ru: [петроглиф], en: [petroglyph]}
+  - id: kumbez
+    name: {kk: күмбез, ru: купол, en: dome}
+    forms: {kk: [күмбез], ru: [купол], en: [dome]}
+  - id: meshit
+    name: {kk: мешіт, ru: мечеть, en: mosque}
+    forms: {kk: [мешіт], ru: [мечет], en: [mosque]}
+  - id: dzungar
+    name: {kk: жоңғарлар, ru: джунгары, en: Dzungars}
+    forms: {kk: [жоңғар], ru: [джунгар, жонгар], en: [dzungar, jungar, zhungar]}
+  - id: kontaishi
+    name: {kk: қоңтайшы, ru: контайши (хунтайджи), en: kontaishi}
+    forms: {kk: [қоңтайшы], ru: [контайш, хунтайдж], en: [kontaishi, khuntaiji]}
+  - id: zhuz
+    name: {kk: жүз, ru: жуз, en: zhuz}
+    forms: {kk: [кіші жүз, орта жүз, ұлы жүз, үш жүз], ru: [жуз], en: [zhuz]}   # одно «жүз» — ещё и «сто»
+  - id: zhyrau
+    name: {kk: жырау, ru: жырау, en: zhyrau}
+    forms: {kk: [жырау], ru: [жырау], en: [zhyrau]}
+  - id: batyr
+    name: {kk: батыр, ru: батыр, en: batyr}
+    forms: {kk: [батыр], ru: [батыр], en: [batyr]}
+  - id: aktaban
+    name: {kk: Ақтабан шұбырынды, ru: Актабан шубырынды, en: Aktaban Shubyryndy}
+    forms: {kk: [ақтабан шұбырынды], ru: [актабан шубырынды], en: [aktaban shubyryndy]}
+  - id: kurultai
+    name: {kk: құрылтай, ru: курултай, en: kurultai}
+    forms: {kk: [құрылтай], ru: [курултай], en: [kurultai, qurultai]}
+  - id: ulus
+    name: {kk: ұлыс, ru: улус, en: ulus}
+    forms: {kk: [ұлыс], ru: [улус], en: [ulus]}
+  - id: aitys
+    name: {kk: айтыс, ru: айтыс, en: aitys}
+    forms: {kk: [айтыс], ru: [айтыс], en: [aitys, aytys]}
+  - id: saka
+    name: {kk: сақтар, ru: саки, en: Saka}
+    forms: {kk: [сақтар, сақтард, сақтың], ru: [саки, саков, сакск], en: [sakas, saka tribe, saka period, saka culture, saka burial, saka kurgan, saka era]}   # одно «saka» — ещё и бита в асыках
+  - id: zheti_zhargy
+    name: {kk: Жеті жарғы, ru: Жеты жаргы, en: Zheti Zhargy}
+    forms: {kk: [жеті жарғы], ru: [жеты жаргы, жеті жарғы], en: [zheti zhargy, jeti zhargy, zhety zhargy]}
+  - id: legend
+    name: {kk: аңыз, ru: предание (легенда), en: legend}
+    forms: {kk: [аңыз], ru: [предани, легенд], en: [legend]}
