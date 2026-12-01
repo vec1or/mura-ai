@@ -161,6 +161,7 @@
     turn.scrollIntoView({ behavior: "smooth", block: "start" });
     const mode = st.mode;
     let text = "";
+    const follow = followText(turn);
     try {
       const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q, lang: st.lang, mode, history: mode === "answer" ? st.history.slice(-4) : [] }) });
@@ -172,7 +173,7 @@
           const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
           const ev = JSON.parse(line);
           if (ev.type === "sources") $(".status", turn).textContent = t("writing", { n: ev.count });
-          else if (ev.type === "delta") { $(".thinking", turn)?.remove(); text += ev.text; const a = $(".answer", turn); a.classList.add("typing"); a.innerHTML = decorate(esc(text)); }
+          else if (ev.type === "delta") { $(".thinking", turn)?.remove(); text += ev.text; const a = $(".answer", turn); a.classList.add("typing"); a.innerHTML = decorate(esc(text)); follow.step(a); }
           else if (ev.type === "final") renderAnswer(turn, ev.answer, mode);
         }
       }
@@ -180,7 +181,31 @@
     } catch (e) {
       $(".left", turn).innerHTML = `<div class="note">${esc(t("err"))}</div>`;
     }
-    st.busy = false; $("#send").disabled = false; qEl.focus();
+    follow.stop();
+    st.busy = false; $("#send").disabled = false; qEl.focus({ preventScroll: true });
+  }
+
+  // страница идёт за печатающимся текстом: последняя строка ответа держится над полем ввода.
+  // Если человек сам прокрутил вверх (колесо, тачпад, клавиши) — больше не тянем, чтобы не мешать читать.
+  function followText(turn) {
+    let on = true;
+    const off = (e) => {
+      if (e.type === "wheel" && e.deltaY > 0) return;  // прокрутка вниз — по пути с текстом
+      if (e.type === "keydown" && !["ArrowUp", "PageUp", "Home"].includes(e.key)) return;
+      on = false;
+    };
+    const evs = ["wheel", "touchmove", "keydown"];
+    evs.forEach((n) => addEventListener(n, off, { passive: true }));
+    return {
+      step(el) {
+        if (!on) return;
+        const comp = $("#composer");
+        const limit = (comp && comp.classList.contains("docked") ? comp.getBoundingClientRect().top : innerHeight) - 16;
+        const over = el.getBoundingClientRect().bottom - limit;
+        if (over > 0) window.scrollBy(0, over);
+      },
+      stop() { evs.forEach((n) => removeEventListener(n, off)); },
+    };
   }
 
   // ---------------- экспорт доказательства ----------------
