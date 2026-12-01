@@ -191,3 +191,32 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 
 .ev .par { margin-top: 8px; font-size: .8rem; color: var(--muted, #6b6b6b); }
 .ev .par blockquote { margin-top: 4px; border-left-color: #1F7A73; background: #EEF6F5; }
+
+/* спорные точки */
+.dispute { margin: 12px 0; border: 1px solid #E3C98F; border-radius: 12px; background: #FFFBF1; padding: 10px 14px; }
+.dispute.k-namesake { border-color: #9CC9C4; background: #F2FAF9; }
+.dispute summary { cursor: pointer; font-weight: 600; line-height: 1.4; }
+.dz-tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; background: #C9973B; color: #fff; margin-right: 6px; vertical-align: 1px; }
+.k-namesake .dz-tag { background: #1F7A73; }
+.dz-note { margin: 8px 0; font-size: .88rem; color: #5b5346; }
+.dz-versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.dv { background: #fff; border-radius: 10px; padding: 10px; border: 1px solid #eee3cc; }
+.dv-label { font-weight: 700; margin-bottom: 6px; }
+.dv blockquote { margin: 0 0 6px; padding: 6px 8px; border-left: 3px solid var(--gold); background: #FCF7EA; font-family: var(--serif); font-size: .85rem; line-height: 1.5; }
+.dv-src { font-size: .76rem; color: #6b6b6b; }
+
+/* таблица лидеров */
+.lb { margin-top: 18px; padding-top: 14px; border-top: 1px dashed #ddd2b8; }
+.lb h3 { margin: 0 0 4px; }
+.lb-form { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
+.lb-form input { flex: 1; min-width: 160px; padding: 9px 12px; border: 1px solid #d8ccb0; border-radius: 10px; font: inherit; }
+.lbt { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.lbt th, .lbt td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #efe6d2; }
+.lbt th { font-size: .75rem; text-transform: uppercase; color: #7a705e; }
+.lbt tr.me td { background: #FFF3D6; font-weight: 700; }
+.lb-done { font-weight: 700; color: #1F7A73; }
+.game .lb { border-top-color: rgba(255,255,255,.25); }
+.game .lbt th { color: rgba(255,255,255,.7); }
+.game .lbt th, .game .lbt td { border-bottom-color: rgba(255,255,255,.15); }
+.game .lbt tr.me td { background: #C9973B; color: #1b1b1b; }
+.game .lb-done { color: #F1D493; }

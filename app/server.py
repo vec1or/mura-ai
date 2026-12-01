@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import config, geo_i18n
+from app import config, geo_i18n, leaderboard
 from app.cache import AnswerCache
 from app.corpus import Chunk, load_sources
 from app.geo import places
@@ -216,6 +216,7 @@ def ask(body: AskIn):
     # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
     hits = r.localize(hits, lang)
     cache_q = q if mode == "answer" else f"[{mode}] {q}"
+    spots = set(matching_disputes(q))
 
     def stream():
         def line(obj):
@@ -223,7 +224,8 @@ def ask(body: AskIn):
 
         def final(ans):
             # ответ, карточки и параллельная фраза — на языке вопроса; подписи интерфейса — на языке сайта
-            return line({"type": "final", "answer": {**answer_json(ans, lang), "lang": lang}})
+            return line({"type": "final", "answer": {**answer_json(ans, lang), "lang": lang,
+                                                      "disputes": [dispute_json(d, lang) for d in disputes() if d["id"] in spots]}})
 
         if not hits:
             yield final(Answer([], []))
@@ -269,6 +271,62 @@ def ask(body: AskIn):
     return StreamingResponse(stream(), media_type="application/x-ndjson")
 
 
+# ---------------- спорные точки ----------------
+@lru_cache(maxsize=1)
+def disputes() -> list[dict]:
+    return _yaml("disputes.yaml")["items"]
+
+
+def matching_disputes(q: str) -> list[str]:
+    """Спорные точки, о которых спрашивают: в вопросе есть основа из каждой группы триггеров."""
+    low = q.lower()
+    return [d["id"] for d in disputes() if all(any(w in low for w in group) for group in d["triggers"])]
+
+
+def dispute_json(d: dict, lang: str) -> dict:
+    return {"id": d["id"], "kind": d["kind"], "title": d["title"][lang], "note": d["note"][lang],
+            "versions": [{"label": v["label"][lang], "evidence": evidence_card(v["evidence"], lang)} for v in d["versions"]]}
+
+
+@app.get("/api/disputes")
+def api_disputes(lang: str = "ru"):
+    lang = lang if lang in config.LANGS else "ru"
+    return [dispute_json(d, lang) for d in disputes()]
+
+
+# ---------------- соревнование: таблица лидеров ----------------
+GAMES = {"myth", "quest"}
+
+
+class ScoreIn(BaseModel):
+    game: str
+    name: str = Field(min_length=1, max_length=24)
+    score: int = Field(ge=0, le=100)
+    total: int = Field(ge=1, le=100)
+    seconds: int = Field(ge=0, le=36000)
+
+
+def game_size(game: str) -> int:
+    return len(_yaml("myths.yaml")["items"]) if game == "myth" else len(_yaml("quest.yaml")["tasks"])
+
+
+@app.post("/api/score")
+def api_score(body: ScoreIn):
+    name = " ".join("".join(ch for ch in body.name if ch.isprintable()).split())[:24]
+    # результат должен соответствовать настоящей игре: столько вопросов, сколько в ней есть
+    if body.game not in GAMES or not name or body.total != game_size(body.game) or body.score > body.total:
+        raise HTTPException(422)
+    rank = leaderboard.add(body.game, name, body.score, body.total, body.seconds)
+    return {"rank": rank, "top": leaderboard.top(body.game)}
+
+
+@app.get("/api/leaderboard")
+def api_leaderboard(game: str = "myth"):
+    if game not in GAMES:
+        raise HTTPException(404)
+    return leaderboard.top(game)
+
+
 @app.get("/api/places")
 def api_places(lang: str = "ru"):
     lang = lang if lang in config.LANGS else "ru"
@@ -304,7 +362,13 @@ def evidence_card(ev: dict, lang: str) -> dict | None:
         c = next((c for c in chunks if key and c.source_id == ev["source"] and c.lang == lg and key in c.text.lower()), None)
         if c:
             pos = c.text.lower().find(key)
-            return source_card(c, lang, quotes=[c.text[pos:pos + 180]])
+            # цитата — с начала предложения (не дальше 150 символов назад), чтобы не начиналась с полуслова
+            lo = max(0, pos - 150)
+            start = max(c.text.rfind(". ", lo, pos), c.text.rfind("\n", lo, pos))
+            start = start + 1 if start >= 0 else (0 if pos <= 150 else pos)
+            while start < pos and c.text[start] in " .\n":
+                start += 1
+            return source_card(c, lang, quotes=[c.text[start:max(pos + 180, start + 320)]])
     return None
 
 

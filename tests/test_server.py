@@ -168,3 +168,31 @@ def test_localize_swaps_to_question_language_without_losing_numbers():
     before = set().union(*(numbers(h.chunk.text) for h in hits))
     after = set().union(*(numbers(h.chunk.text) for h in loc))
     assert before <= after
+
+
+def test_disputes_match_question_and_api():
+    assert server.matching_disputes("В каком году была Булантинская битва?") == ["bulanty"]
+    assert "khanate_founding" in server.matching_disputes("Қазақ хандығы қашан құрылды?")
+    assert "khanate_founding" not in server.matching_disputes("Кто такой Тауке-хан в Казахском ханстве?")
+    assert "abulkhair" in server.matching_disputes("Who was Abulkhair?")
+    assert server.matching_disputes("Кто построил мавзолей Ясави?") == []
+
+
+def test_disputes_api_returns_evidence(client):
+    items = client.get("/api/disputes?lang=kk").json()
+    assert {d["id"] for d in items} >= {"bulanty", "anyrakai", "khanate_founding", "abulkhair"}
+    for d in items:
+        assert d["title"] and all(v["evidence"] and v["evidence"]["quotes"] for v in d["versions"]), d["id"]
+
+
+def test_score_api_validates_against_real_game(client, tmp_path, monkeypatch):
+    from app import leaderboard
+    monkeypatch.setattr(leaderboard, "DB", tmp_path / "lb.sqlite")
+    n = server.game_size("quest")
+    ok = client.post("/api/score", json={"game": "quest", "name": "  Команда\u0007 3  ", "score": n, "total": n, "seconds": 42})
+    assert ok.status_code == 200 and ok.json()["rank"] == 1 and ok.json()["top"][0]["name"] == "Команда 3"
+    # подделка: вопросов больше, чем в игре, или очков больше вопросов
+    assert client.post("/api/score", json={"game": "quest", "name": "x", "score": 100, "total": 100, "seconds": 1}).status_code == 422
+    assert client.post("/api/score", json={"game": "quest", "name": "x", "score": n + 1, "total": n, "seconds": 1}).status_code == 422
+    assert client.post("/api/score", json={"game": "chess", "name": "x", "score": 1, "total": n, "seconds": 1}).status_code == 422
+    assert client.get("/api/leaderboard?game=quest").json()[0]["score"] == n

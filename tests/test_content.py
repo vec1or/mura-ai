@@ -54,3 +54,16 @@ def test_every_source_has_text_and_url():
         assert s.id in ids, f"нет текста для источника {s.id}"
         assert s.url and all(u.startswith("https://") for u in s.url.values())
         assert s.tier in (1, 2, 3)
+
+
+def test_disputes_have_evidence_for_every_version():
+    items = yaml.safe_load((config.DATA_DIR / "disputes.yaml").read_text(encoding="utf-8"))["items"]
+    assert len(items) >= 3
+    for d in items:
+        assert set(d["title"]) == set(d["note"]) == {"kk", "ru", "en"}, d["id"]
+        assert len(d["versions"]) >= 2, d["id"]
+        for v in d["versions"]:
+            assert set(v["label"]) == {"kk", "ru", "en"}, d["id"]
+            assert v["evidence"]["source"] in SOURCES, d["id"]
+            # каждая ключевая фраза дословно есть в тексте источника на своём языке
+            assert not _evidence_exists(v["evidence"]), (d["id"], v["label"]["ru"])

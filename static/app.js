@@ -12,7 +12,7 @@
     $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
-    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras();
+    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes();
     if (map) { eraKey = undefined; loadPlaces(); }
     if (st.game) loadGame();
     if (st.quest) loadQuest();
@@ -57,6 +57,26 @@
       </div>`).join("");
     $$("#colls .q").forEach((b) => b.onclick = () => { setMode("answer"); ask(b.dataset.q); });
   }
+  // ---------------- спорные точки: где источники расходятся ----------------
+  function disputeBlock(d, open) {
+    const vs = d.versions.map((v) => {
+      const e = v.evidence;
+      const q = e ? (e.quotes[0] || "") : "";
+      return `<div class="dv"><div class="dv-label">${esc(v.label)}</div>
+        ${e ? `<blockquote>${esc(q)}${q.length >= 180 ? "…" : ""}</blockquote>
+        <div class="dv-src"><span class="tag tlang">${esc(e.lang.toUpperCase())}</span> ${esc(e.title)} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : ""}</div>`;
+    }).join("");
+    return `<details class="dispute k-${esc(d.kind)}"${open ? " open" : ""}><summary><span class="dz-tag">${esc(t(d.kind === "namesake" ? "dz_namesake" : "dz_date"))}</span> ${esc(d.title)}</summary>
+      <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div></details>`;
+  }
+  async function loadDisputes() {
+    const box = $("#disputes"); if (!box) return;
+    try {
+      const items = await (await fetch(`/api/disputes?lang=${st.lang}`)).json();
+      box.innerHTML = items.map((d) => disputeBlock(d, false)).join("");
+    } catch { box.innerHTML = ""; }
+  }
+
   async function loadDyk() {
     try {
       const d = await (await fetch(`/api/didyouknow?lang=${st.lang}`)).json();
@@ -140,6 +160,7 @@
       const tip = s.unmatched.length ? ` title="${esc(t("verify_bad", { n: 1 }))}: ${esc(s.unmatched.join(", "))}"` : "";
       return `<span class="seg${s.ok ? "" : " bad"}"${tip}>${decorate(esc(s.text))}</span>${cites}`;
     }).join("");
+    if (a.disputes && a.disputes.length) left.insertAdjacentHTML("beforeend", a.disputes.map((d) => disputeBlock(d, true)).join(""));
     if (a.verify && a.verify.facts) {
       left.insertAdjacentHTML("beforeend", a.verify.bad
         ? `<div class="check warn">⚠ ${esc(t("verify_bad", { n: a.verify.bad }))}</div>`
@@ -340,14 +361,15 @@
   // ---------------- игра ----------------
   async function loadGame() {
     const items = await (await fetch(`/api/game?lang=${st.lang}`)).json();
-    st.game = { items, i: 0, score: 0, streak: 0, answered: null };
+    st.game = { items, i: 0, score: 0, streak: 0, answered: null, t0: Date.now() };
     drawGame();
   }
   function drawGame() {
     const g = st.game; const box = $("#game"); if (!g) return;
     if (g.i >= g.items.length) {
-      box.innerHTML = `<h2>${esc(t("game_title"))}</h2><div class="claim">${esc(t("g_done", { s: g.score, n: g.items.length }))}</div><button class="btn ghost" id="again">${esc(t("g_again"))}</button>`;
-      $("#again").onclick = loadGame; return;
+      box.innerHTML = `<h2>${esc(t("game_title"))}</h2><div class="claim">${esc(t("g_done", { s: g.score, n: g.items.length }))}</div><button class="btn ghost" id="again">${esc(t("g_again"))}</button><div class="lb" id="lbGame"></div>`;
+      $("#again").onclick = loadGame;
+      lbBlock($("#lbGame"), "myth", g.score, g.items.length, g.t0); return;
     }
     const it = g.items[g.i];
     box.innerHTML = `<h2>🎲 ${esc(t("game_title"))}</h2><div class="sub">${esc(t("game_sub"))}</div>
@@ -367,10 +389,38 @@
     }
   }
 
+  // ---------------- соревнование: таблица лидеров ----------------
+  const fmtSec = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  function lbTable(rows, mine) {
+    if (!rows.length) return `<p class="hint">${esc(t("lb_empty"))}</p>`;
+    return `<table class="lbt"><tr><th>#</th><th>${esc(t("lb_name"))}</th><th>${esc(t("g_score"))}</th><th>⏱</th></tr>${rows.map((r) =>
+      `<tr class="${r.rank === mine ? "me" : ""}"><td>${r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}</td><td>${esc(r.name)}</td><td>${r.score}/${r.total}</td><td>${fmtSec(r.seconds)}</td></tr>`).join("")}</table>
+      <p class="hint">${esc(t("lb_players", { n: rows[0].players }))}</p>`;
+  }
+  async function lbBlock(box, game, score, total, t0) {
+    const seconds = Math.round((Date.now() - t0) / 1000);
+    const show = async (rows, mine) => { $(".lb-rows", box).innerHTML = lbTable(rows, mine); };
+    box.innerHTML = `<h3>🏆 ${esc(t("lb_title"))}</h3><p class="hint">${esc(t("lb_rule"))}</p>
+      <form class="lb-form"><input maxlength="24" required placeholder="${esc(t("lb_ph"))}" value="${esc(localStorage.getItem("mura_name") || "")}">
+      <button class="btn">${esc(t("lb_save"))}</button></form><div class="lb-rows"></div>`;
+    try { show(await (await fetch(`/api/leaderboard?game=${game}`)).json()); } catch { /* таблица необязательна */ }
+    $(".lb-form", box).onsubmit = async (e) => {
+      e.preventDefault();
+      const name = $("input", box).value.trim(); if (!name) return;
+      localStorage.setItem("mura_name", name);
+      const r = await fetch("/api/score", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ game, name, score, total, seconds }) });
+      if (!r.ok) return;
+      const d = await r.json();
+      $(".lb-form", box).outerHTML = `<p class="lb-done">${esc(t("lb_place", { r: d.rank }))}</p>`;
+      show(d.top, d.rank);
+    };
+  }
+
   // ---------------- квест ----------------
   async function loadQuest() {
     const q = await (await fetch(`/api/quest?lang=${st.lang}`)).json();
-    st.quest = { ...q, i: 0, score: 0, picked: null };
+    st.quest = { ...q, i: 0, score: 0, picked: null, t0: Date.now() };
     drawQuest();
   }
   function drawQuest() {
@@ -381,8 +431,9 @@
       const badge = q.score === n ? "🏆" : q.score >= n - 1 ? "🥇" : "🧭";
       box.innerHTML = `<h2>${esc(q.title)}</h2><div class="stops">${stops}</div>
         <div class="finish"><div class="badge">${badge}</div><b>${esc(t("q_done", { s: q.score, n }))}</b><p>${esc(t(q.score === n ? "q_master" : "q_try"))}</p>
-        <button class="btn" id="qAgain">${esc(t("g_again"))}</button></div>`;
-      $("#qAgain").onclick = loadQuest; return;
+        <button class="btn" id="qAgain">${esc(t("g_again"))}</button></div><div class="lb" id="lbQuest"></div>`;
+      $("#qAgain").onclick = loadQuest;
+      lbBlock($("#lbQuest"), "quest", q.score, n, q.t0); return;
     }
     const task = q.tasks[q.i];
     box.innerHTML = `<h2>🧭 ${esc(q.title)}</h2><div class="sub">${esc(q.intro)}</div><div class="stops">${stops}</div>

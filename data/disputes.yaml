@@ -1,0 +1,76 @@
+# «Спорные точки»: где источники базы расходятся, и «ловушки тёзок».
+# Каждая версия подтверждается дословным фрагментом источника (evidence: источник + ключевая фраза по языкам;
+# если на языке сайта фразы нет — показывается фрагмент на другом языке). Тексты карточек — только пересказ этих фрагментов.
+# triggers: группы основ; карточка показывается под ответом, если в вопросе есть основа из КАЖДОЙ группы.
+items:
+  - id: bulanty
+    kind: date
+    triggers: [[буланты, булантин, бұланты, bulanty]]
+    title:
+      ru: "Булантинская битва: 1727 или 1728?"
+      kk: "Бұланты шайқасы: 1727 бе, 1728 бе?"
+      en: "Battle of Bulanty: 1727 or 1728?"
+    note:
+      ru: "В статье о месте битвы сказано, что письменных свидетельств сражения не обнаружено, — поэтому публикации датируют его по-разному. Даже казахская и русская версии одной статьи об Ордабасы дают разные годы."
+      kk: "Шайқас орны туралы мақалада оның жазбаша деректері табылмағаны айтылады — сондықтан басылымдар оны әртүрлі мерзімдейді. Ордабасы туралы бір мақаланың қазақша және орысша нұсқаларының өзі әртүрлі жыл көрсетеді."
+      en: "The article on the battle site notes that no written evidence of the battle has been found, so publications date it differently. Even the Kazakh and Russian versions of the same article on Ordabasy give different years."
+    versions:
+      - label: {ru: "1727 год", kk: "1727 жыл", en: "1727"}
+        evidence: {source: arch_118, contains: {ru: "произошло в 1727 г.", kk: "1727 ж.", en: "took place in 1727"}}
+      - label: {ru: "1728 год", kk: "1728 жыл", en: "1728"}
+        evidence: {source: arch_454, contains: {ru: "Буланты-Блеуты (1728)", en: "Bulanty-Bleuty (1728)"}}
+      - label: {ru: "1721 год (казахская версия той же статьи об Ордабасы)", kk: "1721 жыл (Ордабасы туралы сол мақаланың қазақша нұсқасы)", en: "1721 (Kazakh version of the same Ordabasy article)"}
+        evidence: {source: arch_454, contains: {kk: "Ордабасыда басталған қазақтың үш жүзінің"}}
+
+  - id: anyrakai
+    kind: date
+    triggers: [[аныракай, аңырақай, anyrakai, anyrakay]]
+    title:
+      ru: "Аныракайская битва: 1729 или 1730?"
+      kk: "Аңырақай шайқасы: 1729 бе, 1730 бе?"
+      en: "Battle of Anyrakai: 1729 or 1730?"
+    note:
+      ru: "Статьи каталога Института археологии называют разные годы сражения."
+      kk: "Археология институты каталогының мақалалары шайқастың әртүрлі жылын атайды."
+      en: "Articles in the Institute of Archaeology catalogue give different years for the battle."
+    versions:
+      - label: {ru: "1729 год", kk: "1729 жыл", en: "1729"}
+        evidence: {source: arch_63, contains: {ru: "Аныракайской битве в 1729", kk: "1729 ж.", en: "Battle of Anyrakai in 1729"}}
+      - label: {ru: "1730 год", kk: "1730 жыл", en: "1730"}
+        evidence: {source: arch_45, contains: {ru: "в 1730 г. при Аныракае", kk: "Білеуті өзендерінің аралығында, 1730 ж.", en: "in 1730 under Anyrakai"}}
+      - label: {ru: "1729–1730 (казахская версия статьи об Ордабасы)", kk: "1729–1730 (Ордабасы туралы мақаланың қазақша нұсқасы)", en: "1729–1730 (Kazakh version of the Ordabasy article)"}
+        evidence: {source: arch_454, contains: {kk: "Ордабасыда басталған қазақтың үш жүзінің"}}
+
+  - id: khanate_founding
+    kind: date
+    triggers: [[ханств, хандығ, khanate], [образова, основа, возник, создан, құрыл, пайда бол, негіз, found, establish, formation, когда, қашан, when, year, жыл, год]]
+    title:
+      ru: "Когда возникло Казахское ханство: 1465 или 1470–1471?"
+      kk: "Қазақ хандығы қашан құрылды: 1465 пе, 1470–1471 ме?"
+      en: "When was the Kazakh Khanate founded: 1465 or 1470–1471?"
+    note:
+      ru: "Это расхождение историографий, а не опечатка: энциклопедия приводит обе точки зрения."
+      kk: "Бұл қате емес, тарихнамалардың айырмашылығы: энциклопедия екі көзқарасты да келтіреді."
+      en: "This is a difference between historiographies, not a typo: the encyclopedia gives both views."
+    versions:
+      - label: {ru: "1465 — казахстанская историография («Тарих-и Рашиди»)", kk: "1465 — қазақстандық тарихнама («Тарих-и Рашиди»)", en: "1465 — Kazakhstani historiography (Tarikh-i Rashidi)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {ru: "принято считать 1465 год", kk: "1465 жылы Алтын Орданың", en: "the year 1465 is commonly accepted"}}
+      - label: {ru: "1470–1471 — Т. И. Султанов (российская историография)", kk: "1470–1471 — Т. И. Сұлтанов (ресей тарихнамасы)", en: "1470–1471 — T. I. Sultanov (Russian historiography)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {ru: "(1470—1471 год)", en: "875 AH (1470–1471)"}}
+
+  - id: abulkhair
+    kind: namesake
+    triggers: [[абулхаир, абулхайр, абу-л-хайр, әбілқайыр, әбілхайыр, abulkhair, abulkhayr, "abu'l-khayr"]]
+    title:
+      ru: "Ловушка тёзок: два Абулхаира"
+      kk: "Аттастар тұзағы: екі Әбілқайыр"
+      en: "Namesake trap: two Abulkhairs"
+    note:
+      ru: "Их разделяют почти три века. Проверьте, о каком из них ваш вопрос."
+      kk: "Оларды үш ғасырға жуық уақыт бөліп тұр. Сұрағыңыз қайсысы туралы екенін тексеріңіз."
+      en: "Almost three centuries separate them. Check which one your question is about."
+    versions:
+      - label: {ru: "XV век — Шибанид, от которого откочевали Керей и Жанибек", kk: "XV ғасыр — Шайбани әулетінен, Керей мен Жәнібек одан бөлініп кеткен", en: "15th century — the Shibanid whom Kerei and Janibek left"}
+        evidence: {source: wiki_kazakh_khanate, contains: {ru: "молодой Шибанид Абулхаир", kk: "Әбілхайыр(1428-1468)", en: "Abu'l-Khayr of the Shibanid dynasty"}}
+      - label: {ru: "XVIII век — хан Младшего жуза, полководец в войне с джунгарами", kk: "XVIII ғасыр — Кіші жүздің ханы, жоңғарлармен соғыстағы қолбасшы", en: "18th century — khan of the Junior Zhuz, commander against the Dzungars"}
+        evidence: {source: arch_45, contains: {ru: "хан Младшего жуза с 1710 г", kk: "Кіші жүздің ханы – Әбілқайыр ханның (1693–1748", en: "Abulkhair khan (1693-1748)"}}
