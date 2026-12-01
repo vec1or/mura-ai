@@ -212,3 +212,26 @@ def test_wikipedia_language_versions_are_not_swapped():
     from app.retriever import Hit
     assert r.localize([Hit(ru, 1.0)], "en")[0].chunk.id == ru.id   # разные статьи — без подмены
     assert r.parallel("Основателями ханства были соправители Керей и Джанибек", "wiki_kazakh_khanate", "en") is None
+
+
+def test_new_round_prefers_unseen_questions(client):
+    first = client.get("/api/quest?lang=ru").json()["tasks"]
+    assert len(first) == server.QUEST_N
+    seen = ",".join(t["id"] for t in first)
+    second = client.get(f"/api/quest?lang=ru&exclude={seen}").json()["tasks"]
+    pool = len(server._yaml("quest.yaml")["tasks"])
+    fresh = [t for t in second if t["id"] not in seen.split(",")]
+    assert len(fresh) == min(server.QUEST_N, pool - server.QUEST_N)          # сначала невиденные
+    same = client.get(f"/api/quest?lang=kk&ids={seen}").json()["tasks"]        # смена языка — тот же набор
+    assert [t["id"] for t in same] == [t["id"] for t in first]
+    game = client.get("/api/game?lang=en").json()
+    assert len(game) == server.GAME_N and len({g["id"] for g in game}) == server.GAME_N
+
+
+def test_pick_fills_with_oldest_seen_not_last_round():
+    pool = [{"id": f"q{i}"} for i in range(1, 8)]
+    # всё видено: q1..q5 давно, q6,q7 — в прошлом раунде
+    got = server.pick(pool, 5, "q1,q2,q3,q4,q5,q6,q7", "")
+    assert {it["id"] for it in got} == {"q1", "q2", "q3", "q4", "q5"}
+    got = server.pick(pool, 3, "q1,q2,q3,q4", "")
+    assert {it["id"] for it in got} == {"q5", "q6", "q7"}   # сначала невиденные

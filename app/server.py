@@ -334,7 +334,10 @@ class ScoreIn(BaseModel):
 
 
 def game_size(game: str) -> int:
-    return len(_yaml("myths.yaml")["items"]) if game == "myth" else len(_yaml("quest.yaml")["tasks"])
+    """Сколько вопросов в одном прохождении (результат в таблицу принимается только с этим числом)."""
+    if game == "myth":
+        return min(GAME_N, len(_yaml("myths.yaml")["items"]))
+    return min(QUEST_N, len(_yaml("quest.yaml")["tasks"]))
 
 
 @app.post("/api/score")
@@ -399,21 +402,40 @@ def evidence_card(ev: dict, lang: str) -> dict | None:
     return None
 
 
+GAME_N, QUEST_N = 8, 5  # вопросов за одно прохождение (пул больше — при новом прохождении другие вопросы)
+
+
+def pick(pool: list[dict], n: int, exclude: str, ids: str) -> list[dict]:
+    """ids — точный набор (смена языка посреди игры); иначе сначала ещё не виденные (exclude), затем остальные."""
+    by_id = {it["id"]: it for it in pool}
+    if ids:
+        return [by_id[i] for i in ids.split(",") if i in by_id]
+    # exclude — уже виденные, от давних к недавним: добираем самыми давними, чтобы не повторить прошлый раунд
+    seen = exclude.split(",") if exclude else []
+    fresh = [it for it in pool if it["id"] not in seen]
+    old = sorted((it for it in pool if it["id"] in seen), key=lambda it: seen.index(it["id"]))
+    random.shuffle(fresh)
+    return (fresh + old)[:n]
+
+
 @app.get("/api/game")
-def api_game(lang: str = "ru"):
+def api_game(lang: str = "ru", exclude: str = "", ids: str = ""):
     lang = lang if lang in config.LANGS else "ru"
-    out = [{"id": it["id"], "claim": it["claim"][lang], "verdict": it["verdict"], "explain": it["explain"][lang],
-            "evidence": evidence_card(it["evidence"], lang)} for it in _yaml("myths.yaml")["items"]]
-    random.shuffle(out)
-    return out
+    items = pick(_yaml("myths.yaml")["items"], GAME_N, exclude, ids)
+    return [{"id": it["id"], "claim": it["claim"][lang], "verdict": it["verdict"], "explain": it["explain"][lang],
+             "evidence": evidence_card(it["evidence"], lang)} for it in items]
 
 
 @app.get("/api/quest")
-def api_quest(lang: str = "ru"):
+def api_quest(lang: str = "ru", exclude: str = "", ids: str = ""):
     lang = lang if lang in config.LANGS else "ru"
     q = _yaml("quest.yaml")
+    chosen = pick(q["tasks"], QUEST_N, exclude, ids)
+    # порядок — как в квесте (по хронологии пула), а не случайный
+    order_in_pool = {t["id"]: k for k, t in enumerate(q["tasks"])}
+    chosen.sort(key=lambda t: order_in_pool[t["id"]])
     tasks = []
-    for i, t in enumerate(q["tasks"]):
+    for i, t in enumerate(chosen):
         n = len(t["options"][lang])
         order = [(j + i) % n for j in range(n)]  # правильный ответ не всегда первый
         tasks.append({"id": t["id"], "question": t["question"][lang], "options": [t["options"][lang][j] for j in order],

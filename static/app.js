@@ -14,8 +14,8 @@
     setMode(st.mode);
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes();
     if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); }
-    if (st.game) loadGame();
-    if (st.quest) loadQuest();
+    if (st.game) loadGame(true);
+    if (st.quest) loadQuest(true);
   }
   $$(".langs button").forEach((b) => b.onclick = () => { st.lang = b.dataset.lang; localStorage.setItem("mura_lang", st.lang); applyLang(); });
 
@@ -383,8 +383,21 @@
   }
 
   // ---------------- игра ----------------
-  async function loadGame() {
-    const items = await (await fetch(`/api/game?lang=${st.lang}`)).json();
+  // какие вопросы игрок уже видел: следующее прохождение начинается с невиденных; пул исчерпан — сначала
+  const seenKey = (g) => `mura_seen_${g}`;
+  const getSeen = (g) => (localStorage.getItem(seenKey(g)) || "").split(",").filter(Boolean);
+  // порядок «от давних к недавним»: показанные сейчас переезжают в конец
+  function markSeen(g, ids) { localStorage.setItem(seenKey(g), [...getSeen(g).filter((x) => !ids.includes(x)), ...ids].join(",")); }
+  async function fetchRound(g, url, keepIds) {
+    const q = keepIds ? `&ids=${keepIds.join(",")}` : `&exclude=${getSeen(g).join(",")}`;
+    let data = await (await fetch(`${url}?lang=${st.lang}${q}`)).json();
+    const ids = (Array.isArray(data) ? data : data.tasks).map((x) => x.id);
+    if (!keepIds) markSeen(g, ids);
+    return data;
+  }
+  async function loadGame(keep) {
+    const keepIds = keep && st.game ? st.game.items.map((x) => x.id) : null;
+    const items = await fetchRound("game", "/api/game", keepIds);
     st.game = { items, i: 0, score: 0, streak: 0, answered: null, t0: Date.now() };
     drawGame();
   }
@@ -392,7 +405,7 @@
     const g = st.game; const box = $("#game"); if (!g) return;
     if (g.i >= g.items.length) {
       box.innerHTML = `<h2>${esc(t("game_title"))}</h2><div class="claim">${esc(t("g_done", { s: g.score, n: g.items.length }))}</div><button class="btn ghost" id="again">${esc(t("g_again"))}</button><div class="lb" id="lbGame"></div>`;
-      $("#again").onclick = loadGame;
+      $("#again").onclick = () => loadGame();
       lbBlock($("#lbGame"), "myth", g.score, g.items.length, g.t0); return;
     }
     const it = g.items[g.i];
@@ -442,8 +455,9 @@
   }
 
   // ---------------- квест ----------------
-  async function loadQuest() {
-    const q = await (await fetch(`/api/quest?lang=${st.lang}`)).json();
+  async function loadQuest(keep) {
+    const keepIds = keep && st.quest ? st.quest.tasks.map((x) => x.id) : null;
+    const q = await fetchRound("quest", "/api/quest", keepIds);
     st.quest = { ...q, i: 0, score: 0, picked: null, t0: Date.now() };
     drawQuest();
   }
@@ -456,7 +470,7 @@
       box.innerHTML = `<h2>${esc(q.title)}</h2><div class="stops">${stops}</div>
         <div class="finish"><div class="badge">${badge}</div><b>${esc(t("q_done", { s: q.score, n }))}</b><p>${esc(t(q.score === n ? "q_master" : "q_try"))}</p>
         <button class="btn" id="qAgain">${esc(t("g_again"))}</button></div><div class="lb" id="lbQuest"></div>`;
-      $("#qAgain").onclick = loadQuest;
+      $("#qAgain").onclick = () => loadQuest();
       lbBlock($("#lbQuest"), "quest", q.score, n, q.t0); return;
     }
     const task = q.tasks[q.i];

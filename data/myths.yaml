@@ -132,3 +132,75 @@ items:
       kk: "Миф. Энциклопедия (Уикипедия): хандықтың негізін XV ғасырда Керей мен Жәнібек қалады, тұңғыш ханы — Керей; Абылай тек 1771 жылы хан болып сайланды."
       en: "Myth. Encyclopedia (Wikipedia): the khanate was founded in the 15th century by Kerei and Janibek; Ablai became khan only in 1771, three centuries later."
     evidence: {source: wiki_kazakh_khanate, contains: {ru: "Основателями ханства были соправители Керей и Джанибек", kk: "Қазақ хандығының тұңғыш ханы — Керей", en: "led by Janibek and Kerei"}}
+
+  - id: m12
+    verdict: myth
+    claim:
+      ru: "Аныракайская битва произошла на берегу Каспийского моря."
+      kk: "Аңырақай шайқасы Каспий теңізінің жағасында өтті."
+      en: "The Battle of Anyrakai took place on the Caspian shore."
+    explain:
+      ru: "Миф. Институт археологии: место битвы — у с. Шемолган, в 120 км к югу от Балхаша (Алматинская область)."
+      kk: "Миф. Археология институты: шайқас орны — Шамалған ауылына жақын, Балқаш көлінен 120 км (Алматы облысы)."
+      en: "Myth. Institute of Archaeology: the site is near Shemolgan, 120 km south of Lake Balkhash (Almaty region)."
+    evidence: {source: arch_48, contains: {ru: "Находится вблизи с. Шемолган", kk: "Шамалған ауылына жақын жерде", en: "Located near the village of Shemolgan"}}
+
+  - id: m13
+    verdict: myth
+    claim:
+      ru: "Булантинская битва подробно описана в письменных хрониках очевидцев."
+      kk: "Бұланты шайқасы куәгерлердің жазбаша шежірелерінде егжей-тегжейлі сипатталған."
+      en: "The Battle of Bulanty is described in detail in written eyewitness chronicles."
+    explain:
+      ru: "Миф. Институт археологии: письменных свидетельств битвы не обнаружено; место определили по фольклору, археологии и топонимике."
+      kk: "Миф. Археология институты: шайқастың жазбаша деректері табылған жоқ; орны фольклор, археология және топонимика бойынша анықталды."
+      en: "Myth. Institute of Archaeology: no written evidence of the battle has been found; the site was identified from folklore, archaeology and place names."
+    evidence: {source: arch_118, contains: {ru: "письменных свидетельств битвы не обнаружено", kk: "бұл шайқастың жазбаша деректері табылған жоқ", en: "written evidences of battle are not found out"}}
+
+  - id: m14
+    verdict: fact
+    claim:
+      ru: "«Золотой человек» найден в Иссыкском кургане."
+      kk: "«Алтын адам» Есік қорғанынан табылған."
+      en: "The “Golden Man” was found in the Issyk kurgan."
+    explain:
+      ru: "Факт. Институт археологии: «иссыкский Золотой человек», реконструкцию облика выполнил К. Акишев."
+      kk: "Факт. Археология институты: Есік қорғанынан табылған «Алтын адам», бейнесін К. Ақышев қалпына келтірген."
+      en: "Fact. Institute of Archaeology: the “Issyk Golden Man”, reconstructed by K. Akishev."
+    evidence: {source: arch_54, contains: {ru: "Реконструкция облика иссыкского Золотого человека", en: "Reconstruction of the appearance of the Issyk Golden Man", kk: "Алтын адам – бүкіл әлеммен үйлесім тапқан"}}
+
+  - id: m15
+    verdict: myth
+    claim:
+      ru: "Кенесары Касымов командовал казахами в Аныракайской битве."
+      kk: "Кенесары Қасымұлы Аңырақай шайқасында қазақтарды басқарды."
+      en: "Kenesary Qasymuly commanded the Kazakhs at the Battle of Anyrakai."
+    explain:
+      ru: "Миф. Энциклопедия: восстание Кенесары началось в 1837 году — более чем через сто лет после Аныракая (1729–1730)."
+      kk: "Миф. Энциклопедия: Кенесары — хандықтың соңғы ханы, XIX ғасырда өмір сүрген; Аңырақай шайқасы 1729–1730 жылдары өтті."
+      en: "Myth. Encyclopedia: Kenesary's uprising began in 1837 — more than a century after Anyrakai (1729–1730)."
+    evidence: {source: wiki_kazakh_khanate, contains: {ru: "султан Кенесары Касымов", kk: "соңғы ханы — Кенесары Қасымұлы", en: "Sultan Kenesary Qasymuly, whose rebellion against Russian authorities began in 1837"}}
+
+  - id: m16
+    verdict: legend
+    claim:
+      ru: "В мавзолее Жошы хана похоронен старший сын Чингисхана."
+      kk: "Жошы хан кесенесінде Шыңғыс ханның үлкен ұлы жерленген."
+      en: "Genghis Khan's eldest son is buried in the mausoleum of Jochi Khan."
+    explain:
+      ru: "Предание. Институт археологии прямо пишет «согласно историческим преданиям» — это не доказанный факт."
+      kk: "Аңыз. Археология институты «аңыздарға сәйкес» деп жазады — бұл дәлелденген факт емес."
+      en: "Legend. The Institute of Archaeology says “according to historical legends” — not a proven fact."
+    evidence: {source: arch_120, contains: {ru: "Согласно историческим преданиям, в мавзолее похоронен", kk: "аңыздарға сәйкес кесенеде Шыңғыс ханның үлкен ұлы", en: "According to historical legends, Zhoshy"}}
+
+  - id: m17
+    verdict: fact
+    claim:
+      ru: "Два акына в айтысе соревнуются, импровизируя стихи."
+      kk: "Айтыста екі ақын суырып салып өлең айтып жарысады."
+      en: "In aitys, two akyns compete by improvising verses."
+    explain:
+      ru: "Факт. ЮНЕСКО: айтыс — состязание в импровизированной устной поэзии двух акынов."
+      kk: "Факт. ЮНЕСКО: айтыс — екі ақынның суырып салма өлең жарысы."
+      en: "Fact. UNESCO: aitys is a contest of improvised oral poetry between two akyns."
+    evidence: {source: ich_aitys, contains: {en: "Two performers (akyns) compete", ru: "Two performers (akyns) compete", kk: "Two performers (akyns) compete"}}

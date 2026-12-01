@@ -3,9 +3,9 @@
 # который пользователь видит после ответа (evidence: источник + ключевая фраза из текста).
 
 title:
-  kk: "Ұлы дала жолы: Отырардан Түркістанға дейін"
-  ru: "Путь по Великой степи: от Отрара до Туркестана"
-  en: "Great Steppe trail: from Otrar to Turkestan"
+  kk: "Ұлы дала жолы"
+  ru: "Путь по Великой степи"
+  en: "Great Steppe trail"
 intro:
   kk: "Бес тапсырма — бес бекет. Әр жауаптан кейін оны растайтын дереккөз үзіндісін көресіз."
   ru: "Пять заданий — пять остановок. После каждого ответа — фрагмент источника, который его подтверждает."
@@ -91,3 +91,115 @@ tasks:
       kk: "ЮНЕСКО: айтыс — домбыра немесе қобыз сүйемелдеуімен суырыпсалма поэзия сайысы; екі ақын тыңдармен таңдаған тақырыпта сөз жарыстырады."
       ru: "ЮНЕСКО: айтыс — состязание в импровизированной поэзии под домбру или комуз; два акына спорят на темы, которые выбирает публика."
       en: "UNESCO: aitys is a contest of improvised poetry to the dombra or komuz; two akyns compete on topics chosen by the audience."
+
+  - id: q6
+    question:
+      kk: "Қазақ хандығының негізін кімдер қалады?"
+      ru: "Кто основал Казахское ханство?"
+      en: "Who founded the Kazakh Khanate?"
+    options:
+      kk: ["Керей мен Жәнібек", "Абылай мен Тәуке", "Әбілқайыр хан"]
+      ru: ["Керей и Жанибек", "Абылай и Тауке", "Абулхаир-хан"]
+      en: ["Kerei and Janibek", "Ablai and Tauke", "Abulkhair Khan"]
+    answer: 0
+    evidence: {source: wiki_kazakh_khanate, contains: {ru: "Основателями ханства были соправители Керей и Джанибек", kk: "Қазақ хандығының тұңғыш ханы — Керей", en: "led by Janibek and Kerei"}}
+    explain:
+      kk: "Энциклопедия: хандықтың негізін Керей мен Жәнібек қалады, тұңғыш ханы — Керей. Әбілқайыр — олар бөлініп кеткен хан, Абылай мен Тәуке — кейінгі ғасырлардың хандары."
+      ru: "Энциклопедия: основатели ханства — соправители Керей и Жанибек. Абулхаир — хан, от которого они откочевали; Абылай и Тауке правили гораздо позже."
+      en: "Encyclopedia: the khanate was founded by Kerei and Janibek. Abulkhair is the khan they broke away from; Ablai and Tauke ruled much later."
+
+  - id: q7
+    question:
+      kk: "Үш жүздің жоңғарларға қарсы жалпықазақ жиыны қашан және қай жерде өтті?"
+      ru: "Когда и где прошёл всеказахский съезд трёх жузов против джунгар?"
+      en: "When and where did the all-Kazakh assembly of the three zhuzes against the Dzungars take place?"
+    options:
+      kk: ["1726 жылы күзде, Ордабасыда", "1465 жылы, Қозыбасыда", "1730 жылы, Аңырақайда"]
+      ru: ["Осенью 1726 года, в Ордабасы", "В 1465 году, в Козыбасы", "В 1730 году, у Аныракая"]
+      en: ["Autumn 1726, at Ordabasy", "1465, at Kozybasy", "1730, at Anyrakai"]
+    answer: 0
+    evidence: {source: arch_118, contains: {ru: "Осенью 1726 г. состоялся всеказахский съезд в местности Ордабасы", kk: "1726 ж. күзде Үш жүз қазақтары бірігіп", en: "In the autumn of 1726, the All-Kazakh Congress was held in the area of Ordabasy"}}
+    explain:
+      kk: "Археология институты: 1726 жылы күзде үш жүз Ордабасыда бас қосты. Қозыбасы — XV ғасырда хандық құрылған өңір, Аңырақай — 1729–1730 жылдардағы шайқас."
+      ru: "Институт археологии: осенью 1726 года в Ордабасы состоялся всеказахский съезд. Козыбасы связано с XV веком и образованием ханства, Аныракай — с битвой 1729–1730 годов."
+      en: "Institute of Archaeology: in autumn 1726 the All-Kazakh Congress met at Ordabasy. Kozybasy relates to the 15th-century founding; Anyrakai to the battle of 1729–1730."
+
+  - id: q8
+    question:
+      kk: "Аңырақай шайқасы өткен жер қайда орналасқан?"
+      ru: "Где находится место Аныракайской битвы?"
+      en: "Where is the site of the Battle of Anyrakai?"
+    options:
+      kk: ["Шамалған ауылына жақын, Балқаш көлінен 120 км", "Ұлытау тауларында", "Сырдария жағасында, Түркістанға жақын"]
+      ru: ["Вблизи села Шемолган, в 120 км к югу от Балхаша", "В горах Улытау", "На берегу Сырдарьи, у Туркестана"]
+      en: ["Near Shemolgan village, 120 km south of Lake Balkhash", "In the Ulytau mountains", "On the Syr Darya, near Turkestan"]
+    answer: 0
+    evidence: {source: arch_48, contains: {ru: "Находится вблизи с. Шемолган", kk: "Шамалған ауылына жақын жерде", en: "Located near the village of Shemolgan"}}
+    explain:
+      kk: "Археология институты: шайқас орны Алматы облысында, Шамалған ауылына жақын, Балқаш көлінен 120 км жерде. Ұлытау маңында — Бұланты шайқасы өткен жер."
+      ru: "Институт археологии: место битвы — Алматинская область, вблизи с. Шемолган, в 120 км к югу от Балхаша. У Улытау — место Булантинской битвы."
+      en: "Institute of Archaeology: the site is in Almaty region near Shemolgan, 120 km south of Lake Balkhash. The Ulytau area is where the Battle of Bulanty was fought."
+
+  - id: q9
+    question:
+      kk: "Тәуке хан тұсында қандай заңдар жинағы құрастырылды?"
+      ru: "Какой свод законов связывают с правлением Тауке-хана?"
+      en: "Which law code is associated with the reign of Tauke Khan?"
+    options:
+      kk: ["«Жеті жарғы»", "«Тарих-и Рашиди»", "«Шежіре-и түрк»"]
+      ru: ["«Жеты жаргы»", "«Тарих-и Рашиди»", "«Шаджарат ал-атрак»"]
+      en: ["Jeti Zhargy (Seven Laws)", "Tarikh-i Rashidi", "Shajarat al-Atrak"]
+    answer: 0
+    evidence: {source: wiki_kazakh_khanate, contains: {kk: "Оның тұсында «Жеті жарғы»", ru: "«Жеты-Жаргы», принятый в правление при хане Тауке", en: "known as the \"Jeti Zhargy\" (Seven Laws)"}}
+    explain:
+      kk: "Энциклопедия: Тәуке хан тұсында «Жеті жарғы» заңдар жинағы құрастырылды. «Тарих-и Рашиди» — Мұхаммед Хайдар Дулатидің тарихи шығармасы, заң емес."
+      ru: "Энциклопедия: свод «Жеты жаргы» принят при хане Тауке. «Тарих-и Рашиди» — историческое сочинение Мухаммеда Хайдара Дулати, а не свод законов."
+      en: "Encyclopedia: the Jeti Zhargy code was compiled under Tauke Khan. Tarikh-i Rashidi is a historical chronicle by Muhammad Haidar Dulati, not a law code."
+
+  - id: q10
+    question:
+      kk: "«Алтын адам» қай қорғаннан табылды?"
+      ru: "В каком кургане нашли «Золотого человека»?"
+      en: "In which kurgan was the “Golden Man” found?"
+    options:
+      kk: ["Есік қорғанынан", "Берел қорғанынан", "Бесшатыр қорғанынан"]
+      ru: ["В Иссыкском кургане", "В Берельском кургане", "В кургане Бесшатыр"]
+      en: ["The Issyk kurgan", "The Berel kurgan", "The Besshatyr kurgan"]
+    answer: 0
+    evidence: {source: arch_54, contains: {ru: "Реконструкция облика иссыкского Золотого человека", en: "Reconstruction of the appearance of the Issyk Golden Man", kk: "Алтын адам – бүкіл әлеммен үйлесім тапқан"}}
+    explain:
+      kk: "Археология институты: «Алтын адам» — Есік қорғанынан табылған жерлеу, оның бейнесін К. Ақышев қалпына келтірген."
+      ru: "Институт археологии: «Золотой человек» найден в Иссыкском кургане; реконструкцию его облика выполнил К. Акишев."
+      en: "Institute of Archaeology: the Golden Man comes from the Issyk kurgan; his appearance was reconstructed by K. Akishev."
+
+  - id: q11
+    question:
+      kk: "Айтыс дегеніміз не?"
+      ru: "Что такое айтыс?"
+      en: "What is aitys?"
+    options:
+      kk: ["Екі ақынның суырып салма өлең жарысы", "Ат үстіндегі ұлттық ойын", "Үйлену салты"]
+      ru: ["Состязание двух акынов в импровизации стихов", "Конная национальная игра", "Свадебный обряд"]
+      en: ["A contest of two akyns improvising verses", "A national horseback game", "A wedding ritual"]
+    answer: 0
+    evidence: {source: ich_aitys, contains: {en: "Two performers (akyns) compete", ru: "Two performers (akyns) compete", kk: "Two performers (akyns) compete"}}
+    explain:
+      kk: "ЮНЕСКО: айтыста екі ақын өзекті тақырыптарға суырып салып өлең айтып жарысады."
+      ru: "ЮНЕСКО: в айтысе два акына соревнуются, импровизируя стихи на злободневные темы."
+      en: "UNESCO: in aitys two akyns compete by improvising verses on topical themes."
+
+  - id: q12
+    question:
+      kk: "Жошы хан кесенесі туралы не белгілі?"
+      ru: "Что известно о мавзолее Жошы хана?"
+      en: "What is known about the mausoleum of Jochi Khan?"
+    options:
+      kk: ["Аңыздар бойынша онда Шыңғыс ханның үлкен ұлы Жошы жерленген", "Оны Әмір Темір салдырған", "Ол Түркістан қаласында тұр"]
+      ru: ["По преданиям, там похоронен старший сын Чингисхана Жошы", "Его построил Тимур", "Он стоит в городе Туркестан"]
+      en: ["According to legends, Jochi, Genghis Khan's eldest son, is buried there", "It was built by Timur", "It stands in the city of Turkestan"]
+    answer: 0
+    evidence: {source: arch_120, contains: {ru: "Согласно историческим преданиям, в мавзолее похоронен", kk: "аңыздарға сәйкес кесенеде Шыңғыс ханның үлкен ұлы", en: "According to historical legends, Zhoshy"}}
+    explain:
+      kk: "Археология институты: кесенеде Жошы жерленгені туралы мәлімет — аңыз, тарихи дәлел емес. Кесене Ұлытау өңірінде тұр."
+      ru: "Институт археологии: то, что здесь похоронен Жошы, — предание, а не доказанный факт. Мавзолей находится в Улытауском районе."
+      en: "Institute of Archaeology: that Jochi is buried here comes from legends, not proven fact. The mausoleum is in the Ulytau area."
