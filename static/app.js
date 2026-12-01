@@ -13,7 +13,7 @@
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes(); renderLibrary();
-    if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); }
+    if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); if (window.MuraGeo) MuraGeo.lang(st.lang); }
     if (st.game) loadGame(true);
     if (st.quest) loadQuest(true);
   }
@@ -532,6 +532,7 @@
       { attribution: "© Stadia Maps © Stamen Design © OpenMapTiles © OpenStreetMap contributors", maxZoom: 12 });
     baseModern.addTo(map);
     layer = L.layerGroup().addTo(map);
+    if (window.MuraGeo) MuraGeo.attach(map, st.lang);  // атласные подписи рек, озёр, гор и пустынь (только на рельефе)
     $("#year").oninput = drawPlaces;
     loadPlaces(); loadRoutes();
   }

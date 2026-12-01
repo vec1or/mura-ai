@@ -756,3 +756,13 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 /* фокус с клавиатуры — то же свечение */
 .era button:focus-visible, .route-btn:focus-visible, .preset:focus-visible, .chip:focus-visible, .btn:focus-visible, .play-tabs button:focus-visible, .modes button:focus-visible, .langs button:focus-visible, nav a:focus-visible {
   outline: none; box-shadow: 0 0 0 3px rgba(226, 184, 92, .55), 0 6px 16px rgba(185, 134, 40, .3); }
+
+/* атласные подписи географии — только на рельефе эпох и маршрутов (на современной карте свои подписи) */
+.geo-label { pointer-events: none; }
+.geo-label span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--serif);
+  text-shadow: 0 0 3px rgba(255, 252, 244, .95), 0 0 6px rgba(255, 252, 244, .8); line-height: 1; }
+#map:not(.ancient) .geo-label { display: none; }
+.geo-water span { font-style: italic; color: #3F6B7C; font-size: .82rem; letter-spacing: .04em; }
+.geo-river span { font-style: italic; color: #4A7A8C; font-size: .72rem; letter-spacing: .06em; }
+.geo-mount span { color: #7A5A3A; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; }
+.geo-land span { color: #9A7442; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-style: italic; }

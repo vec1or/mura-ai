@@ -307,3 +307,15 @@ def test_term_tooltips_quote_sources(client):
     zhuz = next(t for t in server.terms() if t["id"] == "zhuz")
     assert server.term_regex(zhuz).search("бес жүз жыл") is None
     assert client.get("/api/term/nope").status_code == 404
+
+
+def test_every_route_stop_has_a_located_source(client):
+    # точка без источника с координатами молча пропадает с карты — тест не даёт этого допустить
+    import yaml
+    data = yaml.safe_load((server.config.DATA_DIR / "routes.yaml").read_text(encoding="utf-8"))["routes"]
+    api = {r["id"]: r for r in client.get("/api/routes?lang=kk").json()}
+    assert len(api) >= 9
+    for r in data:
+        assert len(api[r["id"]]["stops"]) == len(r["stops"]), r["id"]
+        for st in r["stops"]:
+            assert set(st["date"]) == set(st["what"]) == {"kk", "ru", "en"}, (r["id"], st["source"])
