@@ -116,6 +116,7 @@ def test_no_hits_skips_api(fake):
     (anthropic.APITimeoutError(request=REQ), "timeout"),
     (anthropic.APIConnectionError(request=REQ), "connection"),
     (status_error(anthropic.InternalServerError, 500), "api:500"),
+    (status_error(anthropic.BadRequestError, 400, "Your credit balance is too low to access the Anthropic API."), "billing"),
 ])
 def test_api_errors_are_mapped(fake, err, code):
     fake(FakeStream(error=err))

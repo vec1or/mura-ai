@@ -176,14 +176,24 @@ def generate(question: str, hits: list[Hit], sources: dict[str, Source], lang: s
                 raise
             final = run(client.messages.stream(**kwargs))
     except anthropic.AuthenticationError:
+        log.warning("Claude API: ключ не принят (401)")
         return Answer([], hits, error="auth")
     except anthropic.RateLimitError:
+        log.warning("Claude API: превышен лимит запросов (429)")
         return Answer([], hits, error="rate_limit")
     except anthropic.APITimeoutError:
+        log.warning("Claude API: таймаут")
         return Answer([], hits, error="timeout")
     except anthropic.APIConnectionError:
+        log.warning("Claude API: нет соединения")
         return Answer([], hits, error="connection")
     except anthropic.APIStatusError as e:
+        msg = str(getattr(e, "message", "") or e)
+        # закончился баланс API: отдельный код, чтобы сайт сказал понятно, а автор увидел причину в логе
+        if "credit balance" in msg.lower():
+            log.warning("Claude API: закончился баланс (пополните в Plans & Billing)")
+            return Answer([], hits, error="billing")
+        log.warning("Claude API: ошибка %s: %s", e.status_code, msg[:200])
         return Answer([], hits, error=f"api:{e.status_code}")
     except Exception:  # noqa: BLE001 — пользователю не показываем внутренние детали, только в лог
         log.exception("Unexpected error while generating answer")
