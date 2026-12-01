@@ -323,7 +323,6 @@ def warm_evidence() -> None:
     try:
         items = [v["evidence"] for d in disputes() for v in d["versions"]]
         items += [it["evidence"] for it in _yaml("myths.yaml")["items"]] + [t["evidence"] for t in _yaml("quest.yaml")["tasks"]]
-        items += [ev for c in claims() for ev in c["evidence"]]
         for ev in items:
             for lg in config.LANGS:
                 evidence_card(ev, lg)
@@ -364,7 +363,7 @@ def triggers_match(groups: list[list[str]], q: str) -> bool:
     return all(any(w in low for w in g) for g in groups)
 
 
-# ---------------- реестр тезисов и «Расследования» ----------------
+# ---------------- реестр тезисов (data/claims.yaml): подсказки поиску ----------------
 @lru_cache(maxsize=1)
 def _claims_yaml() -> dict:
     return _yaml("claims.yaml")
@@ -372,25 +371,6 @@ def _claims_yaml() -> dict:
 
 def claims() -> list[dict]:
     return _claims_yaml()["claims"]
-
-
-@app.get("/api/cases")
-def api_cases(lang: str = "ru"):
-    """Готовые расследования: спорное утверждение, тезисы со статусом и доказательства с ролью.
-    Разбор проверен вручную по реестру (data/claims.yaml) — без генерации ИИ, работает без сети."""
-    lang = lang if lang in config.LANGS else "ru"
-    out = []
-    for case in _claims_yaml()["cases"]:
-        items = []
-        for c in claims():
-            if c["case"] != case["id"]:
-                continue
-            items.append({"id": c["id"], "status": c["status"], "text": c["text"][lang], "entities": c.get("entities", []),
-                          "evidence": [{"role": ev["role"], "key": f'{ev["source"]}|{sorted(ev["contains"].items())}',
-                                        "card": evidence_card(ev, lang)} for ev in c["evidence"]]})
-        out.append({"id": case["id"], "title": case["title"][lang], "claim": case["claim"][lang],
-                    "lead": case["lead"][lang], "claims": items})
-    return out
 
 
 def matching_disputes(q: str) -> list[str]:

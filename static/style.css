@@ -290,29 +290,4 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .seg.trail { background: var(--mark); border-radius: 4px; box-shadow: 0 0 0 3px var(--mark); transition: background .3s; }
 .ev[data-n]:not([data-n=""]) { cursor: pointer; }
 
-/* историческое расследование */
-.case-pick { display: flex; gap: 8px; flex-wrap: wrap; }
-.case-btn { border: 1px solid var(--teal); background: var(--paper); color: var(--teal); border-radius: 12px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
-.case-btn.on { background: var(--teal); color: #fff; }
-.case { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); padding: 16px; }
-.case-claim small { color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; }
-.case-claim blockquote { margin: 4px 0 8px; font-family: var(--serif); font-size: 1.25rem; color: var(--bad); }
-.case-claim p { margin: 0 0 8px; color: var(--ink2); }
-.case-saved { display: inline-block; font-size: .78rem; color: var(--teal); background: var(--teal-bg); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
-.case-grid { display: grid; grid-template-columns: minmax(260px, 2fr) 3fr; gap: 16px; }
-@media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
-.case-theses { display: flex; flex-direction: column; gap: 8px; }
-.thesis { text-align: left; border: 1px solid var(--line); border-left-width: 5px; background: #fff; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: .95rem; cursor: pointer; line-height: 1.45; }
-.thesis .st { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
-.thesis.st-supported { border-left-color: #2e8b57; } .thesis.st-supported .st { color: #2e8b57; }
-.thesis.st-contested { border-left-color: var(--gold); } .thesis.st-contested .st { color: #8A6A1F; }
-.thesis.st-refuted { border-left-color: #c0392b; } .thesis.st-refuted .st { color: #c0392b; }
-.thesis.st-legend { border-left-color: var(--legend); } .thesis.st-legend .st { color: var(--legend); }
-.thesis.on { box-shadow: 0 0 0 2px var(--teal); }
-.thesis.trail, .case-card.trail .ev { box-shadow: 0 0 0 3px var(--mark); }
-.case-ev { display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow: auto; }
-.case-card.dim { opacity: .35; }
-.case-card .roles { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
-.role { font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
-.r-supports { background: #E3F2EA; color: #2e8b57; } .r-contests { background: var(--bad-bg); color: var(--bad); } .r-context { background: #EEE; color: #666; }
 .map-off { display: flex; align-items: center; justify-content: center; height: 100%; padding: 24px; text-align: center; color: var(--ink2); background: var(--paper); }

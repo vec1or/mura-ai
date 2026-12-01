@@ -12,7 +12,7 @@
     $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
-    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes(); renderLibrary(); loadCases();
+    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes(); renderLibrary();
     if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); }
     if (st.game) loadGame(true);
     if (st.quest) loadQuest(true);
@@ -103,51 +103,6 @@
       <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div>
       <button class="btn ghost dz-ask" data-q="${esc(d.title)}">💬 ${esc(t("dig_deeper"))}</button></details>`;
   }
-  // ---------------- «Расследование»: тезис → доказательство → тезис ----------------
-  let casesData = null, caseOpen = null;
-  async function loadCases() {
-    const box = $("#cases"); if (!box) return;
-    try { casesData = await (await fetch(`/api/cases?lang=${st.lang}`)).json(); } catch { box.innerHTML = ""; return; }
-    box.innerHTML = `<div class="case-pick">${casesData.map((c) => `<button class="case-btn${caseOpen === c.id ? " on" : ""}" data-id="${esc(c.id)}">🔎 ${esc(c.title)}</button>`).join("")}</div><div id="casePanel"></div>`;
-    $$(".case-btn", box).forEach((b) => b.onclick = () => { caseOpen = caseOpen === b.dataset.id ? null : b.dataset.id; loadCases(); });
-    if (caseOpen) drawCase(casesData.find((c) => c.id === caseOpen));
-  }
-  function drawCase(c) {
-    if (!c) return;
-    // уникальные доказательства и их связи с тезисами (одна цитата может поддерживать один тезис и оспаривать другой)
-    const ev = new Map();
-    c.claims.forEach((cl, i) => cl.evidence.forEach((e) => {
-      if (!e.card) return;
-      if (!ev.has(e.key)) ev.set(e.key, { card: e.card, links: [] });
-      ev.get(e.key).links.push({ i, id: cl.id, role: e.role });
-    }));
-    const evs = [...ev.values()];
-    $("#casePanel").innerHTML = `<div class="case">
-      <div class="case-claim"><small>${esc(t("case_claim"))}</small><blockquote>«${esc(c.claim)}»</blockquote><p>${esc(c.lead)}</p></div>
-      <div class="case-saved">✓ ${esc(t("case_saved"))}</div>
-      <div class="case-grid"><div class="case-theses">${c.claims.map((cl, i) => `<button class="thesis st-${cl.status}" data-claim="${esc(cl.id)}">
-          <span class="st">${esc(t("st_" + cl.status))}</span><b>${i + 1}.</b> ${esc(cl.text)}</button>`).join("")}
-          <button class="btn" id="caseCheck">🛡 ${esc(t("case_check"))}</button></div>
-        <div class="case-ev">${evs.map((e, k) => `<div class="case-card" data-claims=",${e.links.map((l) => l.id).join(",")},">
-          <div class="roles">${e.links.map((l) => `<span class="role r-${l.role}">${l.i + 1} · ${esc(t("role_" + l.role))}</span>`).join("")}</div>
-          ${card({ ...e.card, n: null })}</div>`).join("")}</div></div></div>`;
-    bindCards($("#casePanel"));
-    const flash = (els) => { els.forEach((x) => x.classList.add("trail")); setTimeout(() => els.forEach((x) => x.classList.remove("trail")), 2200); };
-    $$("#casePanel .thesis").forEach((b) => b.onclick = () => {
-      const cards = $$(`#casePanel .case-card[data-claims*=",${b.dataset.claim},"]`);
-      $$("#casePanel .thesis").forEach((x) => x.classList.toggle("on", x === b));
-      $$("#casePanel .case-card").forEach((x) => x.classList.toggle("dim", !cards.includes(x)));
-      if (cards[0]) cards[0].scrollIntoView({ behavior: "smooth", block: "nearest" });
-      flash(cards);
-    });
-    $$("#casePanel .case-card").forEach((cd) => cd.addEventListener("click", (e) => {
-      if (e.target.closest("a, button")) return;
-      const ids = cd.dataset.claims.split(",").filter(Boolean);
-      flash(ids.map((id) => $(`#casePanel .thesis[data-claim="${id}"]`)).filter(Boolean));
-    }));
-    $("#caseCheck").onclick = () => { setMode("factcheck"); qEl.value = c.claim; grow(); ask(c.claim); };
-  }
-
   let dzShown = null;
   async function loadDisputes(next) {
     const box = $("#disputes"); if (!box) return;
