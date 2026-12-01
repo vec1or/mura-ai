@@ -137,3 +137,20 @@ sources:
     license: "CC BY-SA 4.0"
     default_type: fact
     legend_markers: [легенд, предани, аңыз, legend, legendary]
+
+  # Научная статья (уровень 2), CC BY, CyberLeninka; импорт scripts/import_cyberleninka.py (только основной текст).
+  - id: sci_bilyalova_2018
+    ref: 8
+    tier: 2
+    collection: history
+    topics: [kazakh_khanate]
+    author: "Г. А. Билялова (Музей Алматы) // Народы и религии Евразии, 2018, DOI 10.14258/nreur(2018)1-01"
+    title:
+      ru: "Некоторые аспекты истории образования казахского ханства"
+      kk: "Қазақ хандығының құрылу тарихының кейбір аспектілері (орыс тілінде)"
+      en: "Some aspects of the formation of the Kazakh Khanate (in Russian)"
+    url:
+      ru: https://cyberleninka.ru/article/n/nekotorye-aspekty-istorii-obrazovaniya-kazahskogo-hanstva
+    license: "CC BY"
+    default_type: fact
+    legend_markers: [легенд, предани]

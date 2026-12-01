@@ -266,8 +266,10 @@ class Retriever:
         return bonus
 
     def search(self, query: str, lang: str | None = None, topic: str | None = None,
-               k: int = TOP_K, min_score: float = MIN_SCORE, source_ids: set[str] | None = None) -> list[Hit]:
-        """source_ids — искать только в этих источниках (например, вопрос о памятнике, выбранном на карте)."""
+               k: int = TOP_K, min_score: float = MIN_SCORE, source_ids: set[str] | None = None,
+               per_lang: int = 3) -> list[Hit]:
+        """source_ids — искать только в этих источниках (например, вопрос о памятнике, выбранном на карте).
+        per_lang — сколько лучших фрагментов гарантировать на каждом языке (межъязыковое покрытие)."""
         # Двойной поиск: исходный вопрос + вопрос с переводами ключевых терминов (glossary.yaml).
         # Для каждого фрагмента берём лучшую оценку, поэтому расширение не ухудшает исходные совпадения.
         texts = [query]
@@ -317,7 +319,7 @@ class Retriever:
         for h in cands[: max(1, k // 2)]:
             picked.append(h)
         for lg in ("kk", "ru", "en"):
-            for h in [h for h in cands if h.chunk.lang == lg][:3]:
+            for h in [h for h in cands if h.chunk.lang == lg][:per_lang]:
                 if h not in picked:
                     picked.append(h)
         for h in cands:
@@ -333,7 +335,9 @@ class Retriever:
 def search_claims(r: "Retriever", text: str, lang: str | None, per_claim: int = 4, limit: int = 18) -> list[Hit]:
     """Проверка факта: каждое утверждение ищется отдельно (смесь утверждений в одном запросе размывает выдачу),
     результаты объединяются без дублей; сначала лучшие фрагменты каждого утверждения по очереди."""
-    lists = [r.search(c, lang=lang, k=per_claim) for c in split_claims(text)]
+    # одна гарантированная позиция на язык: важна лучшая улика на любом языке (на язык вопроса её переводит localize);
+    # с квотой 3 при малом k языки, добавленные последними, отрезались целиком, даже с самым высоким баллом
+    lists = [r.search(c, lang=lang, k=per_claim, per_lang=1) for c in split_claims(text)]
     out: list[Hit] = []
     seen: set[int] = set()
     for rank in range(max((len(x) for x in lists), default=0)):

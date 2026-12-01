@@ -53,3 +53,6 @@ queries:
      kk: "Сақтар қандай мал өсірген?", ru: "Какой скот разводили саки?", en: "What livestock did the Saka raise?"}
   - {id: p25, expect_sources: [wiki_saka], kind: fact,
      kk: "Сақтар қандай халықтармен көршілес болды?", ru: "С какими народами соседствовали саки?", en: "Which peoples were neighbours of the Saka?"}
+  # --- научная статья Биляловой (2018): локализация Козыбасы ---
+  - {id: p26, expect_sources: [sci_bilyalova_2018], kind: fact,
+     kk: "Қозыбасы жері қай жерде орналасқан?", ru: "Где находится местность Козыбасы, где провозгласили Казахское ханство?", en: "Where is the Kozybasy area where the Kazakh Khanate was proclaimed?"}

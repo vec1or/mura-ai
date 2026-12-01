@@ -37,6 +37,7 @@ terms:
   - {kk: [жеті жарғы], ru: [жеты жаргы, жети жаргы, семь установлений], en: [jeti zhargy, zhety zhargy, seven laws], entity: true}
   - {kk: [абылай], ru: [абылай, аблай], en: [ablai, abylai, abylay], entity: true}
   - {kk: [кенесары], ru: [кенесары], en: [kenesary], entity: true}
+  - {kk: [қозыбасы], ru: [козыбасы, козы-басы, козыбаши, козы-баши], en: [kozybasy, kozy-basy, kozibasy], entity: true}
   # --- нематериальное наследие, фольклор, тюркское наследие ---
   - {kk: [киіз үй, кереге, шаңырақ], ru: [юрт], en: [yurt]}
   - {kk: [айтыс], ru: [айтыс], en: [aitys, improvisation]}
