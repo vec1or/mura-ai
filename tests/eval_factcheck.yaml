@@ -26,7 +26,7 @@ texts:
     text: "Founded in 1465 by Kerei and Janibek along the Irtysh River, the Kazakh Khanate immediately established its permanent capital in Astana. During the Battle of Anyrakai in 1730, Kazakh forces led by Kenesary Khan used artillery supplied by the Ming Dynasty to defeat the Golden Horde, an event documented in stone inscriptions inside the Issyk kurgan."
     errors:
       - {what: "ханство возникло в долинах Шу и Таласа", contains: [Шу и Талас, Шу мен Талас, Chu, Talas, Moghulistan], expect_sources: [wiki_kazakh_khanate]}
-      - {what: "Аныракай — против джунгар, Абулхаир", contains: [Anyrakai, Аныракай, Аңырақай], expect_sources: [arch_63, arch_454, arch_45]}
+      - {what: "Аныракай — против джунгар, Абулхаир", contains: [Anyrakai, Аныракай, Аңырақай], expect_sources: [arch_63, arch_454, arch_45, arch_48]}
       - {what: "Кенесары — XIX век", contains: [Кенесары, Kenesary, Kenesary], expect_sources: [wiki_kazakh_khanate, arch_115, arch_166, arch_368, arch_371]}
       - {what: "Иссык — сакский курган", contains: [Иссык, Issyk, Есік], expect_sources: [arch_54, wiki_saka]}
       - {what: "династия Мин пала в 1644", expect_sources: []}

@@ -275,3 +275,11 @@ def test_limit_returns_fragments_not_error_page(client, monkeypatch):
     ans = read_stream(client.post("/api/ask", json={"q": q2, "lang": "ru"}))[-1]["answer"]
     assert ans["error"] == "limit_daily" and ans["related"]
     limits.reset()
+
+
+def test_dispute_evidence_added_for_disputed_topic():
+    lang, hits, _ = server.prepare("Казахское ханство основано в 1465 году?", "ru", "factcheck")
+    texts = " ".join(h.chunk.text for h in hits)
+    assert "1465" in texts and ("1470" in texts) and ("1458" in texts)   # все версии спора видны модели
+    lang, hits, _ = server.prepare("Кто построил мавзолей Ясави?", "ru", "answer")
+    assert all(h.score > 0 for h in hits)   # вне спорных тем — ничего не добавляется

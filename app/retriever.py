@@ -122,15 +122,18 @@ LOCALIZE_MARGIN = 0.03
 PARALLEL_MARGIN = 0.03
 
 
-def _diversify(cands: list) -> list:
-    """Оставляет не больше PER_SOURCE лучших фрагментов на источник (порядок по убыванию оценки сохраняется)."""
-    seen: dict[str, int] = {}
+def _diversify(cands: list, by_lang: bool = False) -> list:
+    """Оставляет не больше PER_SOURCE лучших фрагментов на источник (порядок по убыванию оценки сохраняется).
+    by_lang — лимит на каждую языковую версию источника отдельно (для проверки текста: у большой статьи
+    на трёх языках иначе отрезается именно тот абзац, который решает утверждение)."""
+    seen: dict[tuple, int] = {}
     out = []
     for h in cands:
-        n = seen.get(h.chunk.source_id, 0)
+        key = (h.chunk.source_id, h.chunk.lang) if by_lang else (h.chunk.source_id,)
+        n = seen.get(key, 0)
         if n < PER_SOURCE:
             out.append(h)
-            seen[h.chunk.source_id] = n + 1
+            seen[key] = n + 1
     return out
 
 
@@ -272,7 +275,7 @@ class Retriever:
 
     def search(self, query: str, lang: str | None = None, topic: str | None = None,
                k: int = TOP_K, min_score: float = MIN_SCORE, source_ids: set[str] | None = None,
-               per_lang: int = 3) -> list[Hit]:
+               per_lang: int = 3, diversify_by_lang: bool = False) -> list[Hit]:
         """source_ids — искать только в этих источниках (например, вопрос о памятнике, выбранном на карте).
         per_lang — сколько лучших фрагментов гарантировать на каждом языке (межъязыковое покрытие)."""
         # Двойной поиск: исходный вопрос + вопрос с переводами ключевых терминов (glossary.yaml).
@@ -319,7 +322,7 @@ class Retriever:
         # и гарантируем по 2 лучших фрагмента на каждом языке; модель переводит ответ сама.
         # Разнообразие: не больше PER_SOURCE фрагментов одного источника, иначе одна длинная статья
         # (на трёх языках) вытесняет другие источники, например страницу ЮНЕСКО.
-        cands = _diversify(cands)
+        cands = _diversify(cands, by_lang=diversify_by_lang)
         picked: list[Hit] = []
         for h in cands[: max(1, k // 2)]:
             picked.append(h)
@@ -342,7 +345,7 @@ def search_claims(r: "Retriever", text: str, lang: str | None, per_claim: int = 
     результаты объединяются без дублей; сначала лучшие фрагменты каждого утверждения по очереди."""
     # одна гарантированная позиция на язык: важна лучшая улика на любом языке (на язык вопроса её переводит localize);
     # с квотой 3 при малом k языки, добавленные последними, отрезались целиком, даже с самым высоким баллом
-    lists = [r.search(c, lang=lang, k=per_claim, per_lang=1) for c in split_claims(text)]
+    lists = [r.search(c, lang=lang, k=per_claim, per_lang=1, diversify_by_lang=True) for c in split_claims(text)]
     out: list[Hit] = []
     seen: set[int] = set()
     for rank in range(max((len(x) for x in lists), default=0)):

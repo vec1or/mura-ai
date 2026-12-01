@@ -27,7 +27,7 @@ from app.corpus import Chunk, load_sources
 from app.geo import places
 from app.lang import detect_lang
 from app.llm import Answer, generate, offline_answer
-from app.retriever import Retriever, search_claims
+from app.retriever import Hit, Retriever, search_claims
 from app.verify import check_answer, numbers
 
 log = logging.getLogger("mura.server")
@@ -209,7 +209,32 @@ def prepare(q: str, ui: str, mode: str) -> tuple[str, list, str]:
     hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
     # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
     hits = r.localize(hits, lang)
+    # вопрос о спорной теме: добавляем фрагменты-доказательства всех версий спора (проверенные цитаты) —
+    # модель видит, что источники расходятся, а не судит по одной версии («1465 — противоречит, ведь 1458»)
+    have = {h.chunk.id for h in hits}
+    for d in disputes():
+        if d["id"] in matching_disputes(q):
+            for v in d["versions"]:
+                c = dispute_chunk(v["evidence"], lang)
+                if c is not None and c.id not in have:
+                    have.add(c.id)
+                    hits.append(Hit(c, 0.0))
     return lang, hits, (q if mode == "answer" else f"[{mode}] {q}")
+
+
+def dispute_chunk(ev: dict, lang: str):
+    """Фрагмент с фразой-доказательством версии спора: сначала на языке вопроса, затем на других."""
+    r = retriever()
+    keys = ev["contains"]
+    for lg in [lang] + [x for x in config.LANGS if x != lang]:
+        key = (keys.get(lg) or "").lower()
+        if not key:
+            continue
+        for i in r._by_src.get(ev["source"], []):
+            c = r.chunks[i]
+            if c.lang == lg and key in c.text.lower():
+                return c
+    return None
 
 
 @app.post("/api/ask")
