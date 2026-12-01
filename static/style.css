@@ -804,3 +804,18 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 .composer.docked:not(:focus-within):has(#q:placeholder-shown):hover { box-shadow: 0 0 0 5px rgba(226, 184, 92, .3), 0 12px 30px rgba(14, 34, 33, .24); }
 /* лента ответов: последний абзац прокручивается выше полоски, а не прячется под ней */
 #thread:not(:empty) { padding-bottom: 90px; }
+
+/* ===== «Исследовать»: карта едет рядом с длинным объяснением памятника, справа не остаётся пустоты слева ===== */
+.explore-grid { align-items: start; }
+@media (min-width: 901px) {
+  #map { position: sticky; top: 78px; }
+}
+/* роза ветров — внутри карты (двигается вместе с ней), над плитками, но под кнопками и легендой */
+.explore-grid::before, .explore-grid::after { content: none; }
+#map::after { content: ""; position: absolute; left: 14px; bottom: 16px; width: 92px; height: 92px; z-index: 650;
+  background: url("/static/compass.svg") center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(14, 34, 33, .25)); }
+#map::before { content: "С"; position: absolute; left: 14px; width: 92px; bottom: 108px; text-align: center; z-index: 651;
+  font-family: var(--serif); font-weight: 700; font-size: .78rem; color: var(--gold-text); pointer-events: none;
+  text-shadow: 0 0 3px rgba(255, 252, 244, .95); }
+html[lang="en"] #map::before { content: "N"; }
+@media (max-width: 900px) { #map::before, #map::after { display: none; } }
