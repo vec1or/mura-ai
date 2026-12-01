@@ -540,7 +540,8 @@
   let routeLayer = null, routeOn = null;
   async function loadRoutes() {
     const routes = await (await fetch(`/api/routes?lang=${st.lang}`)).json();
-    $("#routes").innerHTML = routes.map((r) => `<button class="route-btn${routeOn === r.id ? " on" : ""}" data-id="${esc(r.id)}">🧭 ${esc(r.title)}</button>`).join("");
+    $("#routes").innerHTML = `<span class="row-lbl">${esc(t("routes_lbl"))}</span>` + routes.map((r) =>
+      `<button class="route-btn${routeOn === r.id ? " on" : ""}" data-id="${esc(r.id)}" title="${esc(r.title)}">${esc(r.short || r.title)}</button>`).join("");
     $$("#routes button").forEach((b) => b.onclick = () => { routeOn = routeOn === b.dataset.id ? null : b.dataset.id; drawRoute(routes); });
     if (routeOn) drawRoute(routes);
   }
@@ -563,7 +564,7 @@
     map.fitBounds(L.latLngBounds(pts).pad(0.3));
   }
   function renderEras() {
-    $("#eras").innerHTML = ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
+    $("#eras").innerHTML = `<span class="row-lbl">${esc(t("eras_lbl"))}</span>` + ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
     $$("#eras button").forEach((b) => b.onclick = () => { const e = ERAS[+b.dataset.i]; $("#year").value = e.y ?? 2000; st.allEras = e.y === null; drawPlaces(); });
     st.allEras = st.allEras ?? true;
   }

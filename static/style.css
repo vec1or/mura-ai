@@ -766,3 +766,16 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 .geo-river span { font-style: italic; color: #4A7A8C; font-size: .72rem; letter-spacing: .06em; }
 .geo-mount span { color: #7A5A3A; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; }
 .geo-land span { color: #9A7442; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-style: italic; }
+
+/* компактная панель эпох и маршрутов: подписи рядов, короткие названия, кнопки ниже */
+.era, .routes { align-items: center; gap: 6px; }
+.routes { margin-top: 6px; }
+.row-lbl { flex: none; width: 82px; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+.era button { padding: 3px 10px; font-size: .78rem; }
+.era button.on { padding-left: 20px; }
+.route-btn { padding: 3px 11px; font-size: .78rem; border-radius: 4px; }
+@media (max-width: 640px) { .row-lbl { width: 100%; margin-bottom: -2px; } }
+/* перенесённые строки кнопок выравниваются по кнопкам, а не по подписи ряда */
+.era, .routes { position: relative; padding-left: 90px; }
+.row-lbl { position: absolute; left: 0; top: 7px; }
+@media (max-width: 640px) { .era, .routes { padding-left: 0; } .row-lbl { position: static; } }

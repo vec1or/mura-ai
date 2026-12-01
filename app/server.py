@@ -477,7 +477,8 @@ def api_routes(lang: str = "ru"):
             stops.append({"n": n, "lat": float(meta["lat"]), "lon": float(meta["lon"]), "source_id": s.id,
                           "title": s.title_for(lang), "url": s.url_for(lang), "date": st["date"][lang], "what": st["what"][lang],
                           "disputes": [by_id[d]["title"][lang] for d in st["disputes"] if d in by_id]})
-        out.append({"id": r["id"], "title": r["title"][lang], "stops": stops, "line": r.get("line", True)})
+        short = (r.get("short") or {}).get(lang) or r["title"][lang].split(":")[0]
+        out.append({"id": r["id"], "title": r["title"][lang], "short": short, "stops": stops, "line": r.get("line", True)})
     return out
 
 
