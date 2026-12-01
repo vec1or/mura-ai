@@ -600,6 +600,7 @@
   }
   function updateEraLabel() {
     const y = +$("#year").value; const all = st.allEras !== false && y >= 2000;
+    const yr = $("#year"); yr.style.setProperty("--p", ((y - yr.min) / (yr.max - yr.min) * 100).toFixed(1) + "%");  // золотая заливка шкалы
     const parts = [all ? t("all_eras") : fmtYear(y), t("lbl_base", { n: lg.base + lg.unesco })];
     if (!all && lg.finds) parts.push(t("lbl_finds", { n: lg.finds }));
     $("#eraLabel").textContent = parts.join(" · ");

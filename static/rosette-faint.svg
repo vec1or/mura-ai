@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#B98628" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Бледная розетка «қошқар мүйіз» (тот же рисунок, что rosette.svg) — водяной знак внутри светлых карточек. -->
+  <defs>
+    <g id="horns">
+      <path d="M120 104 V 88"/>
+      <path d="M120 88 C 120 74 127 64 137 64 C 148 64 153 74 148.5 82 C 144.5 89 135.5 88.5 134.5 82 C 133.8 77 138.5 74.5 142 77.5"/>
+      <path d="M120 88 C 120 74 113 64 103 64 C 92 64 87 74 91.5 82 C 95.5 89 104.5 88.5 105.5 82 C 106.2 77 101.5 74.5 98 77.5"/>
+      <path d="M115 52 L120 44 L125 52 L120 60 Z" fill="#B98628"/>
+    </g>
+    <path id="tumar" d="M0 -8 L6.5 0 L0 8 L-6.5 0 Z" fill="#B98628" stroke="none"/>
+  </defs>
+  <g opacity=".11">
+    <use xlink:href="#horns"/>
+    <use xlink:href="#horns" transform="rotate(90 120 120)"/>
+    <use xlink:href="#horns" transform="rotate(180 120 120)"/>
+    <use xlink:href="#horns" transform="rotate(270 120 120)"/>
+    <path d="M120 104 L136 120 L120 136 L104 120 Z"/>
+    <path d="M120 113 L127 120 L120 127 L113 120 Z" fill="#B98628"/>
+    <use xlink:href="#tumar" transform="translate(166 74) rotate(45)"/>
+    <use xlink:href="#tumar" transform="translate(74 74) rotate(-45)"/>
+    <use xlink:href="#tumar" transform="translate(166 166) rotate(-45)"/>
+    <use xlink:href="#tumar" transform="translate(74 166) rotate(45)"/>
+  </g>
+</svg>

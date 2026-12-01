@@ -622,3 +622,61 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12p
 .game .lbt th, .game .lbt td { border-bottom-color: #efe6d2; }
 .game .lbt tr.me td { background: #FFF3D6; color: var(--ink); }
 .game .lb-done { color: var(--teal); }
+
+/* ===== лёгкий дизайн разделов ===== */
+/* --- шкала эпох: своя золотая шкала с бегунком-ромбом --- */
+.slider input[type=range] { -webkit-appearance: none; appearance: none; height: 22px; background: transparent; margin: 4px 0; }
+.slider input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold) 0 var(--p, 100%), #DCD2BF var(--p, 100%) 100%); }
+.slider input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #DCD2BF; }
+.slider input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--gold); }
+.slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; transform: rotate(45deg);
+  background: var(--night); border: 2px solid var(--gold-lt); border-radius: 3px; box-shadow: 0 2px 6px rgba(14, 34, 33, .3); cursor: grab; }
+.slider input[type=range]::-moz-range-thumb { width: 14px; height: 14px; transform: rotate(45deg); background: var(--night);
+  border: 2px solid var(--gold-lt); border-radius: 3px; cursor: grab; }
+.slider input[type=range]:focus-visible { outline: none; }
+.slider input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--gold-bg); }
+.slider { background-image: url("/static/rosette-faint.svg"); background-repeat: no-repeat; background-position: right -50px bottom -70px; background-size: 200px; }
+.era button { transition: border-color .15s, color .15s; }
+.era button:not(.on):hover { border-color: var(--gold); color: var(--ink); }
+
+/* --- коллекции: розетка в углу, ромбики у вопросов --- */
+.coll { background-image: url("/static/rosette-faint.svg"); background-repeat: no-repeat; background-position: right -46px bottom -46px; background-size: 150px; }
+.coll.tilt { background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(226, 184, 92, .16), transparent 55%), url("/static/rosette-faint.svg");
+  background-repeat: no-repeat; background-position: center, right -46px bottom -46px; background-size: auto, 150px; }
+.coll .q { position: relative; padding-left: 14px; }
+.coll .q::before { content: ""; position: absolute; left: 1px; top: 15px; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .7; transition: opacity .15s, transform .15s; }
+.coll .q:hover::before { opacity: 1; transform: rotate(45deg) scale(1.3); }
+.coll .q:hover { padding-left: 18px; }
+
+/* --- спорные точки: своя стрелка, полоса слева, раскрытие --- */
+.dispute { border-left: 4px solid var(--gold); transition: box-shadow .2s, transform .2s; }
+.dispute.k-namesake { border-left-color: var(--teal); }
+.dispute:hover { box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(185, 134, 40, .22), 0 8px 20px rgba(14, 34, 33, .07); }
+.dispute summary { list-style: none; display: flex; align-items: center; gap: 4px; }
+.dispute summary::-webkit-details-marker { display: none; }
+.dispute summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 10px 0 2px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  transform: rotate(-45deg); transition: transform .25s; }
+.dispute.k-namesake summary::before { border-color: var(--teal); }
+.dispute[open] summary::before { transform: rotate(45deg); }
+.dispute[open] { background: #FFFDF7; }
+
+/* --- «О проекте»: крупные цифры шагов, полоса уровня, выписка --- */
+#steps { counter-reset: step; }
+#steps .step { counter-increment: step; overflow: hidden; }
+#steps .step::before { content: counter(step); position: absolute; right: 18px; bottom: -22px; font-family: var(--serif); font-weight: 700; font-size: 6.5rem; line-height: 1; color: var(--gold); opacity: .1; pointer-events: none; }
+#tiers .step { border-top-width: 3px; }
+#tiers .step:nth-child(1) { border-top-color: var(--night); }
+#tiers .step:nth-child(2) { border-top-color: var(--teal); }
+#tiers .step:nth-child(3) { border-top-color: #9AA3A6; }
+#view-about > .note { position: relative; background: var(--paper) url("/static/rosette-faint.svg") right -40px center / 150px no-repeat; border-left: 4px solid var(--gold); border-radius: 4px var(--r) var(--r) 4px; padding: 16px 18px 16px 44px; }
+#view-about > .note::before { content: "\201C"; position: absolute; left: 12px; top: 2px; font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--gold); opacity: .55; }
+
+/* --- библиотека: шапка-полоса, золото при наведении, тонкая прокрутка --- */
+#libList { border-top: 3px solid var(--night); scrollbar-width: thin; scrollbar-color: rgba(185, 134, 40, .55) transparent; }
+#libList::-webkit-scrollbar { width: 8px; }
+#libList::-webkit-scrollbar-thumb { background: rgba(185, 134, 40, .5); border-radius: 4px; }
+.lib-row { transition: background .15s, box-shadow .15s; }
+.lib-row:hover { background: var(--gold-bg); box-shadow: inset 3px 0 0 var(--gold); }
+.lib-filters input, .lib-filters select { border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+.lib-filters input:focus, .lib-filters select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
