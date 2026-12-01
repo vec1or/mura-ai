@@ -247,3 +247,18 @@ def test_disputes_rotation_shows_unseen_first(client):
     assert len(fresh) == min(5, total - 5)
     assert server.matching_disputes("Когда умер Тауке-хан?") == ["tauke_death"]
     assert "kasym_reign" in server.matching_disputes("Сколько лет правил Касым хан?")
+
+
+def test_source_library_lists_every_source(client):
+    lib = client.get("/api/sources?lang=kk").json()
+    assert len(lib) == len(server.sources())
+    assert all(s["fragments"] > 0 and s["langs"] and s["url"].startswith("https://") for s in lib)
+    assert {s["tier"] for s in lib} == {1, 2, 3}
+    assert lib == sorted(lib, key=lambda s: (s["tier"], s["title"]))
+    assert any(s["has_place"] for s in lib)
+
+
+def test_map_tours_have_all_stops_with_coordinates(client):
+    routes = {r["id"]: r for r in client.get("/api/routes?lang=ru").json()}
+    assert len(routes["saka_kurgans"]["stops"]) == 4 and routes["saka_kurgans"]["line"] is False
+    assert len(routes["silk_cities"]["stops"]) == 6 and routes["silk_cities"]["line"] is True

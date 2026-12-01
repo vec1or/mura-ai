@@ -12,7 +12,7 @@
     $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
-    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes();
+    renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes(); renderLibrary();
     if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); }
     if (st.game) loadGame(true);
     if (st.quest) loadQuest(true);
@@ -45,7 +45,28 @@
   function renderStats() {
     const m = st.meta; if (!m) return;
     $("#stats").innerHTML = [[m.stats.sources, "stat_sources"], [m.stats.unesco, "stat_unesco"], [m.stats.places, "stat_places"], [3, "stat_langs"]]
-      .map(([n, k]) => `<span><b>${n}</b> ${t(k)}</span>`).join("");
+      .map(([n, k]) => `<a href="#about" class="stat-link" data-lib="1"><b>${n}</b> ${t(k)}</a>`).join("");
+    $$("#stats .stat-link").forEach((a) => a.onclick = () => setTimeout(() => $("#library")?.scrollIntoView({ behavior: "smooth" }), 80));
+  }
+  // библиотека источников: всё, по чему отвечает Mura, с фильтром по названию и уровню
+  let libData = null;
+  async function renderLibrary() {
+    const box = $("#library"); if (!box) return;
+    libData = await (await fetch(`/api/sources?lang=${st.lang}`)).json();
+    const draw = () => {
+      const q = ($("#libQ")?.value || "").toLowerCase(), tier = $("#libTier")?.value || "";
+      const rows = libData.filter((s) => (!tier || String(s.tier) === tier) && (!q || (s.title + " " + s.author).toLowerCase().includes(q)));
+      $("#libList").innerHTML = rows.map((s) => `<div class="lib-row"><span class="tag t${s.tier}">${esc(t("t" + s.tier))}</span>
+        <div class="lib-main"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><small>${esc(s.author)} · ${esc(s.license)}</small></div>
+        <span class="lib-meta">${s.langs.map((l) => l.toUpperCase()).join(" · ")} · ${s.fragments}</span>
+        ${s.has_place ? `<button class="to-map" data-id="${esc(s.id)}" title="${esc(t("on_map"))}">📍</button>` : ""}</div>`).join("")
+        + `<p class="hint">${esc(t("lib_count", { n: rows.length, all: libData.length }))}</p>`;
+      $$("#libList .to-map").forEach((b) => b.onclick = () => goToPlace(b.dataset.id));
+    };
+    box.innerHTML = `<div class="lib-filters"><input id="libQ" placeholder="${esc(t("lib_search"))}">
+      <select id="libTier"><option value="">${esc(t("lib_all"))}</option>${[1, 2, 3].map((k) => `<option value="${k}">${esc(t("t" + k))}</option>`).join("")}</select></div>
+      <div id="libList"></div>`;
+    $("#libQ").oninput = draw; $("#libTier").onchange = draw; draw();
   }
   const ICONS = { "building-mosque": "🕌", route: "🐫", book: "📜", tent: "⛺", bow: "🏹" };
   function renderColls() {
@@ -67,7 +88,8 @@
         <div class="dv-src"><span class="tag tlang">${esc(e.lang.toUpperCase())}</span> ${esc(e.title)} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : ""}</div>`;
     }).join("");
     return `<details class="dispute k-${esc(d.kind)}"${open ? " open" : ""}><summary><span class="dz-tag">${esc(t(d.kind === "namesake" ? "dz_namesake" : "dz_date"))}</span> ${esc(d.title)}</summary>
-      <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div></details>`;
+      <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div>
+      <button class="btn ghost dz-ask" data-q="${esc(d.title)}">💬 ${esc(t("dig_deeper"))}</button></details>`;
   }
   let dzShown = null;
   async function loadDisputes(next) {
@@ -81,6 +103,7 @@
       markSeen("disputes", dzShown);
       box.innerHTML = items.map((d) => disputeBlock(d, false)).join("") +
         `<button class="btn ghost dz-more" id="dzMore">⟳ ${esc(t("dz_more"))}</button>`;
+      $$(".dz-ask", box).forEach((b) => b.onclick = () => askAbout(b.dataset.q));
       $("#dzMore").onclick = (e) => { e.target.disabled = true; e.target.textContent = "⟳ …"; box.style.opacity = ".55"; loadDisputes(true); };
     } catch { box.innerHTML = ""; }
   }
@@ -101,8 +124,9 @@
     $$(".modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
     qEl.placeholder = t(m === "answer" ? "ph_answer" : "ph_check");
     $("#hint").innerHTML = esc(t(m === "answer" ? "hint_answer" : "hint_check")) +
-      (m === "factcheck" ? ` · <a href="#" id="ex">${esc(t("try_example"))}</a>` : "");
-    const ex = $("#ex"); if (ex) ex.onclick = (e) => { e.preventDefault(); qEl.value = t("example_check"); grow(); qEl.focus(); };
+      (m === "factcheck" ? `<div class="presets">${esc(t("presets"))}: ${[["example_check", "pr_chatgpt"], ["example_exam", "pr_exam"], ["example_post", "pr_post"]]
+        .map(([txt, lbl]) => `<button class="preset" data-t="${txt}">${esc(t(lbl))}</button>`).join("")}</div>` : "");
+    $$("#hint .preset").forEach((b) => b.onclick = () => { qEl.value = t(b.dataset.t); grow(); qEl.focus(); });
   }
   $$(".modes button").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
   const grow = () => { qEl.style.height = "auto"; qEl.style.height = Math.min(qEl.scrollHeight, 180) + "px"; };
@@ -147,6 +171,82 @@
     st.busy = false; $("#send").disabled = false; qEl.focus();
   }
 
+  // ---------------- экспорт доказательства ----------------
+  const plain = (s) => s.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, (_, k) => t("v_" + k)).replace(/\*\*/g, "");
+  function answerText(q, a) {
+    // текст ответа со сносками [n] и списком источников — для конспекта или реферата
+    const body = a.segments.map((s) => plain(s.text) + s.cites.map((n) => `[${n}]`).join("")).join("").trim();
+    const refs = a.evidence.map((c) => `[${c.n}] ${c.author} — ${c.title}. ${c.url}`).join("\n");
+    return `${q}\n\n${body}\n\n${t("evidence")}:\n${refs}\n\nMura AI — ${location.origin}`;
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    const words = text.split(/\s+/); const lines = []; let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; if (lines.length === maxLines) break; } else cur = test;
+    }
+    if (lines.length < maxLines && cur) lines.push(cur);
+    if (lines.length === maxLines && words.join(" ").length > lines.join(" ").length) lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + " …";
+    return lines;
+  }
+  function cardImage(q, a, mode) {
+    const W = 1080, P = 64, cv = document.createElement("canvas"); cv.width = W; cv.height = 1350;
+    const x = cv.getContext("2d");
+    x.fillStyle = "#F7F3EC"; x.fillRect(0, 0, W, cv.height);
+    x.fillStyle = "#16302F"; x.fillRect(0, 0, W, 120);
+    x.fillStyle = "#C9973B"; x.font = "bold 44px Georgia, serif"; x.fillText("◈ Mura AI", P, 78);
+    x.fillStyle = "#E2F1EE"; x.font = "26px sans-serif"; x.textAlign = "right"; x.fillText(t("share_tagline"), W - P, 76); x.textAlign = "left";
+    let y = 190;
+    x.fillStyle = "#4B6261"; x.font = "italic 34px Georgia, serif";
+    wrapLines(x, q, W - 2 * P, 3).forEach((l) => { x.fillText(l, P, y); y += 46; });
+    y += 18;
+    const all = a.segments.map((s) => s.text).join(" ");
+    if (mode === "factcheck") {
+      const n = (tag) => (all.match(new RegExp(`\\[${tag}\\]`, "g")) || []).length;
+      const c = { ok: n("SUPPORTED"), bad: n("CONTRADICTED"), leg: n("LEGEND"), nf: n("NOT_FOUND") }, tot = c.ok + c.bad + c.leg + c.nf;
+      if (tot) {
+        x.fillStyle = "#16302F"; x.font = "bold 40px sans-serif"; x.fillText(`${t("trust_title")}: ${Math.round(100 * c.ok / tot)}%`, P, y); y += 50;
+        x.fillStyle = "#4B6261"; x.font = "28px sans-serif"; x.fillText(t("trust_detail", c), P, y); y += 40;
+      }
+    }
+    x.fillStyle = "#16302F"; x.font = "34px Georgia, serif";
+    wrapLines(x, plain(all).replace(/\s+/g, " ").trim(), W - 2 * P, mode === "factcheck" ? 7 : 9).forEach((l) => { x.fillText(l, P, y); y += 48; });
+    y += 16;
+    if (a.verify && a.verify.facts) {
+      x.fillStyle = a.verify.bad ? "#A8321F" : "#1F7A73"; x.font = "bold 28px sans-serif";
+      x.fillText((a.verify.bad ? "⚠ " : "✓ ") + t(a.verify.bad ? "verify_bad" : "verify_ok", { n: a.verify.bad }), P, y); y += 50;
+    }
+    const ev = a.evidence[0];
+    if (ev) {
+      const boxTop = y; x.fillStyle = "#FCF7EA"; x.fillRect(P, boxTop, W - 2 * P, 330);
+      x.fillStyle = "#C9973B"; x.fillRect(P, boxTop, 8, 330);
+      x.fillStyle = "#8A6A1F"; x.font = "bold 24px sans-serif"; x.fillText(`${t("t" + ev.tier).toUpperCase()} · ${t("evidence").toUpperCase()}`, P + 32, boxTop + 46);
+      x.fillStyle = "#16302F"; x.font = "italic 30px Georgia, serif"; let yy = boxTop + 96;
+      wrapLines(x, "«" + (ev.quotes[0] || ev.text).trim() + "»", W - 2 * P - 64, 4).forEach((l) => { x.fillText(l, P + 32, yy); yy += 42; });
+      x.fillStyle = "#4B6261"; x.font = "24px sans-serif";
+      wrapLines(x, `${ev.author} — ${ev.title}`, W - 2 * P - 64, 2).forEach((l) => { x.fillText(l, P + 32, yy + 12); yy += 32; });
+      y = boxTop + 360;
+    }
+    x.fillStyle = "#8A9897"; x.font = "22px sans-serif";
+    x.fillText(`${t("share_footer")} · ${new Date().toLocaleDateString(st.lang === "en" ? "en-GB" : st.lang === "kk" ? "kk-KZ" : "ru-RU")}`, P, cv.height - 50);
+    return cv;
+  }
+  function shareTools(el, q, a, mode) {
+    if (!a.segments.length) return;
+    const row = document.createElement("div"); row.className = "share-row";
+    row.innerHTML = `<button class="btn ghost" data-act="png">⬇ ${esc(t("share_png"))}</button><button class="btn ghost" data-act="copy">📋 ${esc(t("share_copy"))}</button>`;
+    $("[data-act=png]", row).onclick = () => {
+      const link = document.createElement("a");
+      link.download = "mura-ai-" + Date.now() + ".png"; link.href = cardImage(q, a, mode).toDataURL("image/png"); link.click();
+    };
+    $("[data-act=copy]", row).onclick = async (e) => {
+      try { await navigator.clipboard.writeText(answerText(q, a)); e.target.textContent = "✓ " + t("share_copied"); }
+      catch { e.target.textContent = "✗"; }
+      setTimeout(() => { e.target.textContent = "📋 " + t("share_copy"); }, 1800);
+    };
+    el.appendChild(row);
+  }
+
   const decorate = (html) => html.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, (_, k) => `<span class="verdict v-${k}">${esc(t("v_" + k))}</span>`);
 
   function renderAnswer(turn, a, mode) {
@@ -169,12 +269,27 @@
       return `<span class="seg${s.ok ? "" : " bad"}"${tip}>${decorate(esc(s.text))}</span>${cites}`;
     }).join("");
     if (a.disputes && a.disputes.length) left.insertAdjacentHTML("beforeend", a.disputes.map((d) => disputeBlock(d, true)).join(""));
+    if (mode === "factcheck") {
+      // индекс достоверности: доля подтверждённых утверждений среди проверенных
+      const all = a.segments.map((s) => s.text).join(" ");
+      const n = (tag) => (all.match(new RegExp(`\\[${tag}\\]`, "g")) || []).length;
+      const c = { ok: n("SUPPORTED"), bad: n("CONTRADICTED"), leg: n("LEGEND"), nf: n("NOT_FOUND") };
+      const total = c.ok + c.bad + c.leg + c.nf;
+      if (total) {
+        const pct = Math.round((100 * c.ok) / total);
+        left.insertAdjacentHTML("afterbegin", `<div class="trust"><div class="trust-top"><b>${esc(t("trust_title"))}: ${pct}%</b>
+          <span>${esc(t("trust_detail", { ok: c.ok, bad: c.bad, leg: c.leg, nf: c.nf }))}</span></div>
+          <div class="trust-bar">${[["ok", c.ok], ["bad", c.bad], ["leg", c.leg], ["nf", c.nf]].filter(([, v]) => v)
+            .map(([k, v]) => `<i class="tb-${k}" style="flex:${v}"></i>`).join("")}</div></div>`);
+      }
+    }
     if (a.verify && a.verify.facts) {
       left.insertAdjacentHTML("beforeend", a.verify.bad
         ? `<div class="check warn">⚠ ${esc(t("verify_bad", { n: a.verify.bad }))}</div>`
         : `<div class="check ok">✓ ${esc(t("verify_ok"))}</div>`);
     }
     addListen(left, a.segments.map((x) => x.text).join(" "), a.lang || st.lang);
+    shareTools(left, $(".qbubble", turn).lastChild.textContent, a, mode);
     if (mode === "answer" && a.more && a.more.length) {
       left.insertAdjacentHTML("beforeend", `<div class="more"><div class="evh">${esc(t("learn_more"))}</div>${a.more.map((m) =>
         `<button class="chip" data-t="${esc(m.title)}">${m.tier === 1 ? "🏛 " : "📜 "}${esc(m.title)} →</button>`).join("")}</div>`);
@@ -227,13 +342,27 @@
       <blockquote>${esc(quote)}</blockquote>
       ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc((I18N.parallel || {})[c.parallel.lang] || t("parallel"))}<blockquote>${esc(c.parallel.text)}</blockquote></div>` : ""}
       <div class="full">${highlight(c.text, c.quotes || [])}</div>
-      <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
+      <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a>${c.has_place ? `<button class="to-map" data-id="${esc(c.source_id)}">📍 ${esc(t("on_map"))}</button>` : ""}</div>
     </div>`;
   }
   const videoBlock = (v) => v && /^[A-Za-z0-9_-]{11}$/.test(v.youtube) ? `<div class="evh">▶ ${esc(t("video"))}</div>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
     <div class="hint" style="margin:4px 0 14px">${esc(v.credit || "UNESCO")} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : "";
-  const bindCards = (root) => $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
+  const bindCards = (root) => {
+    $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
+    $$(".ev .to-map", root).forEach((b) => b.onclick = () => goToPlace(b.dataset.id));
+  };
+  // из ответа — на карту: «Все эпохи», приближение к памятнику и его карточка
+  async function goToPlace(id) {
+    location.hash = "#explore";
+    for (let k = 0; k < 50 && (!map || !st.places.length); k++) await new Promise((r) => setTimeout(r, 100));
+    const p = st.places.find((x) => x.id === id); if (!p || !map) return;
+    st.allEras = true; $("#year").value = 2000; drawPlaces();
+    map.setView([p.lat, p.lon], 7); showPlace(p);
+    $("#map").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  // «Углубиться с Mura AI»: тема карточки — вопросом в чат
+  function askAbout(q) { location.hash = "#ask"; setMode("answer"); setTimeout(() => ask(q), 50); }
 
   // ---------------- исследовать: карта ----------------
   let map = null, layer = null, chosen = null, baseModern = null, baseAncient = null, borderLayer = null, borderYear = null;
@@ -347,11 +476,11 @@
     if (routeLayer) { routeLayer.remove(); routeLayer = null; }
     $$("#routes button").forEach((b) => b.classList.toggle("on", b.dataset.id === routeOn));
     const r = routes.find((x) => x.id === routeOn);
-    lg.route = !!(r && r.stops.length); renderLegend();
+    lg.route = r && r.stops.length ? r.title : false; renderLegend();
     if (!r || !r.stops.length) return;
     routeLayer = L.layerGroup();
     const pts = r.stops.map((s) => [s.lat, s.lon]);
-    L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
+    if (r.line !== false) L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
     r.stops.forEach((s) => {
       const icon = L.divIcon({ className: "route-num", html: `<span>${s.n}</span>`, iconSize: [26, 26] });
       const dz = s.disputes.length ? `<div class="route-dz">⚖ ${s.disputes.map(esc).join("<br>⚖ ")}</div>` : "";
@@ -385,9 +514,10 @@
     if (lg.finds) rows.push(row('<i class="lg-dot red"></i>', esc(t("lg_finds", { n: lg.finds }))));
     if (lg.area) rows.push(row('<i class="lg-area"></i>', esc(t("lg_area"))));
     if (lg.borders !== null) rows.push(row('<i class="lg-border"></i>', esc(t("lg_borders", { y: fmtYear(lg.borders) }))));
-    if (lg.route) rows.push(row('<i class="lg-route">1</i>', esc(t("lg_route"))));
+    if (lg.route) rows.push(row('<i class="lg-route">1</i>', esc(lg.route)));
     // легенду можно свернуть: клик по заголовку; выбор запоминается
-    const closed = localStorage.getItem("mura_legend") === "closed";
+    const pref = localStorage.getItem("mura_legend");
+    const closed = pref ? pref === "closed" : innerWidth < 640;  // на телефоне по умолчанию свёрнута
     const box = legendCtl.getContainer();
     box.classList.toggle("closed", closed);
     box.innerHTML = `<button class="lg-head" aria-expanded="${!closed}">${esc(t("lg_title"))} <span>${closed ? "▸" : "▾"}</span></button>
@@ -485,9 +615,10 @@
     } else {
       const ok = g.answered === it.verdict;
       $("#gbody").innerHTML = `<div class="verdictbox ${ok ? "ok" : "no"}"><b>${esc(t(ok ? "g_right" : "g_wrong"))}</b> ${esc(it.explain)}</div>
-        ${it.evidence ? card(it.evidence) : ""}<button class="btn ghost" id="gnext" style="margin-top:6px">${esc(t("g_next"))}</button>`;
+        ${it.evidence ? card(it.evidence) : ""}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="gnext">${esc(t("g_next"))}</button><button class="btn ghost" id="gask">💬 ${esc(t("dig_deeper"))}</button></div>`;
       bindCards($("#gbody"));
       $("#gnext").onclick = () => { g.i += 1; g.answered = null; drawGame(); };
+      $("#gask").onclick = () => askAbout(it.claim);
     }
   }
 

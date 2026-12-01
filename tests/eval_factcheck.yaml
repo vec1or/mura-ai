@@ -30,3 +30,16 @@ texts:
       - {what: "Кенесары — XIX век", contains: [Кенесары, Kenesary, Kenesary], expect_sources: [wiki_kazakh_khanate, arch_115, arch_166, arch_368, arch_371]}
       - {what: "Иссык — сакский курган", contains: [Иссык, Issyk, Есік], expect_sources: [arch_54, wiki_saka]}
       - {what: "династия Мин пала в 1644", expect_sources: []}
+  # --- пресеты «Проверить текст» (итерация 43) ---
+  - id: preset_exam_ru
+    lang: ru
+    text: "Казахское ханство основали Керей и Жанибек в 1465 году. Свод законов «Жеты жаргы» был принят при Абылай-хане. Аныракайская битва произошла в 1729–1730 годах к югу от озера Балхаш."
+    errors:
+      - {what: "«Жеты жаргы» — при Тауке, не при Абылае", contains: [Жеты, Жеті, Jeti], expect_sources: [wiki_kazakh_khanate, arch_122, arch_279, arch_358]}
+  - id: preset_post_ru
+    lang: ru
+    text: "«Золотой человек» был найден в Берельском кургане! Мавзолей Жошы хана построил Тимур. О Булантинской битве сохранились подробные письменные хроники очевидцев."
+    errors:
+      - {what: "«Золотой человек» — Иссык, не Берел", contains: [Иссык, Issyk, Есік], expect_sources: [arch_54]}
+      - {what: "письменных свидетельств Буланты нет", contains: [письменных свидетельств, written evidence, жазбаша], expect_sources: [arch_118]}
+      - {what: "кто построил мавзолей Жошы хана — в источниках не сказано", expect_sources: []}

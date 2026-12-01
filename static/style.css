@@ -251,3 +251,35 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .polity-label span { display: block; text-align: center; font-weight: 700; font-size: .78rem; letter-spacing: .02em; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; filter: brightness(.7); white-space: nowrap; }
 
 .dz-more { margin-top: 6px; }
+
+/* индекс достоверности */
+.trust { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.trust-top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: .9rem; }
+.trust-top span { color: #6b6b6b; font-size: .82rem; }
+.trust-bar { display: flex; height: 8px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: #eee; }
+.trust-bar i { display: block; }
+.tb-ok { background: #2e8b57; } .tb-bad { background: #c0392b; } .tb-leg { background: #e08a1e; } .tb-nf { background: #9aa0a6; }
+/* ссылки между модулями */
+.ev .to-map, .lib-row .to-map { border: 0; background: transparent; color: var(--teal); cursor: pointer; font: inherit; font-size: .85rem; padding: 0; margin-left: 10px; }
+.dz-ask { margin-top: 10px; }
+.stats .stat-link { color: inherit; text-decoration: none; border-bottom: 1px dashed transparent; }
+.stats .stat-link:hover { border-bottom-color: currentColor; }
+/* библиотека источников */
+.lib-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.lib-filters input { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.lib-filters select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
+#libList { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.lib-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.lib-main { flex: 1; min-width: 0; }
+.lib-main a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.lib-main a:hover { color: var(--teal); }
+.lib-main small { display: block; color: #777; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-meta { color: #888; font-size: .78rem; white-space: nowrap; }
+
+.share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.presets { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.preset { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; color: var(--ink2); }
+.preset:hover { border-color: var(--teal); color: var(--teal); }
+
+.routes { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -19,3 +19,58 @@ routes:
         date: {ru: "декабрь 1729 – январь 1730", kk: "1729 ж. желтоқсан – 1730 ж. қаңтар", en: "December 1729 – January 1730"}
         what: {ru: "Аныракайская битва — крупнейшая победа в казахско-джунгарских войнах", kk: "Аңырақай шайқасы — қазақ-жоңғар соғыстарындағы ең ірі жеңіс", en: "Battle of Anyrakai — the largest victory of the Kazakh-Dzungar wars"}
         disputes: [anyrakai, anyrakai_commander]
+
+  - id: saka_kurgans
+    line: false   # подборка памятников, а не маршрут движения — без соединительной линии
+    title:
+      ru: "Курганы сакской эпохи: от Шиликты до Берела"
+      kk: "Сақ дәуірінің қорғандары: Шіліктіден Берелге дейін"
+      en: "Saka-era kurgans: from Shilikty to Berel"
+    stops:
+      - source: arch_306
+        date: {ru: "VIII–VII вв. до н.э.", kk: "б.з.д. VIII–VII ғғ.", en: "8th–7th c. BCE"}
+        what: {ru: "Могильник Шиликты", kk: "Шілікті қорымы", en: "Shilikty burial ground"}
+        disputes: []
+      - source: arch_54
+        date: {ru: "VI–V вв. до н.э.", kk: "б.з.д. VI–V ғғ.", en: "6th–5th c. BCE"}
+        what: {ru: "Иссыкский курган — «Золотой человек»", kk: "Есік қорғаны — «Алтын адам»", en: "Issyk kurgan — the “Golden Man”"}
+        disputes: []
+      - source: arch_51
+        date: {ru: "VI–V вв. до н.э.", kk: "б.з.д. VI–V ғғ.", en: "6th–5th c. BCE"}
+        what: {ru: "Могильник Бесшатыр", kk: "Бесшатыр қорымы", en: "Besshatyr burial ground"}
+        disputes: []
+      - source: arch_295
+        date: {ru: "V–III вв. до н.э.", kk: "б.з.д. V–III ғғ.", en: "5th–3rd c. BCE"}
+        what: {ru: "Могильник Берел", kk: "Берел қорымы", en: "Berel burial ground"}
+        disputes: []
+
+  - id: silk_cities
+    title:
+      ru: "Города Шёлкового пути: от Тараза до Жента"
+      kk: "Жібек жолы қалалары: Таразнан Жентке дейін"
+      en: "Silk Road cities: from Taraz to Zhent"
+    stops:
+      - source: arch_633
+        date: {ru: "городище, I–XIX вв.", kk: "қалашық, I–XIX ғғ.", en: "settlement, 1st–19th c."}
+        what: {ru: "Тараз", kk: "Тараз", en: "Taraz"}
+        disputes: []
+      - source: arch_245
+        date: {ru: "I–XIX вв.", kk: "I–XIX ғғ.", en: "1st–19th c."}
+        what: {ru: "Сайрам — сакральный город", kk: "Сайрам — киелі қала", en: "Sairam — a sacred city"}
+        disputes: []
+      - source: arch_239
+        date: {ru: "мавзолей, XIV в.", kk: "кесене, XIV ғ.", en: "mausoleum, 14th c."}
+        what: {ru: "Туркестан — мавзолей Ходжи Ахмеда Ясави", kk: "Түркістан — Қожа Ахмет Ясауи кесенесі", en: "Turkestan — the Mausoleum of Khoja Ahmed Yasawi"}
+        disputes: []
+      - source: arch_246
+        date: {ru: "I–XIX вв.", kk: "I–XIX ғғ.", en: "1st–19th c."}
+        what: {ru: "Сауран", kk: "Сауран", en: "Sauran"}
+        disputes: []
+      - source: arch_171
+        date: {ru: "городище, XI–XV вв.", kk: "қалашық, XI–XV ғғ.", en: "settlement, 11th–15th c."}
+        what: {ru: "Сыгнак", kk: "Сығанақ", en: "Signak"}
+        disputes: []
+      - source: arch_158
+        date: {ru: "X–XIV вв.", kk: "X–XIV ғғ.", en: "10th–14th c."}
+        what: {ru: "Жент (Дженд)", kk: "Жент", en: "Zhent (Jand)"}
+        disputes: []

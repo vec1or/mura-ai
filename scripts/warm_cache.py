@@ -45,10 +45,12 @@ def demo_questions() -> list[tuple[str, str, str]]:
         for lg, qs in c["questions"].items():
             out.extend((lg, "answer", q) for q in qs)
     i18n = (ROOT / "static" / "i18n.js").read_text(encoding="utf-8")
-    block = re.search(r"example_check:\s*\{(.*?)\n\s*\},", i18n, flags=re.S)
-    if block:
-        for lg, text in re.findall(r'(kk|ru|en):\s*"((?:[^"\\]|\\.)*)"', block.group(1)):
-            out.append((lg, "factcheck", text))
+    # пресеты «Проверить текст»: ответ ChatGPT, конспект к ЕНТ, пост из соцсетей
+    for key in ("example_check", "example_exam", "example_post"):
+        block = re.search(key + r":\s*\{(.*?)\n\s*\},", i18n, flags=re.S)
+        if block:
+            for lg, text in re.findall(r'(kk|ru|en):\s*"((?:[^"\\]|\\.)*)"', block.group(1)):
+                out.append((lg, "factcheck", text))
     seen, uniq = set(), []
     for item in out:
         if item not in seen:

@@ -95,6 +95,7 @@ def source_card(c: Chunk, lang: str, n: int | None = None, quotes: list[str] | N
         "text": c.text, "quotes": [q for q in (quotes or []) if q and q.strip()],
         "region": (s.meta or {}).get("location", ""), "period": (s.meta or {}).get("period", ""),
         "video": videos().get(s.id, {}).get("youtube"),
+        "has_place": (s.meta or {}).get("lat") not in (None, ""),
         "parallel": parallel_for(c, lang, quotes),
     }
 
@@ -289,6 +290,28 @@ def warm_evidence() -> None:
         log.exception("evidence warm-up failed")
 
 
+# ---------------- библиотека источников (прозрачность базы) ----------------
+@app.get("/api/sources")
+def api_sources(lang: str = "ru"):
+    """Все документы, по которым отвечает Mura: уровень надёжности, автор, лицензия, языки, число фрагментов."""
+    lang = lang if lang in config.LANGS else "ru"
+    con = sqlite3.connect(config.DB_PATH)
+    try:
+        rows = con.execute("SELECT source_id, lang, COUNT(*) FROM chunks GROUP BY source_id, lang").fetchall()
+    finally:
+        con.close()
+    langs: dict[str, dict[str, int]] = {}
+    for sid, lg, n in rows:
+        langs.setdefault(sid, {})[lg] = n
+    out = []
+    for s in sources().values():
+        out.append({"id": s.id, "title": s.title_for(lang), "author": s.author, "tier": s.tier, "license": s.license,
+                    "url": s.url_for(lang), "langs": sorted(langs.get(s.id, {})), "fragments": sum(langs.get(s.id, {}).values()),
+                    "has_place": (s.meta or {}).get("lat") not in (None, "")})
+    out.sort(key=lambda x: (x["tier"], x["title"]))
+    return out
+
+
 # ---------------- спорные точки ----------------
 @lru_cache(maxsize=1)
 def disputes() -> list[dict]:
@@ -333,7 +356,7 @@ def api_routes(lang: str = "ru"):
             stops.append({"n": n, "lat": float(meta["lat"]), "lon": float(meta["lon"]), "source_id": s.id,
                           "title": s.title_for(lang), "url": s.url_for(lang), "date": st["date"][lang], "what": st["what"][lang],
                           "disputes": [by_id[d]["title"][lang] for d in st["disputes"] if d in by_id]})
-        out.append({"id": r["id"], "title": r["title"][lang], "stops": stops})
+        out.append({"id": r["id"], "title": r["title"][lang], "stops": stops, "line": r.get("line", True)})
     return out
 
 
