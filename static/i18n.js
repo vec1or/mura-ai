@@ -85,7 +85,7 @@ window.I18N = {
   play_title: { kk: "Ойнап тексер", ru: "Играй и проверяй", en: "Play and check" },
   play_quest: { kk: "🧭 Квест", ru: "🧭 Квест", en: "🧭 Quest" },
   play_quest_sub: { kk: "5 тапсырма — 5 аялдама, жауап нұсқалары бар", ru: "5 заданий — 5 остановок, варианты ответа", en: "5 tasks — 5 stops, multiple choice" },
-  play_game: { kk: "🎲 Миф па, факт па?", ru: "🎲 Миф или факт?", en: "🎲 Myth or fact?" },
+  play_game: { kk: "🎲 Аңыз ба, факт па?", ru: "🎲 Миф или факт?", en: "🎲 Myth or fact?" },
   play_game_sub: { kk: "Тұжырым: факт, миф немесе аңыз", ru: "Утверждение: факт, миф или предание", en: "A claim: fact, myth or legend" },
   map_offline: { kk: "Карта интернетті қажет етеді (карта тайлдары желіден жүктеледі). Сақталған жауаптар, дау-дамайлар мен дереккөздер интернетсіз де жұмыс істейді.", ru: "Карте нужен интернет (подложка загружается из сети). Сохранённые ответы, спорные точки и источники работают и без него.", en: "The map needs internet (map tiles load from the network). Saved answers, disputes and sources work without it." },
   trust_title: { kk: "Мәтіннің сенімділігі", ru: "Достоверность текста", en: "Text reliability" },

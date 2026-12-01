@@ -67,7 +67,7 @@ h2.sect { font-family: var(--serif); font-size: 1.35rem; margin: 44px 0 14px; }
 .qbubble { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; margin: 0 0 14px; line-height: 1.3; }
 .qbubble small { display: inline-block; font-family: var(--sans); font-size: .75rem; font-weight: 600; color: var(--teal); background: var(--teal-bg); padding: 2px 8px; border-radius: 6px; vertical-align: middle; margin-right: 8px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 26px; align-items: start; }
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } nav a span { display: none; } }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } nav a span[data-i] { display: none; } }
 .answer { font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; white-space: pre-wrap; }
 .answer .seg.bad { text-decoration: underline dotted var(--legend); text-underline-offset: 4px; }
 .cite { display: inline-block; min-width: 18px; height: 18px; line-height: 18px; text-align: center; font-family: var(--sans); font-size: .68rem; font-weight: 700; border-radius: 5px; background: var(--teal-bg); color: var(--teal); margin: 0 1px; vertical-align: 2px; cursor: pointer; border: 0; padding: 0 4px; }
@@ -471,9 +471,8 @@ footer::after { content: ""; position: absolute; left: 0; right: 0; top: 24px; h
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* значки (эмодзи) — одним золотым тоном, чтобы не спорили с палитрой */
-.coll .ic { filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(-8deg) brightness(1.15); }
 nav .ni { display: none; }
-@media (max-width: 860px) { nav .ni { display: inline; filter: grayscale(1) brightness(1.6); } }
+@media (max-width: 860px) { nav .ni { display: inline; } }
 /* на «Исследовать» и «О проекте» поля ввода под героем нет — герой короче, контент с отступом */
 #view-explore .hero, #view-about .hero { padding-top: 46px !important; padding-bottom: 52px; }
 #view-explore .hero + .slider { margin-top: 22px; }
@@ -505,3 +504,42 @@ header { z-index: 1100; }
 .evh, .dyk b, .tt-h, .dz-note b { color: var(--gold-text); }
 .dyk button { color: var(--gold-text); }
 :root { --muted: #5F6C69; }  /* подсказки и подписи: контраст ≥ 4.5:1 на пергаменте */
+
+/* ===== значки Mura AI (static/icons.js) ===== */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.22em; display: inline-block; pointer-events: none; flex: none; }
+.ico-wrap { white-space: nowrap; }
+.coll .ic { font-size: 1.35rem; }
+.coll .ic .ico { width: 1.15em; height: 1.15em; vertical-align: 0; }
+.dyk .ic { color: var(--gold-text); font-size: 1.5rem; line-height: 1; }
+nav .ni .ico { width: 1.25em; height: 1.25em; }
+.modes button .ico, .preset .ico, .route-btn .ico { margin-right: 1px; }
+.modes button.on .ico { color: var(--gold-lt); }
+.verdict .ico { width: 1.05em; height: 1.05em; vertical-align: -.2em; }
+.choices button .ico { width: 1.2em; height: 1.2em; }
+.finish .badge { color: var(--gold); line-height: 1; }
+.finish .badge .ico { width: 1em; height: 1em; stroke-width: 1.2; }
+.m-gold { color: #D9A94A; } .m-silver { color: #9AA3A6; } .m-bronze { color: #B07A4A; }
+.lbt .ico { width: 1.25em; height: 1.25em; }
+
+/* ===== лёгкие штрихи ===== */
+/* горизонт степи с курганами и балбалом — по нижнему краю героя */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 66px; height: 48px; background: url("/static/horizon.svg") center bottom / 1200px 48px repeat-x; opacity: .5; z-index: -1; pointer-events: none; }
+/* мазок кистью под золотым словом заголовка */
+.hero h1 em { background: url("/static/stroke.svg") center bottom / 100% .32em no-repeat; padding-bottom: .06em; }
+/* уголки архивного листа у карточек */
+.coll, .step, .place, .dyk { position: relative; }
+.coll::after, .step::after, .place::after, .dyk::after { content: ""; position: absolute; inset: 7px; pointer-events: none; opacity: .5; background:
+  linear-gradient(var(--gold), var(--gold)) right top / 12px 1px no-repeat,
+  linear-gradient(var(--gold), var(--gold)) right top / 1px 12px no-repeat,
+  linear-gradient(var(--gold), var(--gold)) left bottom / 12px 1px no-repeat,
+  linear-gradient(var(--gold), var(--gold)) left bottom / 1px 12px no-repeat; }
+.hero h1 em { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#view-explore .hero::after, #view-about .hero::after { bottom: 8px; }
+/* в тёмной игре главная кнопка — золотая (тёмная на тёмном не видна) */
+.game .btn:not(.ghost) { background: var(--gold); color: var(--night); }
+.game .btn:not(.ghost):hover { background: var(--gold-lt); }
+/* вкладки игр: одно правило для обеих — выбранная тёмная с золотой рамкой, невыбранная светлая */
+.play-tabs button.on, .play-tabs button[data-play="game"].on { background: var(--night); color: var(--parch-on-dark); border-color: var(--night); box-shadow: 0 0 0 2px var(--gold); }
+.play-tabs button.on small, .play-tabs button[data-play="game"].on small { color: rgba(243, 236, 223, .72); }
+.play-tabs button.on .ico { color: var(--gold-lt); }
+.play-tabs button:not(.on):hover { border-color: var(--gold); }
