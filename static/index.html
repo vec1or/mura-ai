@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="/static/style.css?v=32">
+<link rel="stylesheet" href="/static/style.css?v=33">
 </head>
 <body>
 <header>
@@ -71,8 +71,15 @@
       <div id="map"></div>
       <div id="placePanel"><div class="place"><div class="empty" data-i="pick_place"></div></div></div>
     </div>
-    <div class="quest" id="quest"></div>
-    <div class="game" id="game"></div>
+    <div class="play">
+      <h2 class="sect" data-i="play_title"></h2>
+      <div class="play-tabs" role="tablist">
+        <button data-play="quest" role="tab"><b data-i="play_quest"></b><small data-i="play_quest_sub"></small></button>
+        <button data-play="game" role="tab"><b data-i="play_game"></b><small data-i="play_game_sub"></small></button>
+      </div>
+      <div class="quest" id="quest"></div>
+      <div class="game hidden" id="game"></div>
+    </div>
   </section>
 
   <!-- ===== О проекте ===== -->
@@ -92,7 +99,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/static/borders/names.js?v=3"></script>
-<script src="/static/i18n.js?v=30"></script>
-<script src="/static/app.js?v=44"></script>
+<script src="/static/i18n.js?v=31"></script>
+<script src="/static/app.js?v=45"></script>
 </body>
 </html>

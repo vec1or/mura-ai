@@ -485,6 +485,9 @@
   }
   function initExplore() {
     if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
+    if (!st.game) loadGame();
+    if (!st.quest) loadQuest();
+    setPlay(localStorage.getItem("mura_play") || "quest");  // игры не зависят от карты (офлайн)
     if (typeof L === "undefined") { $("#map").innerHTML = `<div class="map-off">🌐 ${esc(t("map_offline"))}</div>`; return; }
     map = L.map("map", { scrollWheelZoom: false }).setView([47.5, 67], 4.4);
     // современная карта — для режима «Все эпохи»; рельеф без границ и подписей — для исторических эпох:
@@ -495,7 +498,7 @@
     baseModern.addTo(map);
     layer = L.layerGroup().addTo(map);
     $("#year").oninput = drawPlaces;
-    loadPlaces(); loadGame(); loadQuest(); loadRoutes();
+    loadPlaces(); loadRoutes();
   }
   // ---------------- маршрут событий (Ордабасы → Буланты → Аныракай) ----------------
   let routeLayer = null, routeOn = null;
@@ -682,6 +685,15 @@
       show(d.top, d.rank);
     };
   }
+
+  // ---------------- выбор режима игры: квест или «Миф или факт?» ----------------
+  function setPlay(m) {
+    localStorage.setItem("mura_play", m);
+    $$(".play-tabs button").forEach((b) => { const on = b.dataset.play === m; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    $("#quest").classList.toggle("hidden", m !== "quest");
+    $("#game").classList.toggle("hidden", m !== "game");
+  }
+  $$(".play-tabs button").forEach((b) => b.onclick = () => setPlay(b.dataset.play));
 
   // ---------------- квест ----------------
   async function loadQuest(keep) {
