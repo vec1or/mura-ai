@@ -785,3 +785,22 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 .route-arrow svg { width: 16px; height: 16px; display: block; filter: drop-shadow(0 0 2px rgba(255, 252, 244, .95)); }
 .lg-rtime { display: inline-block; width: 18px; height: 0; border-top: 3px dotted #A87B22; margin-top: 7px; }
 #eraNote .era-area { margin-top: 2px; }
+
+/* ===== поле ввода внизу: пока читают ответ — узкая полоска, при нажатии раскрывается ===== */
+.composer.docked { transition: max-width .3s ease, padding .25s ease, box-shadow .3s ease; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) {
+  display: flex; align-items: center; gap: 10px; max-width: 620px; padding: 6px 6px 6px 10px; border-radius: 999px;
+  border-color: rgba(185, 134, 40, .7); background: rgba(252, 248, 240, .97);
+  box-shadow: 0 0 0 4px rgba(226, 184, 92, .18), 0 10px 26px rgba(14, 34, 33, .2); cursor: text; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .hint,
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .warming,
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .modes button:not(.on) { display: none; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .modes { margin: 0; flex: none; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .modes button.on { border-radius: 999px; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .row { flex: 1; align-items: center; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) #q { min-height: 0; height: 34px !important; padding: 7px 0; overflow: hidden; white-space: nowrap; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) #q::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown) .send { width: 38px; height: 38px; border-radius: 50%; }
+.composer.docked:not(:focus-within):has(#q:placeholder-shown):hover { box-shadow: 0 0 0 5px rgba(226, 184, 92, .3), 0 12px 30px rgba(14, 34, 33, .24); }
+/* лента ответов: последний абзац прокручивается выше полоски, а не прячется под ней */
+#thread:not(:empty) { padding-bottom: 90px; }

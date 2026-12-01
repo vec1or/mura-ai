@@ -139,6 +139,7 @@
       (m === "factcheck" ? `<div class="presets">${esc(t("presets"))}: ${[["example_check", "pr_chatgpt"], ["example_exam", "pr_exam"], ["example_post", "pr_post"]]
         .map(([txt, lbl]) => `<button class="preset" data-t="${txt}">${esc(t(lbl))}</button>`).join("")}</div>` : "");
     $$("#hint .preset").forEach((b) => b.onclick = () => { qEl.value = t(b.dataset.t); grow(); qEl.focus(); });
+    $("#composer").onmousedown = (e) => { if (!e.target.closest("button, textarea, a")) { e.preventDefault(); qEl.focus(); } };
   }
   $$(".modes button").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
   const grow = () => { qEl.style.height = "auto"; qEl.style.height = Math.min(qEl.scrollHeight, 180) + "px"; };
@@ -182,7 +183,8 @@
       $(".left", turn).innerHTML = `<div class="note">${esc(t("err"))}</div>`;
     }
     follow.stop();
-    st.busy = false; $("#send").disabled = false; qEl.focus({ preventScroll: true });
+    // без автофокуса: поле остаётся узкой полоской и не закрывает ответ; клик по полоске — снова ввод
+    st.busy = false; $("#send").disabled = false;
   }
 
   // страница идёт за печатающимся текстом: последняя строка ответа держится над полем ввода.
