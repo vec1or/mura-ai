@@ -22,6 +22,7 @@
   function route() {
     const v = (location.hash || "#ask").slice(1);
     ["ask", "explore", "about"].forEach((x) => $("#view-" + x).classList.toggle("hidden", x !== v));
+    const shown = $("#view-" + v); if (shown) { shown.classList.remove("view-in"); void shown.offsetWidth; shown.classList.add("view-in"); }  // мягкое появление раздела
     $$("nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
     if (v === "explore") initExplore();
     window.scrollTo({ top: 0 });
@@ -422,13 +423,28 @@
     $$(".ev .to-map", root).forEach((b) => b.onclick = () => goToPlace(b.dataset.id));
   };
   // из ответа — на карту: «Все эпохи», приближение к памятнику и его карточка
+  // плавный переход к памятнику: страница карты проявляется → прокрутка к карте → общий вид →
+  // перелёт к памятнику → пульсирующее кольцо на месте и карточка памятника
   async function goToPlace(id) {
     location.hash = "#explore";
     for (let k = 0; k < 50 && (!map || !st.places.length); k++) await new Promise((r) => setTimeout(r, 100));
     const p = st.places.find((x) => x.id === id); if (!p || !map) return;
     st.allEras = true; $("#year").value = 2000; drawPlaces();
-    map.setView([p.lat, p.lon], 7); showPlace(p);
-    $("#map").scrollIntoView({ behavior: "smooth", block: "center" });
+    map.setView([47.5, 67], 4.4, { animate: false });
+    const top = $("#map").getBoundingClientRect().top + scrollY - 90;
+    window.scrollTo({ top, behavior: "smooth" });
+    await new Promise((r) => setTimeout(r, 650));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) map.setView([p.lat, p.lon], 7); else map.flyTo([p.lat, p.lon], 7, { duration: 1.6 });
+    await new Promise((r) => setTimeout(r, reduce ? 50 : 1650));
+    pulseAt([p.lat, p.lon]);
+    showPlace(p);
+  }
+  // золотое кольцо, которое несколько раз расходится от точки и исчезает
+  function pulseAt(ll) {
+    const m = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 1000,
+      icon: L.divIcon({ className: "place-pulse", html: "<i></i><i></i><b></b>", iconSize: [60, 60] }) }).addTo(map);
+    setTimeout(() => m.remove(), 3200);
   }
   // «Углубиться с Mura AI»: тема карточки — вопросом в чат
   function askAbout(q) { location.hash = "#ask"; setMode("answer"); setTimeout(() => ask(q), 50); }
