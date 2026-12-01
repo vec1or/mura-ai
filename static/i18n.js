@@ -96,7 +96,7 @@ window.I18N = {
   lg_unesco: { kk: "ЮНЕСКО нысаны ({n})", ru: "Объект ЮНЕСКО ({n})", en: "UNESCO site ({n})" },
   lg_finds: { kk: "Осы дәуірдің олжалары — Археология институты каталогы ({n}); басыңыз — карточка ашылады", ru: "Находки этой эпохи — каталог Института археологии ({n}); нажмите — откроется карточка", en: "Finds of this era — Institute of Archaeology catalogue ({n}); click to open the card" },
   lg_area: { kk: "Дәуір олжалары табылған аймақ (мемлекет шекарасы емес)", ru: "Где найдены памятники эпохи (это не граница государства)", en: "Where this era's sites were found (not a state border)" },
-  lg_borders: { kk: "Шамамен {y} ж. мемлекеттер шекарасы (historical-basemaps)", ru: "Границы государств около {y} г. (historical-basemaps)", en: "State borders around {y} (historical-basemaps)" },
+  lg_borders: { kk: "Шамамен {y} ж. мемлекеттер шекарасы — Cliopatria (Seshat, CC BY 4.0), шамамен", ru: "Границы государств около {y} г. — Cliopatria (Seshat, CC BY 4.0), приблизительно", en: "State borders around {y} — Cliopatria (Seshat, CC BY 4.0), approximate" },
   lg_route: { kk: "Оқиғалар бағыты, 1726–1730", ru: "Маршрут событий 1726–1730", en: "Route of events, 1726–1730" },
   lbl_base: { kk: "Mura базасында {n}", ru: "{n} с рассказом Mura", en: "{n} with a Mura story" },
   lbl_finds: { kk: "дәуірдің {n} олжасы каталогта", ru: "{n} находок эпохи в каталоге", en: "{n} finds of the era in the catalogue" },
@@ -107,9 +107,9 @@ window.I18N = {
     en: "🏔 Terrain shown without modern borders.",
   },
   no_borders: {
-    kk: "Бұл дәуір мемлекеттерінің шекарасын салмаймыз: ашық карталар біздің ғылыми дереккөздерге қайшы.",
-    ru: "Границы государств этой эпохи не рисуем: открытые карты противоречат нашим научным источникам.",
-    en: "We don't draw this era's state borders: open maps contradict our scholarly sources.",
+    kk: "Бұл дәуір мемлекеттерінің шекарасын салмаймыз: ғылыми ашық деректерде олар жоқ немесе біздің дереккөздерге қайшы.",
+    ru: "Границы государств этой эпохи не рисуем: в научных открытых данных их нет или они противоречат нашим источникам.",
+    en: "We don't draw this era's state borders: scholarly open data has none or contradicts our sources.",
   },
   era_area: {
     kk: "🔴 Қызыл нүктелер — {r} жылдармен мерзімделген {n} ескерткіш (Ә. Марғұлан атындағы Археология институтының каталогы). Каталог біркелкі емес: кейбір облыстар толығырақ зерттелген.",

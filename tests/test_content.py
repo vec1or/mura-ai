@@ -67,3 +67,16 @@ def test_disputes_have_evidence_for_every_version():
             assert v["evidence"]["source"] in SOURCES, d["id"]
             # каждая ключевая фраза дословно есть в тексте источника на своём языке
             assert not _evidence_exists(v["evidence"]), (d["id"], v["label"]["ru"])
+
+
+def test_border_layers_only_for_checked_eras():
+    import json
+    borders = config.ROOT / "static" / "borders"
+    for year, must in [(650, "Western Göktürks"), (1400, "Timurid Empire"), (1650, "Kazakh Khanate")]:
+        names = {f["properties"]["name"] for f in json.loads((borders / f"{year}.geojson").read_text(encoding="utf-8"))["features"]}
+        assert must in names, year
+        assert not any(n.startswith("(") for n in names)   # без колоний и союзов
+    # 1000 г.: Cliopatria противоречит нашим источникам (Сельджуки vs Караханиды) — слоя нет
+    assert not (borders / "1000.geojson").exists()
+    names_js = (borders / "names.js").read_text(encoding="utf-8")
+    assert "Kazakh Khanate" in names_js and "Western Göktürks" in names_js

@@ -229,10 +229,10 @@
 
   // ---------------- исследовать: карта ----------------
   let map = null, layer = null, chosen = null, baseModern = null, baseAncient = null, borderLayer = null, borderYear = null;
-  // Только эпохи, где границы набора historical-basemaps согласуются с источниками Mura AI
+  // Только эпохи, где границы Cliopatria (Seshat) согласуются с источниками Mura AI
   // (проверка по Отрару, Туркестану, Таразу, Караганде, Атырау). Для -1500, -500, 600, 1000, 1400 набор
   // противоречит научным источникам (напр., 600 г. — Казахстан пуст, хотя Байпаков: Западнотюркский каганат).
-  const BORDER_YEARS = [1650];
+  const BORDER_YEARS = [650, 1400, 1650];  // Cliopatria (Seshat, CC BY 4.0) — только эпохи, согласные с источниками Mura
   // ---- ареал эпохи: памятники каталога Института археологии с узкой датировкой ----
   let eraData = null, eraLayer = null, eraKey = null;
   function hull(pts) {  // выпуклая оболочка (монотонная цепь), точки [lat, lon]
@@ -278,7 +278,7 @@
   const hue = (s) => PALETTE[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
   const polityName = (n) => { const tr = (window.BORDER_NAMES || {})[n]; return tr && tr[st.lang] ? tr[st.lang] : n; };
   async function drawBorders(year) {
-    // ближайший год из набора historical-basemaps
+    // ближайший год из набора Cliopatria (650, 1400, 1650)
     let y = year === null ? null : BORDER_YEARS.reduce((a, b) => Math.abs(b - year) < Math.abs(a - year) ? b : a);
     if (y !== null && Math.abs(y - year) > 120) y = null;  // для этой эпохи надёжных границ нет
     $("#borderInfo").textContent = year === null ? "" : (y === null ? t("no_borders") : `${t("borders_for")} ${fmtYear(y)}`);
@@ -287,17 +287,32 @@
     borderYear = y;
     if (borderLayer) { map.removeLayer(borderLayer); borderLayer = null; }
     if (y === null) return;
-    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson`)).json());
+    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson?v=2`)).json());
     if (borderYear !== y) return;
     borderLayer = L.geoJSON(data, {
       filter: (f) => f.properties.name,
-      style: (f) => ({ color: hue(f.properties.name), weight: 1.5, dashArray: "5 4", fillColor: hue(f.properties.name), fillOpacity: 0.16 }),
+      style: (f) => ({ color: hue(f.properties.name), weight: 2, dashArray: "6 4", fillColor: hue(f.properties.name), fillOpacity: 0.22 }),
       onEachFeature: (f, l) => {
         const n = f.properties.name, tr = polityName(n);
         l.bindTooltip(tr === n ? esc(n) : `${esc(tr)}<br><small>${esc(n)}</small>`, { sticky: true });
       },
     }).addTo(map);
     borderLayer.bringToBack();
+    // подписи крупных государств прямо на карте — в центре самой большой части, если она в видимой области
+    const view = L.latLngBounds([[35, 44], [56, 90]]);
+    const areas = []; borderLayer.eachLayer((l) => areas.push(l));
+    areas.forEach((l) => {
+      const polys = l.feature.geometry.coordinates;
+      let best = null, bestArea = 0;
+      polys.forEach((poly) => {
+        const b = L.latLngBounds(poly[0].map(([x, y]) => [y, x]));
+        const a = (b.getEast() - b.getWest()) * (b.getNorth() - b.getSouth());
+        if (a > bestArea) { bestArea = a; best = b; }
+      });
+      if (!best || bestArea < 25 || !view.contains(best.getCenter())) return;
+      L.marker(best.getCenter(), { interactive: false, icon: L.divIcon({ className: "polity-label",
+        html: `<span style="color:${hue(l.feature.properties.name)}">${esc(polityName(l.feature.properties.name))}</span>`, iconSize: [160, 20], iconAnchor: [80, 10] }) }).addTo(borderLayer);
+    });
   }
   function initExplore() {
     if (map) { setTimeout(() => map.invalidateSize(), 50); return; }

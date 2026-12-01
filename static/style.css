@@ -242,3 +242,5 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .lg-border { display: inline-block; width: 16px; height: 11px; border: 1.5px dashed #6b5bb5; background: rgba(107,91,181,.15); }
 .lg-route { display: inline-flex; width: 15px; height: 15px; border-radius: 50%; background: #B4552F; color: #fff; font-style: normal; font-size: .62rem; font-weight: 700; align-items: center; justify-content: center; }
 @media (max-width: 700px) { .map-legend { max-width: 210px; font-size: .7rem; } }
+
+.polity-label span { display: block; text-align: center; font-weight: 700; font-size: .78rem; letter-spacing: .02em; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; filter: brightness(.7); white-space: nowrap; }
