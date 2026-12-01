@@ -154,6 +154,7 @@ def split_claims(text: str, max_claims: int = 6) -> list[str]:
         return f"{claim} ({' '.join(dict.fromkeys(miss))})" if miss else claim
 
     parts: list[str] = []
+    coarse = [s if i == 0 else with_topic(s) for i, s in enumerate(sents) if len(s) > 12]
     for i, sent in enumerate(sents):
         # «…построил Чингисхан, и строительство завершено» — два утверждения через запятую
         sub = [s.strip() for s in re.split(r",\s+(?:и\s+|және\s+|and\s+)?", sent)]
@@ -165,6 +166,10 @@ def split_claims(text: str, max_claims: int = 6) -> list[str]:
             parts.extend(with_topic(s, matched_concepts(sent)) for s in sub[1:])
         elif len(sent) > 12:
             parts.append(sent if i == 0 else with_topic(sent))
+    # дробление по запятым не должно вытеснять последние предложения: если частей больше лимита —
+    # по одному поиску на предложение (иначе «…в урочище Тамгалы…» в конце длинного текста не искалось вовсе)
+    if len(parts) > max_claims and len(coarse) <= len(parts):
+        parts = coarse
     return parts[:max_claims] or [text.strip()]
 
 

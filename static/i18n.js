@@ -89,6 +89,7 @@ window.I18N = {
   play_game_sub: { kk: "Тұжырым: факт, миф немесе аңыз", ru: "Утверждение: факт, миф или предание", en: "A claim: fact, myth or legend" },
   map_offline: { kk: "Карта интернетті қажет етеді (карта тайлдары желіден жүктеледі). Сақталған жауаптар, дау-дамайлар мен дереккөздер интернетсіз де жұмыс істейді.", ru: "Карте нужен интернет (подложка загружается из сети). Сохранённые ответы, спорные точки и источники работают и без него.", en: "The map needs internet (map tiles load from the network). Saved answers, disputes and sources work without it." },
   trust_title: { kk: "Мәтіннің сенімділігі", ru: "Достоверность текста", en: "Text reliability" },
+  trust_formula: { kk: "Есептеу: расталған тұжырымдар ÷ барлық тексерілген тұжырымдар. Аңыз бен «дереккөзде жоқ» қате саналмайды, бірақ расталған да емес.", ru: "Как считается: подтверждённые утверждения ÷ все проверенные. Предание и «нет в источниках» — не ошибка, но и не подтверждение.", en: "How it's counted: supported claims ÷ all checked claims. Legend and \"not in sources\" are not errors, but not confirmations either." },
   trust_detail: { kk: "{ok} расталды · {bad} қайшы · {leg} аңыз · {nf} дереккөзде жоқ", ru: "{ok} подтверждено · {bad} опровергнуто · {leg} предание · {nf} нет в источниках", en: "{ok} supported · {bad} contradicted · {leg} legend · {nf} not in sources" },
   on_map: { kk: "Картада", ru: "На карте", en: "On the map" },
   dig_deeper: { kk: "Mura AI-ден толығырақ сұрау", ru: "Углубиться с Mura AI", en: "Dig deeper with Mura AI" },

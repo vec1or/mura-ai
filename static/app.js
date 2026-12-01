@@ -255,25 +255,33 @@
     x.fillText(`${t("share_footer")} · ${new Date().toLocaleDateString(st.lang === "en" ? "en-GB" : st.lang === "kk" ? "kk-KZ" : "ru-RU")}`, P, cv.height - 50);
     return cv;
   }
+  const inLang = (lg, fn) => { const ui = st.lang; st.lang = lg || ui; try { return fn(); } finally { st.lang = ui; } };
   function shareTools(el, q, a, mode) {
     if (!a.segments.length) return;
     const row = document.createElement("div"); row.className = "share-row";
     row.innerHTML = `<button class="btn ghost" data-act="png">⬇ ${esc(t("share_png"))}</button><button class="btn ghost" data-act="copy">📋 ${esc(t("share_copy"))}</button>`;
     $("[data-act=png]", row).onclick = () => {
       const link = document.createElement("a");
-      link.download = "mura-ai-" + Date.now() + ".png"; link.href = cardImage(q, a, mode).toDataURL("image/png"); link.click();
+      link.download = "mura-ai-" + Date.now() + ".png"; link.href = inLang(a.lang, () => cardImage(q, a, mode)).toDataURL("image/png"); link.click();
     };
     $("[data-act=copy]", row).onclick = async (e) => {
-      try { await navigator.clipboard.writeText(answerText(q, a)); e.target.textContent = "✓ " + t("share_copied"); }
+      try { await navigator.clipboard.writeText(inLang(a.lang, () => answerText(q, a))); e.target.textContent = "✓ " + inLang(a.lang, () => t("share_copied")); }
       catch { e.target.textContent = "✗"; }
-      setTimeout(() => { e.target.textContent = "📋 " + t("share_copy"); }, 1800);
+      setTimeout(() => { e.target.textContent = "📋 " + inLang(a.lang, () => t("share_copy")); }, 1800);
     };
     el.appendChild(row);
   }
 
   const decorate = (html) => html.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, (_, k) => `<span class="verdict v-${k}">${esc(t("v_" + k))}</span>`);
 
+  // весь блок ответа (вердикты, индекс достоверности, расхождения, подписи карточек) — на языке ответа,
+  // а не интерфейса: спросили по-русски на казахском сайте — и ответ, и подписи к нему по-русски
   function renderAnswer(turn, a, mode) {
+    const ui = st.lang;
+    if (a.lang && a.lang !== ui) { st.lang = a.lang; turn.setAttribute("lang", a.lang); }
+    try { renderAnswerIn(turn, a, mode); } finally { st.lang = ui; }
+  }
+  function renderAnswerIn(turn, a, mode) {
     const left = $(".left", turn), right = $(".right", turn);
     $(".thinking", turn)?.remove();
     const ans = $(".answer", turn); ans.classList.remove("typing");
@@ -304,7 +312,8 @@
         left.insertAdjacentHTML("afterbegin", `<div class="trust"><div class="trust-top"><b>${esc(t("trust_title"))}: ${pct}%</b>
           <span>${esc(t("trust_detail", { ok: c.ok, bad: c.bad, leg: c.leg, nf: c.nf }))}</span></div>
           <div class="trust-bar">${[["ok", c.ok], ["bad", c.bad], ["leg", c.leg], ["nf", c.nf]].filter(([, v]) => v)
-            .map(([k, v]) => `<i class="tb-${k}" style="flex:${v}"></i>`).join("")}</div></div>`);
+            .map(([k, v]) => `<i class="tb-${k}" style="flex:${v}"></i>`).join("")}</div>
+          <small class="trust-how">${esc(t("trust_formula"))}</small></div>`);
       }
     }
     if (a.verify && a.verify.facts) {
