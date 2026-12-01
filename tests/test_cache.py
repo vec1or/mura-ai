@@ -77,3 +77,27 @@ def test_upgrade_old_format_entries(tmp_path):
     assert c.get("q", "en", None) is not None and c.upgrade() == 1
     shifted = [Chunk(9, "new", "en", "", "x", "fact", [])] + CHUNKS
     assert AnswerCache(shifted, path).get("q", "en", None) is not None
+
+
+def test_migrate_prompt_keeps_clean_and_leaves_majority_stale(tmp_path):
+    import json
+    import re
+
+    path = tmp_path / "a.json"
+    c = AnswerCache(CHUNKS, path)
+    c.put("clean", "en", None, answer())
+    c.put("bad", "ru", None, Answer([Segment("По мнению большинства… большинство источников сходятся.", [])],
+                                    [Hit(CHUNKS[0], 0.9)], model="m"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for e in data.values():
+        e["mfp"] = "old-mfp"
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    c = AnswerCache(CHUNKS, path)
+    assert c.get("clean", "en", None) is None  # до миграции обе записи устаревшие
+    banned = re.compile(r"большинств\w* источник|most (of the )?sources|majority of (the )?sources|көпшілігі|дереккөздердің көп", re.I)
+    assert c.migrate_prompt("old-mfp", banned) == (1, 1)
+
+    c2 = AnswerCache(CHUNKS, path)
+    assert c2.get("clean", "en", None) is not None
+    assert c2.get("bad", "ru", None) is None and len(c2.data) == 2  # ничего не удалено

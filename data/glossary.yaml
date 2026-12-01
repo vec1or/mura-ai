@@ -38,7 +38,7 @@ terms:
   - {kk: [абылай], ru: [абылай, аблай], en: [ablai, abylai, abylay], entity: true}
   - {kk: [кенесары], ru: [кенесары], en: [kenesary], entity: true}
   - {kk: [қозыбасы], ru: [козыбасы, козы-басы, козыбаши, козы-баши], en: [kozybasy, kozy-basy, kozibasy], entity: true}
-  - {kk: [негізін қала, тұңғыш хан, алғашқы хан], ru: [основател, основал, основан], en: [founder, founded, founding]}
+  - {kk: [негізін қала, тұңғыш хан, алғашқы хан], ru: [основател, основал, основан], en: [founder, founded, founding, established, started the, first khans]}
   - {kk: [таңбалы, тамғалы], ru: [тамгалы, танбалы], en: [tamgaly, tanbaly], entity: true}
   - {kk: [жерасты мешіт, жер асты мешіт, жартас мешіт], ru: [подземн мечет, скальн мечет, подземные мечети], en: [underground mosque, rock mosque]}
   - {kk: [маңғыстау], ru: [мангистау, мангышлак], en: [mangystau, mangyshlak], entity: true}
@@ -82,3 +82,4 @@ terms:
   - {kk: [жанкент], ru: [жанкент, янгикент], en: [zhankent, yangikent], entity: true}
   - {kk: [ордабасы], ru: [ордабасы], en: [ordabasy], entity: true}
   - {kk: [өгіз], ru: [бык, быка, быке], en: [bull]}
+  - {kk: [көк өгіз], ru: [голубой бык, голубого быка, голубом быке, синий бык], en: [blue bull]}

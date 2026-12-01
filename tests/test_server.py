@@ -283,3 +283,14 @@ def test_dispute_evidence_added_for_disputed_topic():
     assert "1465" in texts and ("1470" in texts) and ("1458" in texts)   # все версии спора видны модели
     lang, hits, _ = server.prepare("Кто построил мавзолей Ясави?", "ru", "answer")
     assert all(h.score > 0 for h in hits)   # вне спорных тем — ничего не добавляется
+
+
+
+def test_cases_api_and_registry_hints(client):
+    cases = {c["id"]: c for c in client.get("/api/cases?lang=kk").json()}
+    k = cases["khanate"]
+    assert "Әбілқайыр" in k["claim"] and {c["status"] for c in k["claims"]} >= {"supported", "refuted", "contested"}
+    assert all(e["card"] and e["card"]["quotes"] for c in k["claims"] for e in c["evidence"])
+    # вопрос о теме тезиса: проверенные цитаты об основателях попадают в выдачу даже при непривычной формулировке
+    _, hits, _ = server.prepare("Which khans started the Kazakh Khanate?", "en", "answer")
+    assert any(w in h.chunk.text for h in hits for w in ("Kerei", "Керей"))

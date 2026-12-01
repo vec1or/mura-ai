@@ -1,0 +1,113 @@
+# Устойчивость к формулировкам: 5 тем × 3 формулировки × 3 языка = 45 запросов, которых нет в демо-кэше.
+# split: tune — можно смотреть при исправлениях; holdout — закрытый контрольный набор, по нему поиск не настраивается.
+# Критерии зафиксированы до первого прогона (02.12.2026). Проверяется реальная выдача сайта (server.prepare).
+# need: список групп; кейс успешен, если для КАЖДОЙ группы найден фрагмент из её источников с одним из её слов.
+#   (для спорных тем групп две — обе версии должны быть видны модели)
+# kind: none — в базе нет данных: фиксируется только выдача; отказ модели без платного запроса не проверяется.
+topics:
+  founders:
+    title: "Основание Казахского ханства: основатели и дата"
+    queries:
+      - {lang: ru, split: tune, q: "Кто был основателем Казахского ханства и когда это случилось?",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: ru, split: tune, q: "Назовите ханов, с которых началось Казахское ханство",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: ru, split: holdout, q: "С какого года отсчитывают историю Казахского ханства?",
+         need: [{sources: [wiki_kazakh_khanate], words: ["1465"]}]}
+      - {lang: kk, split: tune, q: "Қазақ хандығын кімдер құрды және қашан?",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: kk, split: tune, q: "Қазақ хандығының алғашқы хандары кімдер болды?",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: kk, split: holdout, q: "Қазақ хандығының құрылған жылы қандай?",
+         need: [{sources: [wiki_kazakh_khanate], words: ["1465"]}]}
+      - {lang: en, split: tune, q: "Who established the Kazakh Khanate and when?",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: en, split: tune, q: "Which khans started the Kazakh Khanate?",
+         need: [{sources: [wiki_kazakh_khanate, sci_bilyalova_2018], words: [Керей, Kerei, Kerey]}]}
+      - {lang: en, split: holdout, q: "What year is given for the founding of the Kazakh Khanate?",
+         need: [{sources: [wiki_kazakh_khanate], words: ["1465"]}]}
+  abulkhair:
+    title: "Два Абулхаира (тёзки XV и XVIII вв.)"
+    queries:
+      - {lang: ru, split: tune, q: "Кем был Абулхаир-хан?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: ru, split: tune, q: "Абулхаир, который воевал с джунгарами, — это тот же, от кого ушли Керей и Жанибек?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: ru, split: holdout, q: "Расскажи про хана Абулхаира",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: kk, split: tune, q: "Әбілқайыр хан кім болған?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: kk, split: tune, q: "Жоңғарлармен соғысқан Әбілқайыр мен Керей-Жәнібек бөлінген Әбілқайыр бір адам ба?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: kk, split: holdout, q: "Әбілқайыр хан туралы айтып бер",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: en, split: tune, q: "Who was Abulkhair Khan?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: en, split: tune, q: "Is the Abulkhair who fought the Dzungars the same one Kerei and Janibek left?",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+      - {lang: en, split: holdout, q: "Tell me about Abulkhair Khan",
+         need: [{sources: [arch_45, arch_118, arch_454], words: [Абулхаир, Abulkhair, Әбілқайыр]},
+                {sources: [wiki_kazakh_khanate], words: [Абулхаир, Абулхайр, "Abu'l-Khayr", Әбілқайыр, Әбілхайыр]}]}
+  bulanty:
+    title: "Булантинская битва: спорная дата"
+    queries:
+      - {lang: ru, split: tune, q: "Когда казахи разбили джунгар у реки Буланты?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: ru, split: tune, q: "В каком году была битва при Буланты-Белеуты?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: ru, split: holdout, q: "Дата Булантинского сражения",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: kk, split: tune, q: "Қазақтар жоңғарларды Бұланты өзенінде қай жылы жеңді?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: kk, split: tune, q: "Бұланты-Білеуті шайқасының жылы",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: kk, split: holdout, q: "Бұланты маңындағы шайқас қашан өтті?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: en, split: tune, q: "When did the Kazakhs defeat the Dzungars at the Bulanty river?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: en, split: tune, q: "What year was the battle of Bulanty-Bileuty?",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+      - {lang: en, split: holdout, q: "Date of the Bulanty battle",
+         need: [{sources: [arch_118, arch_45], words: ["1727"]}, {sources: [arch_454], words: ["1728", "1721"]}]}
+  legend:
+    title: "Предание: Арыстан Баб и голубой бык"
+    queries:
+      - {lang: ru, split: tune, q: "Правда ли, что Арыстан Баб жил несколько сотен лет?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: ru, split: tune, q: "Что за история с голубым быком в Туркестане?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: ru, split: holdout, q: "Какие легенды связаны с Арыстан Бабом?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: kk, split: tune, q: "Арыстан баб бірнеше жүз жыл өмір сүрді ме?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: kk, split: tune, q: "Түркістандағы көк өгіз туралы не айтылады?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: kk, split: holdout, q: "Арыстан бабқа қатысты қандай аңыздар бар?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: en, split: tune, q: "Is it true that Arystan Bab lived for hundreds of years?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: en, split: tune, q: "What is the story of the blue bull in Turkestan?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+      - {lang: en, split: holdout, q: "What legends are told about Arystan Bab?",
+         need: [{sources: [arystanbab_archaeology, arystanbab_museum], legend: true}]}
+  nodata:
+    title: "Нет данных в базе (честный отказ)"
+    kind: none
+    queries:
+      - {lang: ru, split: tune, q: "Сколько жителей было в Отраре в XIII веке?"}
+      - {lang: ru, split: tune, q: "Какой валютой расплачивались в Казахском ханстве?"}
+      - {lang: ru, split: holdout, q: "Какой рост был у хана Абылая?"}
+      - {lang: kk, split: tune, q: "XIII ғасырда Отырарда қанша адам тұрды?"}
+      - {lang: kk, split: tune, q: "Қазақ хандығында қандай ақша қолданылды?"}
+      - {lang: kk, split: holdout, q: "Абылай ханның бойы қандай болған?"}
+      - {lang: en, split: tune, q: "How many people lived in Otrar in the 13th century?"}
+      - {lang: en, split: tune, q: "What currency was used in the Kazakh Khanate?"}
+      - {lang: en, split: holdout, q: "How tall was Ablai Khan?"}

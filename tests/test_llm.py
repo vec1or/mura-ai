@@ -169,3 +169,12 @@ def test_factcheck_mode_uses_own_prompt_and_no_history(fake):
     assert "FACT-CHECK" in kw["system"] and "[NOT_FOUND]" in kw["system"]
     assert len(kw["messages"]) == 1  # история чата в проверку факта не попадает
     assert ans.text.startswith("[CONTRADICTED]")
+
+
+def test_prompts_forbid_unestablished_majority_claims():
+    for prompt in (llm.SYSTEM_PROMPT, llm.FACTCHECK_PROMPT):
+        assert llm.NO_MAJORITY_RULE in prompt
+        assert "most sources" in prompt and "большинство источников" in prompt and "дереккөздердің көпшілігі" in prompt
+        assert "name the specific sources" in prompt
+        prompt.format(lang_name="English")  # правило не ломает подстановку языка
+    assert llm.PROMPT_VERSION

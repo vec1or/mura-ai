@@ -80,3 +80,17 @@ def test_border_layers_only_for_checked_eras():
     assert not (borders / "1000.geojson").exists()
     names_js = (borders / "names.js").read_text(encoding="utf-8")
     assert "Kazakh Khanate" in names_js and "Western Göktürks" in names_js
+
+
+
+def test_claims_registry_evidence_exists():
+    data = yaml.safe_load((config.DATA_DIR / "claims.yaml").read_text(encoding="utf-8"))
+    case_ids = {c["id"] for c in data["cases"]}
+    assert len(data["claims"]) >= 8
+    for c in data["claims"]:
+        assert c["case"] in case_ids and c["status"] in {"supported", "contested", "refuted", "legend"}, c["id"]
+        assert set(c["text"]) == {"kk", "ru", "en"}, c["id"]
+        assert c["evidence"], c["id"]
+        for ev in c["evidence"]:
+            assert ev["role"] in {"supports", "contests", "context"} and ev["source"] in SOURCES, c["id"]
+            assert not _evidence_exists(ev), (c["id"], ev["contains"])

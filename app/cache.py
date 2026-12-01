@@ -4,7 +4,7 @@
 мгновенным и бесплатным, а при сбое сети/API позволяет показать уже проверенный ответ.
 
 Ключ = язык + тема + нормализованный вопрос. Запись действительна, только если не изменились модель,
-системный промпт и **собственные фрагменты ответа** (каждый хранится как источник + язык + хэш текста).
+версия промптов (PROMPT_VERSION) и **собственные фрагменты ответа** (каждый хранится как источник + язык + хэш текста).
 Добавление новых источников и сдвиг номеров фрагментов ответ не сбрасывают — только изменение его фрагментов.
 Старые записи (с отпечатком всего корпуса) читаются, пока корпус не изменился, и переводятся в новый формат
 (`upgrade()`).
@@ -22,7 +22,7 @@ from pathlib import Path
 
 from app.config import CACHE_PATH, LLM_EFFORT, LLM_MODEL
 from app.corpus import Chunk
-from app.llm import SYSTEM_PROMPT, Answer, Citation, Segment
+from app.llm import PROMPT_VERSION, SYSTEM_PROMPT, Answer, Citation, Segment
 from app.retriever import Hit
 
 log = logging.getLogger("mura.cache")
@@ -37,7 +37,13 @@ def chunk_key(c: Chunk) -> str:
 
 
 def model_fingerprint() -> str:
-    return hashlib.sha256(f"{LLM_MODEL}|{LLM_EFFORT}|{SYSTEM_PROMPT}".encode()).hexdigest()[:16]
+    """Отпечаток модели, effort и версии промптов (PROMPT_VERSION), а не текста промптов.
+
+    Правка текста SYSTEM_PROMPT / FACTCHECK_PROMPT сама по себе кэш НЕ сбрасывает. Если изменение промпта
+    должно сделать старые ответы недействительными, увеличьте PROMPT_VERSION в app/llm.py
+    (или точечно переведите записи через `AnswerCache.migrate_prompt`).
+    """
+    return hashlib.sha256(f"{LLM_MODEL}|{LLM_EFFORT}|{PROMPT_VERSION}".encode()).hexdigest()[:16]
 
 
 def fingerprint(chunks: list[Chunk]) -> str:
@@ -115,6 +121,25 @@ class AnswerCache:
         if n:
             self._save()
         return n
+
+    def migrate_prompt(self, old_mfp: str, banned: re.Pattern) -> tuple[int, int]:
+        """Разовый перевод записей нового формата с `old_mfp` на текущий `self.mfp`.
+
+        Запись, текст которой (все сегменты подряд) совпадает с `banned`, не трогается: она устаревает и будет
+        сгенерирована заново. Ничего не удаляется. Возвращает (сохранено, оставлено устаревшими).
+        """
+        kept = stale = 0
+        for e in self.data.values():
+            if "hit_keys" not in e or e.get("mfp") != old_mfp:
+                continue
+            text = "".join(s.get("text", "") for s in e.get("segments", []))
+            if banned.search(text):
+                stale += 1
+            else:
+                e["mfp"] = self.mfp
+                kept += 1
+        self._save()
+        return kept, stale
 
     def _save(self) -> None:
         # атомарная запись: при сбое не остаётся полуфайла

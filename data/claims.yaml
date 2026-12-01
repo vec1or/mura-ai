@@ -1,0 +1,158 @@
+# Реестр проверенных тезисов (основа графа утверждений / Fact-Graph).
+# Тезис: id, дело (case), формулировки kk/ru/en, статус, связанные сущности, доказательства.
+# status: supported — подтверждается | contested — источники расходятся | refuted — опровергается | legend — предание
+# Доказательство: источник + ключевая фраза по языкам (как в disputes.yaml) + роль:
+#   supports — поддерживает тезис | contests — оспаривает / опровергает | context — даёт контекст
+# Все фразы проверяются тестом (tests/test_content.py): они дословно есть в текстах источников.
+# triggers (необязательно): группы основ — если вопрос о теме тезиса, доказательства «supports/contests»
+# добавляются к найденным фрагментам (модель видит проверенные цитаты, а не только то, что нашёл поиск).
+# Как добавить дело: новый элемент в cases + тезисы с этим case; проверка — pytest tests/test_content.py.
+
+cases:
+  - id: khanate
+    title:
+      kk: "Қазақ хандығын кім және қашан құрды?"
+      ru: "Кто и когда основал Казахское ханство?"
+      en: "Who founded the Kazakh Khanate, and when?"
+    claim:   # спорное утверждение, с которого начинается расследование
+      kk: "Қазақ хандығын 1465 жылы Әбілқайыр хан құрды."
+      ru: "Казахское ханство основал Абулхаир-хан в 1465 году."
+      en: "The Kazakh Khanate was founded by Abulkhair Khan in 1465."
+    lead:
+      kk: "Тұжырым екіге бөлінеді: кім құрды және қашан. Әр бөлігін дереккөздермен бөлек тексеріңіз — және аттас екі Әбілқайырды шатастырмаңыз."
+      ru: "Утверждение распадается на два: кто основал и когда. Проверьте каждую часть по источникам отдельно — и не перепутайте двух Абулхаиров."
+      en: "The claim splits in two: who founded it and when. Check each part against the sources separately — and don't mix up the two Abulkhairs."
+  - id: bulanty
+    title:
+      kk: "Бұланты шайқасы: қай жылы, қай жерде, кім басқарды?"
+      ru: "Булантинская битва: когда, где и кто командовал?"
+      en: "The Battle of Bulanty: when, where and who commanded?"
+    claim:
+      kk: "Бұланты шайқасы 1727 жылы болды, бұл туралы куәгерлердің жазбаша шежірелері сақталған."
+      ru: "Булантинская битва произошла в 1727 году, о ней сохранились письменные хроники очевидцев."
+      en: "The Battle of Bulanty took place in 1727 and written eyewitness chronicles of it survive."
+    lead:
+      kk: "Дереккөздер шайқас орны мен қолбасшыда келіседі, бірақ жылында әртүрлі. Ал жазбаша куәліктер туралы не айтады?"
+      ru: "Источники сходятся в месте и командующем, но расходятся в годе. А что они говорят о письменных свидетельствах?"
+      en: "The sources agree on the place and the commander but differ on the year. And what do they say about written evidence?"
+
+claims:
+  # ---------- Дело 1: основание Казахского ханства ----------
+  - id: founders
+    case: khanate
+    status: supported
+    entities: [Керей, Жанибек]
+    text:
+      kk: "Қазақ хандығының негізін Керей мен Жәнібек қалады."
+      ru: "Казахское ханство основали Керей и Жанибек."
+      en: "The Kazakh Khanate was founded by Kerei and Janibek."
+    triggers: [[ханств, хандығ, khanate], [основ, основател, құр, негіз, found, start, establish, first, перв, алғашқы, тұңғыш]]
+    evidence:
+      - {role: supports, source: wiki_kazakh_khanate, contains: {ru: "Основателями ханства были соправители Керей и Джанибек", kk: "Қазақ хандығының тұңғыш ханы — Керей", en: "led by Janibek and Kerei"}}
+      - {role: supports, source: sci_bilyalova_2018, contains: {ru: "Шу-Таласское междуречье было западными владениями Керея и Жанибека"}}
+
+  - id: founded_by_abulkhair
+    case: khanate
+    status: refuted
+    entities: [Абулхаир]
+    text:
+      kk: "Қазақ хандығын Әбілқайыр хан құрды."
+      ru: "Казахское ханство основал Абулхаир-хан."
+      en: "The Kazakh Khanate was founded by Abulkhair Khan."
+    evidence:
+      - {role: contests, source: wiki_kazakh_khanate, contains: {en: "Kerey and Janibek rejected Abu'l-Khayr's authority", ru: "Хан Абулхайр хотел было наказать Жанибека и Керея"}}
+      - {role: context, source: wiki_kazakh_khanate, contains: {ru: "молодой Шибанид Абулхаир", kk: "Әбілхайыр(1428-1468)", en: "Abu'l-Khayr of the Shibanid dynasty"}}
+
+  - id: founding_1465
+    case: khanate
+    status: contested
+    entities: [Казахское ханство]
+    text:
+      kk: "Қазақ хандығы 1465 жылы құрылды."
+      ru: "Казахское ханство возникло в 1465 году."
+      en: "The Kazakh Khanate arose in 1465."
+    evidence:
+      - {role: supports, source: wiki_kazakh_khanate, contains: {ru: "принято считать 1465 год", kk: "1465 жылы Алтын Орданың", en: "the year 1465 is commonly accepted"}}
+      - {role: contests, source: wiki_kazakh_khanate, contains: {ru: "(1470—1471 год)", en: "875 AH (1470–1471)"}}
+      - {role: context, source: wiki_kazakh_khanate, contains: {kk: "Қазақтың алғашқы ханы болып Керей жарияланды (1458-1473 жж"}}
+
+  - id: abulkhair_xv
+    case: khanate
+    status: supported
+    entities: [Абулхаир XV в.]
+    text:
+      kk: "XV ғасырдағы Әбілқайыр — Шайбани әулетінен; Керей мен Жәнібек одан бөлініп кетті."
+      ru: "Абулхаир XV века — Шибанид; от него откочевали Керей и Жанибек."
+      en: "The 15th-century Abulkhair was a Shibanid; Kerei and Janibek broke away from him."
+    evidence:
+      - {role: supports, source: wiki_kazakh_khanate, contains: {ru: "молодой Шибанид Абулхаир", kk: "Әбілхайыр(1428-1468)", en: "Abu'l-Khayr of the Shibanid dynasty"}}
+
+  - id: abulkhair_xviii
+    case: khanate
+    status: supported
+    entities: [Абулхаир XVIII в.]
+    text:
+      kk: "XVIII ғасырдағы Әбілқайыр — Кіші жүздің ханы, жоңғарларға қарсы қолбасшы; хандықтың құрылуына қатысы жоқ."
+      ru: "Абулхаир XVIII века — хан Младшего жуза, полководец против джунгар; к основанию ханства отношения не имеет."
+      en: "The 18th-century Abulkhair was khan of the Junior Zhuz and a commander against the Dzungars; he had nothing to do with the founding."
+    evidence:
+      - {role: supports, source: arch_45, contains: {ru: "хан Младшего жуза с 1710 г", kk: "Кіші жүздің ханы – Әбілқайыр ханның (1693–1748", en: "Abulkhair khan (1693-1748)"}}
+
+  # ---------- Дело 2: Булантинская битва ----------
+  - id: bulanty_1727
+    case: bulanty
+    status: contested
+    entities: [Булантинская битва]
+    text:
+      kk: "Бұланты шайқасы 1727 жылы болды."
+      ru: "Булантинская битва произошла в 1727 году."
+      en: "The Battle of Bulanty took place in 1727."
+    evidence:
+      - {role: supports, source: arch_118, contains: {ru: "произошло в 1727 г.", kk: "1727 ж.", en: "took place in 1727"}}
+      - {role: contests, source: arch_454, contains: {ru: "Буланты-Блеуты (1728)", en: "Bulanty-Bleuty (1728)"}}
+      - {role: contests, source: arch_454, contains: {kk: "Ордабасыда басталған қазақтың үш жүзінің"}}
+
+  - id: bulanty_place
+    case: bulanty
+    status: supported
+    entities: [Булантинская битва, Улытау]
+    text:
+      kk: "Шайқас Ұлытаудың оңтүстік-батысында, Бұланты мен Білеуті өзендерінің аралығында өтті."
+      ru: "Битва была в междуречье Буланты и Билеуты, к юго-западу от Улытау."
+      en: "The battle was fought between the Bulanty and Bileuty rivers, south-west of Ulytau."
+    evidence:
+      - {role: supports, source: arch_45, contains: {ru: "в междуречье Буланты и Билеуты к юго-западу от Улытау", kk: "Бұланты және Білеуті өзендерінің аралығында", en: "in the interfluve of Bulanty and Bileuta to the south-west"}}
+
+  - id: bulanty_commander
+    case: bulanty
+    status: supported
+    entities: [Абулхаир XVIII в.]
+    text:
+      kk: "Біріккен қазақ жасағын Әбілқайыр басқарды."
+      ru: "Объединённое казахское ополчение возглавлял Абулхаир."
+      en: "The united Kazakh militia was led by Abulkhair."
+    evidence:
+      - {role: supports, source: arch_118, contains: {ru: "Во главе всей конфедерации племен стоял Абулхаир", kk: "Ордабасыда Әбілқайыр қазақ жасағының қолбасшысы болып сайланады"}}
+      - {role: supports, source: arch_45, contains: {en: "at the famous council in Ordabasy he was elected commander"}}
+
+  - id: bulanty_written
+    case: bulanty
+    status: refuted
+    entities: [Булантинская битва]
+    text:
+      kk: "Бұланты шайқасы туралы куәгерлердің жазбаша шежірелері сақталған."
+      ru: "О Булантинской битве сохранились письменные хроники очевидцев."
+      en: "Written eyewitness chronicles of the Battle of Bulanty survive."
+    evidence:
+      - {role: contests, source: arch_118, contains: {ru: "письменных свидетельств битвы не обнаружено", kk: "бұл шайқастың жазбаша деректері табылған жоқ", en: "written evidences of battle are not found out"}}
+
+  - id: ordabasy_before
+    case: bulanty
+    status: supported
+    entities: [Ордабасы]
+    text:
+      kk: "Бұланты шайқасының алдында, 1726 жылы күзде, Ордабасыда үш жүздің жиыны өтті."
+      ru: "Перед битвой, осенью 1726 года, в Ордабасы прошёл съезд трёх жузов."
+      en: "Before the battle, in autumn 1726, the three zhuzes met at Ordabasy."
+    evidence:
+      - {role: supports, source: arch_118, contains: {ru: "Осенью 1726 г. состоялся всеказахский съезд в местности Ордабасы", kk: "1726 ж. күзде Үш жүз қазақтары бірігіп", en: "In the autumn of 1726, the All-Kazakh Congress was held in the area of Ordabasy"}}
