@@ -47,7 +47,7 @@
     $("#stats").innerHTML = [[m.stats.sources, "stat_sources"], [m.stats.unesco, "stat_unesco"], [m.stats.places, "stat_places"], [3, "stat_langs"]]
       .map(([n, k]) => `<span><b>${n}</b> ${t(k)}</span>`).join("");
   }
-  const ICONS = { "building-mosque": "🕌", route: "🐫", book: "📜", tent: "⛺" };
+  const ICONS = { "building-mosque": "🕌", route: "🐫", book: "📜", tent: "⛺", bow: "🏹" };
   function renderColls() {
     const m = st.meta; if (!m) return;
     $("#colls").innerHTML = m.collections.map((c) => `

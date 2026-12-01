@@ -8,6 +8,14 @@ collections:
       kk: ["Қожа Ахмет Ясауи кесенесін кім салдырды?", "Ясауи кесенесі неге аяқталмай қалды?", "Арыстанбаб пен Ясауиді байланыстыратын аңыз қандай?"]
       ru: ["По чьему приказу строили мавзолей Ясави?", "Почему мавзолей Ясави не достроили?", "Как легенда связывает Ясави и Арыстанбаба?"]
       en: ["Who ordered the Yasawi mausoleum to be built?", "Why was the Yasawi mausoleum never completed?", "How does legend link Yasawi and Arystan Bab?"]
+  - id: khanate
+    icon: bow
+    title: {kk: "Қазақ хандығы", ru: "Казахское ханство", en: "The Kazakh Khanate"}
+    subtitle: {kk: "Керей мен Жәнібектен Аңырақайға дейін", ru: "От Керея и Жанибека до Аныракая", en: "From Kerei and Janibek to Anyrakai"}
+    questions:
+      kk: ["Қазақ хандығы қай жылы және қай хандардың тұсында құрылды?", "Ордабасы құрылтайының мақсаты мен нәтижесі қандай болды?", "Аңырақай шайқасы қай жерде өтті?"]
+      ru: ["В каком году и при каких ханах образовалось Казахское ханство?", "Какова была цель и итог курултая в Ордабасы?", "Где произошла Аныракайская битва?"]
+      en: ["In what year and under which khans was the Kazakh Khanate founded?", "What was the purpose and outcome of the Ordabasy assembly?", "Where did the Battle of Anyrakai take place?"]
   - id: silk_road
     icon: route
     title: {kk: "Жібек жолы және Отырар", ru: "Шёлковый путь и Отрар", en: "Silk Road and Otrar"}
