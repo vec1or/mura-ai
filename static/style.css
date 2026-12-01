@@ -680,3 +680,12 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12p
 .lib-row:hover { background: var(--gold-bg); box-shadow: inset 3px 0 0 var(--gold); }
 .lib-filters input, .lib-filters select { border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
 .lib-filters input:focus, .lib-filters select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
+
+/* ===== спорные точки — легко, под пергамент: строки указателя вместо коробок, один стиль для всех ===== */
+#disputes .dispute, #disputes .dispute.k-namesake { background: transparent; border: 0; border-bottom: 1px solid rgba(185, 134, 40, .35); border-radius: 0; box-shadow: none; margin: 0; padding: 14px 6px; transition: background .2s, padding .2s; }
+#disputes .dispute:first-child { border-top: 1px solid rgba(185, 134, 40, .35); }
+#disputes .dispute:hover { background: rgba(252, 248, 240, .7); box-shadow: none; }
+#disputes .dispute[open] { background: var(--paper); border-radius: 6px; border: 1px solid var(--line); border-left: 3px solid var(--gold); padding: 14px 16px; margin: 8px 0; box-shadow: 0 6px 18px rgba(14, 34, 33, .06); }
+#disputes .dispute summary::before, #disputes .dispute.k-namesake summary::before { border-color: var(--gold); }
+#disputes .dz-tag, #disputes .k-namesake .dz-tag { background: transparent; color: var(--gold-text); border: 1px solid rgba(133, 96, 15, .45); font-size: .66rem; padding: 1px 7px; }
+#disputes summary { font-weight: 600; font-size: 1.02rem; }
