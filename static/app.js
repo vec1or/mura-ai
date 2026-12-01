@@ -256,11 +256,11 @@
     if (key === eraKey) return;
     eraKey = key;
     if (eraLayer) { map.removeLayer(eraLayer); eraLayer = null; }
-    if (key === null) { $("#eraInfo").textContent = ""; return; }
+    if (key === null) { $("#eraInfo").textContent = ""; lg.finds = 0; lg.area = false; updateEraLabel(); renderLegend(); return; }
     const era = eraData.eras[key];
     eraLayer = L.layerGroup();
     const h = hull(era.points);
-    if (h.length) L.polygon(h, { color: "#C9973B", weight: 2, dashArray: "6 5", fillColor: "#C9973B", fillOpacity: 0.1, interactive: false }).addTo(eraLayer);
+    if (h.length) L.polygon(h, { color: "#B4552F", weight: 1.5, dashArray: "2 6", fillColor: "#B4552F", fillOpacity: 0.07, interactive: false }).addTo(eraLayer);
     const catPrefix = { kk: "", ru: "/ru", en: "/en" }[st.lang];
     era.points.forEach(([lat, lon, titles, per, slug]) => {
       const url = `https://archaeology.kz${catPrefix}/heritages/${slug}`;
@@ -271,6 +271,7 @@
     });
     eraLayer.addTo(map);
     $("#eraInfo").textContent = t("era_area", { n: era.points.length, r: fmtRange(era.range) });
+    lg.finds = era.points.length; lg.area = h.length > 0; updateEraLabel(); renderLegend();
   }
   const borderCache = {};
   const PALETTE = ["#C9973B", "#1F7A73", "#B4552F", "#6B5BA8", "#3F7FB0", "#8A6E3B", "#4E8A3E", "#A0446A"];
@@ -281,6 +282,7 @@
     let y = year === null ? null : BORDER_YEARS.reduce((a, b) => Math.abs(b - year) < Math.abs(a - year) ? b : a);
     if (y !== null && Math.abs(y - year) > 120) y = null;  // для этой эпохи надёжных границ нет
     $("#borderInfo").textContent = year === null ? "" : (y === null ? t("no_borders") : `${t("borders_for")} ${fmtYear(y)}`);
+    lg.borders = y; renderLegend();
     if (y === borderYear) return;
     borderYear = y;
     if (borderLayer) { map.removeLayer(borderLayer); borderLayer = null; }
@@ -321,7 +323,9 @@
   function drawRoute(routes) {
     if (routeLayer) { routeLayer.remove(); routeLayer = null; }
     $$("#routes button").forEach((b) => b.classList.toggle("on", b.dataset.id === routeOn));
-    const r = routes.find((x) => x.id === routeOn); if (!r || !r.stops.length) return;
+    const r = routes.find((x) => x.id === routeOn);
+    lg.route = !!(r && r.stops.length); renderLegend();
+    if (!r || !r.stops.length) return;
     routeLayer = L.layerGroup();
     const pts = r.stops.map((s) => [s.lat, s.lon]);
     L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
@@ -341,12 +345,39 @@
   }
   const fmtYear = (y) => y < 0 ? ({ kk: `б.з.д. ${-y}`, ru: `${-y} до н.э.`, en: `${-y} BCE` })[st.lang] : String(y);
   async function loadPlaces() { st.places = await (await fetch(`/api/places?lang=${st.lang}`)).json(); drawPlaces(); }
+  // ---------------- легенда «Как читать карту»: только то, что сейчас на карте ----------------
+  const lg = { base: 0, unesco: 0, finds: 0, area: false, borders: null, route: false };
+  let legendCtl = null;
+  function renderLegend() {
+    if (!map) return;
+    if (!legendCtl) {
+      legendCtl = L.control({ position: "topright" });
+      legendCtl.onAdd = () => { const d = L.DomUtil.create("div", "map-legend"); L.DomEvent.disableClickPropagation(d); return d; };
+      legendCtl.addTo(map);
+    }
+    const row = (sym, text) => `<div class="lg-row"><span class="lg-sym">${sym}</span><span>${text}</span></div>`;
+    const rows = [];
+    if (lg.base) rows.push(row('<i class="lg-dot teal"></i>', esc(t("lg_base", { n: lg.base }))));
+    if (lg.unesco) rows.push(row('<i class="lg-dot gold"></i>', esc(t("lg_unesco", { n: lg.unesco }))));
+    if (lg.finds) rows.push(row('<i class="lg-dot red"></i>', esc(t("lg_finds", { n: lg.finds }))));
+    if (lg.area) rows.push(row('<i class="lg-area"></i>', esc(t("lg_area"))));
+    if (lg.borders !== null) rows.push(row('<i class="lg-border"></i>', esc(t("lg_borders", { y: fmtYear(lg.borders) }))));
+    if (lg.route) rows.push(row('<i class="lg-route">1</i>', esc(t("lg_route"))));
+    legendCtl.getContainer().innerHTML = `<b>${esc(t("lg_title"))}</b>` + rows.join("");
+  }
+  function updateEraLabel() {
+    const y = +$("#year").value; const all = st.allEras !== false && y >= 2000;
+    const parts = [all ? t("all_eras") : fmtYear(y), t("lbl_base", { n: lg.base + lg.unesco })];
+    if (!all && lg.finds) parts.push(t("lbl_finds", { n: lg.finds }));
+    $("#eraLabel").textContent = parts.join(" · ");
+  }
+
   function drawPlaces() {
     if (!layer) return;
     const y = +$("#year").value; const all = st.allEras !== false && y >= 2000;
     $$("#eras button").forEach((b) => { const e = ERAS[+b.dataset.i]; b.classList.toggle("on", all ? e.y === null : e.y === y); });
     const shown = st.places.filter((p) => all || !p.period || (p.period[0] <= y && p.period[1] >= y));
-    $("#eraLabel").textContent = all ? `${t("all_eras")} · ${shown.length} ${t("sites_shown")}` : `${fmtYear(y)} · ${shown.length} ${t("sites_shown")}`;
+    lg.base = shown.filter((p) => p.tier !== 1).length; lg.unesco = shown.filter((p) => p.tier === 1).length;
     const want = all ? baseModern : baseAncient, other = all ? baseAncient : baseModern;
     if (!map.hasLayer(want)) { map.removeLayer(other); want.addTo(map); want.bringToBack(); }
     $("#map").classList.toggle("ancient", !all);
@@ -356,8 +387,10 @@
     layer.clearLayers();
     shown.forEach((p) => {
       const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });
-      m.bindTooltip(esc(p.title)); m.on("click", () => showPlace(p)); m.addTo(layer);
+      m.bindTooltip(`<b>${esc(p.title)}</b>${p.period_text ? `<br><small>${esc(p.period_text)}</small>` : ""}<br><small>${esc(t("tip_click"))}</small>`);
+      m.on("click", () => showPlace(p)); m.addTo(layer);
     });
+    updateEraLabel(); renderLegend();
   }
   function showPlace(p) {
     chosen = p.id;

@@ -228,3 +228,17 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .route-num span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #B4552F; color: #fff; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 .route-dz { margin-top: 6px; color: #8a5a12; font-size: .8rem; }
 .route-src { margin-top: 6px; font-size: .78rem; color: #666; }
+
+/* легенда карты */
+.map-legend { background: rgba(255,255,255,.94); border-radius: 10px; padding: 8px 10px; box-shadow: 0 1px 6px rgba(0,0,0,.18); font-size: .76rem; line-height: 1.35; max-width: 290px; color: #2b2b2b; }
+.map-legend b { display: block; margin-bottom: 4px; font-size: .8rem; }
+.lg-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 3px; }
+.lg-sym { flex: 0 0 18px; display: flex; justify-content: center; padding-top: 2px; }
+.lg-dot { display: inline-block; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.lg-dot.teal { width: 12px; height: 12px; background: #1F7A73; }
+.lg-dot.gold { width: 16px; height: 16px; background: #C9973B; }
+.lg-dot.red { width: 7px; height: 7px; background: #B4552F; border: none; box-shadow: none; margin-top: 3px; }
+.lg-area { display: inline-block; width: 16px; height: 11px; border: 1.5px dotted #B4552F; background: rgba(180,85,47,.08); }
+.lg-border { display: inline-block; width: 16px; height: 11px; border: 1.5px dashed #6b5bb5; background: rgba(107,91,181,.15); }
+.lg-route { display: inline-flex; width: 15px; height: 15px; border-radius: 50%; background: #B4552F; color: #fff; font-style: normal; font-size: .62rem; font-weight: 700; align-items: center; justify-content: center; }
+@media (max-width: 700px) { .map-legend { max-width: 210px; font-size: .7rem; } }
