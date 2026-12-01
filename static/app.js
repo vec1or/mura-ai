@@ -358,7 +358,6 @@
     right.innerHTML = videoBlock(a.video) + `<div class="evh">${esc(t("evidence"))}</div>` + a.evidence.map((c) => card(c)).join("");
     bindCards(right);
     markTerms(ans); $$(".ev > blockquote", right).forEach(markTerms);
-    addPins(ans, a, $(".qbubble", turn).lastChild.textContent, mode);
     $$(".cite", ans).forEach((b) => b.onclick = () => {
       const el = $(`.ev[data-n="${b.dataset.n}"]`, right); if (!el) return;
       el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash", "open"); setTimeout(() => el.classList.remove("flash"), 1600);
@@ -794,120 +793,6 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTerm(true); });
   addEventListener("scroll", () => { if (!tip.classList.contains("hidden") && tipFor && !tip.matches(":hover")) hideTerm(true); }, { passive: true });
 
-  // ---------------- портфель исследования: отмеченные тезисы → конспект со списком литературы ----------------
-  const PF_KEY = "mura_portfolio";
-  const pfLoad = () => { try { return JSON.parse(localStorage.getItem(PF_KEY)) || []; } catch { return []; } };
-  const pfSave = (items) => { localStorage.setItem(PF_KEY, JSON.stringify(items)); pfBadge(); };
-  const pfId = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return "p" + (h >>> 0).toString(36); };
-  function pfBadge() {
-    const n = pfLoad().length, b = $("#pfOpen"); if (!b) return;
-    b.querySelector("b").textContent = n; b.classList.toggle("has", n > 0);
-  }
-  // звёздочка у каждого утверждения со сноской: в портфель попадает только то, что подкреплено цитатой
-  function addPins(ansEl, a, q, mode) {
-    const saved = new Set(pfLoad().map((x) => x.id));
-    const cleanT = a.segments.map((x) => x.text.replace(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND|SUMMARY)\]/g, "").replace(/\*\*/g, ""));
-    const starts = []; let full = "";
-    cleanT.forEach((x) => { starts.push(full.length); full += x; });
-    const sentenceOf = (k) => {
-      const s0 = starts[k], s1 = s0 + cleanT[k].length;
-      const lead = cleanT[k].length - cleanT[k].trimStart().length;
-      const before = full.slice(0, s0 + lead);
-      const from = Math.max(...[".", "!", "?", "…", "\n"].map((c) => before.lastIndexOf(c))) + 1;
-      const m = /[.!?…](?=\s|$)|\n/.exec(full.slice(Math.max(s0 + lead, s1 - 2)));
-      return [from, m ? Math.max(s0 + lead, s1 - 2) + m.index + 1 : full.length];
-    };
-    a.segments.forEach((s, i) => {
-      // кусок ответа бывает серединой предложения — в портфель идёт предложение целиком,
-      // с источниками всех его кусков; любой кусок того же предложения даёт ту же запись
-      const [from, to] = sentenceOf(i);
-      const text = full.slice(from, to).replace(/\s+/g, " ").trim();
-      const cites = [...new Set(a.segments.flatMap((x, k) => (starts[k] < to && starts[k] + cleanT[k].length > from ? x.cites : [])))];
-      if (!s.cites.length || !text || /\[SUMMARY\]/.test(s.text)) return;
-      const seg = $$(".seg", ansEl)[i]; if (!seg) return;
-      let last = seg; while (last.nextElementSibling && last.nextElementSibling.classList.contains("cite")) last = last.nextElementSibling;
-      const id = pfId(a.lang + "|" + text);
-      const b = document.createElement("button");
-      b.className = "pin" + (saved.has(id) ? " on" : ""); b.type = "button"; b.dataset.id = id;
-      b.textContent = saved.has(id) ? "★" : "☆"; b.title = t(saved.has(id) ? "pf_remove" : "pf_add");
-      b.onclick = () => {
-        let items = pfLoad();
-        if (items.some((x) => x.id === id)) items = items.filter((x) => x.id !== id);
-        else {
-          const srcs = cites.map((n) => a.evidence.find((c) => c.n === n)).filter(Boolean).map((c) => ({
-            title: c.title, author: c.author, url: c.url, tier: c.tier, lang: c.lang, quote: (c.quotes && c.quotes[0]) || "" }));
-          items.push({ id, text, verdict: (s.text.match(/\[(SUPPORTED|CONTRADICTED|LEGEND|NOT_FOUND)\]/) || [])[1] || null,
-            q, lang: a.lang || st.lang, mode, at: Date.now(), sources: srcs });
-        }
-        pfSave(items); syncPins();  // все звёздочки того же предложения — разом
-      };
-      last.after(b);
-    });
-  }
-  // библиографическая запись из метаданных источника — без выдуманных годов и издательств
-  const pfAuthor = (a, lg) => { const parts = a.split(" / "); return lg === "en" && parts[1] ? parts[1] : parts[0]; };
-  const pfDate = (d, lg) => d.toLocaleDateString(lg === "en" ? "en-GB" : lg === "kk" ? "kk-KZ" : "ru-RU", lg === "en" ? { day: "numeric", month: "long", year: "numeric" } : undefined);
-  function pfRef(src, style, lg, today) {
-    const au = pfAuthor(src.author, lg);
-    if (style === "apa") return `${au}. (n.d.). *${src.title}*. Retrieved ${today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}, from ${src.url}`;
-    return `${au}. ${src.title} [${t("pf_eres")}]. — URL: ${src.url} (${t("pf_access")}: ${today.toLocaleDateString("ru-RU")}).`;
-  }
-  function pfMarkdown(style) {
-    const items = pfLoad(), today = new Date(), lg = st.lang;
-    const refs = []; const num = (src) => { let k = refs.findIndex((r) => r.url === src.url && r.title === src.title); if (k < 0) { refs.push(src); k = refs.length - 1; } return k + 1; };
-    const lines = [`# ${t("pf_doc_title")}`, "", `_${t("pf_collected")}: ${pfDate(today, lg)} · Mura AI_`, "", `## ${t("pf_theses")}`, ""];
-    items.forEach((it, i) => {
-      const ns = it.sources.map(num);
-      const v = it.verdict ? `**${t("v_" + it.verdict)}** ` : "";
-      lines.push(`${i + 1}. ${v}${it.text} ${ns.map((n) => `[${n}]`).join("")}`);
-      it.sources.filter((s) => s.quote).slice(0, 1).forEach((s) => lines.push(`   > «${s.quote}» — ${s.title}`));
-      lines.push(`   <sub>${t("pf_from_q")}: ${it.q}</sub>`, "");
-    });
-    lines.push(`## ${t(style === "apa" ? "pf_refs_apa" : "pf_refs_gost")}`, "");
-    refs.forEach((r, i) => lines.push(`${i + 1}. ${pfRef(r, style, lg, today)}`));
-    lines.push("", `_${t("pf_note")}_`);
-    return lines.join("\n");
-  }
-  function pfOpen() {
-    let style = localStorage.getItem("mura_pf_style") || (st.lang === "en" ? "apa" : "gost");
-    const ov = document.createElement("div"); ov.className = "pf-overlay";
-    const draw = () => {
-      const list = pfLoad();
-      ov.innerHTML = `<div class="pf" role="dialog" aria-modal="true"><div class="pf-head"><h2>📁 ${esc(t("pf_title"))}</h2><button class="pf-x" aria-label="close">✕</button></div>
-        ${list.length ? `<p class="hint">${esc(t("pf_hint"))}</p><ol class="pf-list">${list.map((it) => `<li><div>${it.verdict ? `<span class="verdict v-${it.verdict}">${esc(t("v_" + it.verdict))}</span> ` : ""}${esc(it.text)}</div>
-          <small>${it.sources.map((s) => esc(s.title)).join(" · ")}</small><button class="pf-del" data-id="${it.id}" aria-label="remove">✕</button></li>`).join("")}</ol>
-          <div class="pf-acts"><label>${esc(t("pf_style"))} <select id="pfStyle"><option value="gost"${style === "gost" ? " selected" : ""}>ГОСТ Р 7.0.100</option><option value="apa"${style === "apa" ? " selected" : ""}>APA 7</option></select></label>
-          <button class="btn" id="pfMd">⬇ ${esc(t("pf_md"))}</button><button class="btn ghost" id="pfCopy">📋 ${esc(t("pf_copy"))}</button><button class="btn ghost" id="pfClear">${esc(t("pf_clear"))}</button></div>
-          <pre class="pf-prev" id="pfPrev"></pre>`
-        : `<p class="pf-empty">☆ ${esc(t("pf_empty"))}</p>`}</div>`;
-      $(".pf-x", ov).onclick = close;
-      $$(".pf-del", ov).forEach((b) => b.onclick = () => { pfSave(pfLoad().filter((x) => x.id !== b.dataset.id)); syncPins(); draw(); });
-      if (!list.length) return;
-      const prev = () => { $("#pfPrev", ov).textContent = pfMarkdown(style); };
-      prev();
-      $("#pfStyle", ov).onchange = (e) => { style = e.target.value; localStorage.setItem("mura_pf_style", style); prev(); };
-      $("#pfMd", ov).onclick = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([pfMarkdown(style)], { type: "text/markdown;charset=utf-8" }));
-        a.download = `mura-ai-portfolio-${new Date().toISOString().slice(0, 10)}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      };
-      $("#pfCopy", ov).onclick = async (e) => {
-        try { await navigator.clipboard.writeText(pfMarkdown(style)); e.target.textContent = "✓ " + t("share_copied"); } catch { e.target.textContent = "✗"; }
-      };
-      $("#pfClear", ov).onclick = () => { if (confirm(t("pf_clear_q"))) { pfSave([]); syncPins(); draw(); } };
-    };
-    const close = () => { ov.remove(); document.removeEventListener("keydown", esc_); };
-    const esc_ = (e) => { if (e.key === "Escape") close(); };
-    ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
-    document.addEventListener("keydown", esc_);
-    document.body.appendChild(ov); draw();
-  }
-  // после удаления в окне — звёздочки в уже показанных ответах тоже гаснут
-  function syncPins() {
-    const saved = new Set(pfLoad().map((x) => x.id));
-    $$(".pin").forEach((b) => { const on = saved.has(b.dataset.id); b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; b.title = t(on ? "pf_remove" : "pf_add"); });
-  }
-
   // ---------------- выбор режима игры: квест или «Миф или факт?» ----------------
   function setPlay(m) {
     localStorage.setItem("mura_play", m);
@@ -990,5 +875,4 @@
   }
 
   applyLang(); route(); loadMeta(); waitReady(); loadTerms();
-  $("#pfOpen").onclick = pfOpen; pfBadge();
 })();
