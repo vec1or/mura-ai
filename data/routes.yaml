@@ -1,0 +1,21 @@
+# Маршруты событий на карте. Координаты и названия берутся из карточек источников (meta.lat/lon),
+# подписи — только пересказ этих источников; спорные даты показываются через data/disputes.yaml.
+routes:
+  - id: dzungar_1726_1730
+    title:
+      ru: "1726–1730: от курултая в Ордабасы до Аныракая"
+      kk: "1726–1730: Ордабасы құрылтайынан Аңырақайға дейін"
+      en: "1726–1730: from the Ordabasy assembly to Anyrakai"
+    stops:
+      - source: arch_454
+        date: {ru: "осень 1726", kk: "1726 ж. күзі", en: "autumn 1726"}
+        what: {ru: "Общеказахский съезд: объединение трёх жузов против джунгар", kk: "Үш жүздің жоңғарларға қарсы бірігуі — жалпықазақ жиыны", en: "All-Kazakh assembly: the three zhuzes unite against the Dzungars"}
+        disputes: []
+      - source: arch_118
+        date: {ru: "1727 или 1728", kk: "1727 не 1728", en: "1727 or 1728"}
+        what: {ru: "Булантинская битва — победа ополчения трёх жузов", kk: "Бұланты шайқасы — үш жүз жасағының жеңісі", en: "Battle of Bulanty — victory of the three zhuzes' militia"}
+        disputes: [bulanty]
+      - source: arch_48
+        date: {ru: "декабрь 1729 – январь 1730", kk: "1729 ж. желтоқсан – 1730 ж. қаңтар", en: "December 1729 – January 1730"}
+        what: {ru: "Аныракайская битва — крупнейшая победа в казахско-джунгарских войнах", kk: "Аңырақай шайқасы — қазақ-жоңғар соғыстарындағы ең ірі жеңіс", en: "Battle of Anyrakai — the largest victory of the Kazakh-Dzungar wars"}
+        disputes: [anyrakai, anyrakai_commander]

@@ -13,7 +13,7 @@
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes();
-    if (map) { eraKey = undefined; loadPlaces(); }
+    if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); }
     if (st.game) loadGame();
     if (st.quest) loadQuest();
   }
@@ -308,7 +308,31 @@
     baseModern.addTo(map);
     layer = L.layerGroup().addTo(map);
     $("#year").oninput = drawPlaces;
-    loadPlaces(); loadGame(); loadQuest();
+    loadPlaces(); loadGame(); loadQuest(); loadRoutes();
+  }
+  // ---------------- маршрут событий (Ордабасы → Буланты → Аныракай) ----------------
+  let routeLayer = null, routeOn = null;
+  async function loadRoutes() {
+    const routes = await (await fetch(`/api/routes?lang=${st.lang}`)).json();
+    $("#routes").innerHTML = routes.map((r) => `<button class="route-btn${routeOn === r.id ? " on" : ""}" data-id="${esc(r.id)}">🧭 ${esc(r.title)}</button>`).join("");
+    $$("#routes button").forEach((b) => b.onclick = () => { routeOn = routeOn === b.dataset.id ? null : b.dataset.id; drawRoute(routes); });
+    if (routeOn) drawRoute(routes);
+  }
+  function drawRoute(routes) {
+    if (routeLayer) { routeLayer.remove(); routeLayer = null; }
+    $$("#routes button").forEach((b) => b.classList.toggle("on", b.dataset.id === routeOn));
+    const r = routes.find((x) => x.id === routeOn); if (!r || !r.stops.length) return;
+    routeLayer = L.layerGroup();
+    const pts = r.stops.map((s) => [s.lat, s.lon]);
+    L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
+    r.stops.forEach((s) => {
+      const icon = L.divIcon({ className: "route-num", html: `<span>${s.n}</span>`, iconSize: [26, 26] });
+      const dz = s.disputes.length ? `<div class="route-dz">⚖ ${s.disputes.map(esc).join("<br>⚖ ")}</div>` : "";
+      L.marker([s.lat, s.lon], { icon }).bindPopup(`<b>${s.n}. ${esc(s.date)}</b><br>${esc(s.what)}${dz}
+        <div class="route-src">${esc(s.title)} · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>`).addTo(routeLayer);
+    });
+    routeLayer.addTo(map);
+    map.fitBounds(L.latLngBounds(pts).pad(0.3));
   }
   function renderEras() {
     $("#eras").innerHTML = ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");

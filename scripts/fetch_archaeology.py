@@ -32,6 +32,9 @@ LANG_PREFIX = {"ru": "/ru", "en": "/en", "kk": ""}
 REGION_CAP = 10
 # приоритетные коллекции финала: Туркестан/Отрар, Сырдарья (Коркыт ата, Сыганак), Жетысу/Тараз (Шёлковый путь)
 PRIORITY_CAPS = {"Түркістан облысы": 30, "Кызылординская область": 20, "Жамбылская область": 20, "Алматинская область": 12}
+# ключевые события, о которых спрашивают на демо, — всегда в базе, вне лимитов по областям
+# (48 — Аныракайская битва: место и датировка «декабрь 1729 – январь 1730»)
+MUST = ["48"]
 UA = "MuraAI-student-project/0.1 (educational, non-commercial; polite crawler 1 req/s)"
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -155,6 +158,8 @@ def cmd_select(top: int, min_chars: int):
         chosen.append((hid, d))
         if len(chosen) >= top:
             break
+    # обязательные — в конце списка, чтобы номера ref остальных источников не сдвигались
+    chosen += [(hid, det[hid]) for hid in MUST if hid in det and hid not in {h for h, _ in chosen} and hid not in known]
     registry = []
     for hid, d in chosen:
         sid = f"arch_{hid}"

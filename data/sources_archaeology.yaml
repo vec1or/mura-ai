@@ -4796,3 +4796,35 @@ sources:
     lat: 53.1989283065938
     lon: 67.6569659393726
     image: https://archaeology.kz/static/heritages/db8e1af0cb3aca1ae2d0018624204529/27391c2a73ebe81c2902131ff0a10bd9.jpg
+- id: arch_48
+  ref: 250
+  topics:
+  - Алматинская область
+  author: Archaeology.kz
+  title:
+    ru: Аныракайская битва, исторический ландшафт
+    kk: Аңырақай шайқасы, тарихи ландшафт
+    en: The Battle of Anyrakai, historical landscape
+  url:
+    ru: https://archaeology.kz/ru/heritages/48-anyraqai-shaiqasy-tarihi-landshaft
+    kk: https://archaeology.kz/heritages/48-anyraqai-shaiqasy-tarihi-landshaft
+    en: https://archaeology.kz/en/heritages/48-anyraqai-shaiqasy-tarihi-landshaft
+  license: 'Институт археологии им. А.Х. Маргулана, Archaeology.kz; изд.: Cакральная
+    география Казахстана: Реестр объектов природы, археологии, этнографии и культовой
+    архитектуры / Под общей редакцией академика НАН РК Байтанаева Б.А. '
+  default_type: fact
+  legend_markers:
+  - легенд
+  - предани
+  - аңыз
+  - әпсана
+  - legend
+  meta:
+    location: Алматинская область, Карасайский район
+    period: 1729 – 1730
+    category: ''
+    type: ''
+    kind: ''
+    lat: 43.38402761654046
+    lon: 76.56921384496361
+    image: https://archaeology.kz/static/heritages/642e92efb79421734881b53e1e1b18b6/d9a0ab0183e5e325fca914b402d238c0.jpg

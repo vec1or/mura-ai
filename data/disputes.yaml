@@ -30,9 +30,9 @@ items:
       kk: "Аңырақай шайқасы: 1729 бе, 1730 бе?"
       en: "Battle of Anyrakai: 1729 or 1730?"
     note:
-      ru: "Статьи каталога Института археологии называют разные годы сражения."
-      kk: "Археология институты каталогының мақалалары шайқастың әртүрлі жылын атайды."
-      en: "Articles in the Institute of Archaeology catalogue give different years for the battle."
+      ru: "Статьи каталога Института археологии называют разные годы сражения. Статья о самом месте битвы датирует его декабрём 1729 – январём 1730 года, то есть сражение пришлось на оба года."
+      kk: "Археология институты каталогының мақалалары шайқастың әртүрлі жылын атайды. Шайқас орны туралы мақала оны 1729 жылғы желтоқсан – 1730 жылғы қаңтармен мерзімдейді, яғни шайқас екі жылға да тиесілі."
+      en: "Articles in the Institute of Archaeology catalogue give different years for the battle. The article on the battle site itself dates it to December 1729 – January 1730, so the battle spans both years."
     versions:
       - label: {ru: "1729 год", kk: "1729 жыл", en: "1729"}
         evidence: {source: arch_63, contains: {ru: "Аныракайской битве в 1729", kk: "1729 ж.", en: "Battle of Anyrakai in 1729"}}
@@ -40,6 +40,25 @@ items:
         evidence: {source: arch_45, contains: {ru: "в 1730 г. при Аныракае", kk: "Білеуті өзендерінің аралығында, 1730 ж.", en: "in 1730 under Anyrakai"}}
       - label: {ru: "1729–1730 (казахская версия статьи об Ордабасы)", kk: "1729–1730 (Ордабасы туралы мақаланың қазақша нұсқасы)", en: "1729–1730 (Kazakh version of the Ordabasy article)"}
         evidence: {source: arch_454, contains: {kk: "Ордабасыда басталған қазақтың үш жүзінің"}}
+      - label: {ru: "Декабрь 1729 – январь 1730 (статья о месте битвы)", kk: "1729 ж. желтоқсан – 1730 ж. қаңтар (шайқас орны туралы мақала)", en: "December 1729 – January 1730 (article on the battle site)"}
+        evidence: {source: arch_48, contains: {ru: "Аныракайская битва (декабрь 1729 – январь 1730)", kk: "Аңырақай шайқасы (1729 ж. желтоқсан", en: "The Battle of Anyrakai (December 1729 - January 1730)"}}
+
+  - id: anyrakai_commander
+    kind: date
+    triggers: [[аныракай, аңырақай, anyrakai, anyrakay]]
+    title:
+      ru: "Кто командовал казахским войском при Аныракае?"
+      kk: "Аңырақайда қазақ қолын кім басқарды?"
+      en: "Who commanded the Kazakh army at Anyrakai?"
+    note:
+      ru: "Две статьи одного каталога называют разных военачальников: хана Абулхаира и Богенбай батыра. Возможно, речь о разных ролях — но источники этого не уточняют."
+      kk: "Бір каталогтың екі мақаласы әртүрлі қолбасшыны атайды: Әбілқайыр хан мен Бөгенбай батыр. Мүмкін, әңгіме әртүрлі рөлдер туралы — бірақ дереккөздер мұны нақтыламайды."
+      en: "Two articles in the same catalogue name different commanders: Abulkhair Khan and Bogenbai Batyr. They may describe different roles, but the sources do not say so."
+    versions:
+      - label: {ru: "Абулхаир — хан Младшего жуза", kk: "Әбілқайыр — Кіші жүз ханы", en: "Abulkhair, khan of the Junior Zhuz"}
+        evidence: {source: arch_63, contains: {ru: "под руководством хана Младшего жуза Абулхаира", kk: "Кіші Жүз ханы Әбілқайыр хан басқарған", en: "under the leadership of Khan of the Junior Zhuz Abulkhair"}}
+      - label: {ru: "Богенбай батыр — главнокомандующий войска трёх жузов", kk: "Бөгенбай батыр — Үш жүздің бас қолбасшысы", en: "Bogenbai Batyr, commander-in-chief of the three zhuzes"}
+        evidence: {source: arch_48, contains: {ru: "Главнокомандующим объединенного войска трех жузов был Богенбай батыр", kk: "Сол кездегі Үш жүздің бас қолбасшысы Қанжығалы Бөгенбай", en: "The commander-in-chief of the united army of three zhuzes was Bogenbai Batyr"}}
 
   - id: khanate_founding
     kind: date

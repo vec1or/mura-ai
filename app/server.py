@@ -299,6 +299,27 @@ def api_disputes(lang: str = "ru"):
     return [dispute_json(d, lang) for d in disputes()]
 
 
+# ---------------- маршруты событий на карте ----------------
+@app.get("/api/routes")
+def api_routes(lang: str = "ru"):
+    """Цепочки событий: координаты и названия — из карточек источников, спорные даты — из disputes.yaml."""
+    lang = lang if lang in config.LANGS else "ru"
+    by_id = {d["id"]: d for d in disputes()}
+    out = []
+    for r in _yaml("routes.yaml")["routes"]:
+        stops = []
+        for n, st in enumerate(r["stops"], 1):
+            s = sources().get(st["source"])
+            meta = (s.meta or {}) if s else {}
+            if not s or meta.get("lat") in (None, "") or meta.get("lon") in (None, ""):
+                continue  # без источника с координатами точку не рисуем
+            stops.append({"n": n, "lat": float(meta["lat"]), "lon": float(meta["lon"]), "source_id": s.id,
+                          "title": s.title_for(lang), "url": s.url_for(lang), "date": st["date"][lang], "what": st["what"][lang],
+                          "disputes": [by_id[d]["title"][lang] for d in st["disputes"] if d in by_id]})
+        out.append({"id": r["id"], "title": r["title"][lang], "stops": stops})
+    return out
+
+
 # ---------------- соревнование: таблица лидеров ----------------
 GAMES = {"myth", "quest"}
 

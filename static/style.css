@@ -220,3 +220,11 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .game .lbt th, .game .lbt td { border-bottom-color: rgba(255,255,255,.15); }
 .game .lbt tr.me td { background: #C9973B; color: #1b1b1b; }
 .game .lb-done { color: #F1D493; }
+
+/* маршрут событий */
+.routes { margin-top: 8px; }
+.route-btn { border: 1px solid #B4552F; color: #B4552F; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+.route-btn.on { background: #B4552F; color: #fff; }
+.route-num span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #B4552F; color: #fff; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.route-dz { margin-top: 6px; color: #8a5a12; font-size: .8rem; }
+.route-src { margin-top: 6px; font-size: .78rem; color: #666; }

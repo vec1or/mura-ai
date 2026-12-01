@@ -180,7 +180,7 @@ def test_disputes_match_question_and_api():
 
 def test_disputes_api_returns_evidence(client):
     items = client.get("/api/disputes?lang=kk").json()
-    assert {d["id"] for d in items} >= {"bulanty", "anyrakai", "khanate_founding", "abulkhair"}
+    assert {d["id"] for d in items} >= {"bulanty", "anyrakai", "anyrakai_commander", "khanate_founding", "abulkhair"}
     for d in items:
         assert d["title"] and all(v["evidence"] and v["evidence"]["quotes"] for v in d["versions"]), d["id"]
 
@@ -196,3 +196,11 @@ def test_score_api_validates_against_real_game(client, tmp_path, monkeypatch):
     assert client.post("/api/score", json={"game": "quest", "name": "x", "score": n + 1, "total": n, "seconds": 1}).status_code == 422
     assert client.post("/api/score", json={"game": "chess", "name": "x", "score": 1, "total": n, "seconds": 1}).status_code == 422
     assert client.get("/api/leaderboard?game=quest").json()[0]["score"] == n
+
+
+def test_routes_use_source_coordinates_and_disputes(client):
+    routes = client.get("/api/routes?lang=kk").json()
+    r = next(x for x in routes if x["id"] == "dzungar_1726_1730")
+    assert [s["source_id"] for s in r["stops"]] == ["arch_454", "arch_118", "arch_48"]
+    assert all(-90 < s["lat"] < 90 and s["url"].startswith("https://") for s in r["stops"])
+    assert r["stops"][1]["disputes"] and r["stops"][2]["disputes"]  # Буланты и Аныракай — спорные даты/командование
