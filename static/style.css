@@ -691,3 +691,44 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12p
 #disputes summary { font-weight: 600; font-size: 1.02rem; }
 /* в списке на главной метки не нужны: раздел уже называется «Спорные точки», тип ясен из вопроса */
 #disputes summary .dz-tag { display: none; }
+
+/* ===== страница карты: оформление атласа ===== */
+/* рамка атласа: пергаментная окантовка, золотая нить, тень */
+#map { border: 0; box-shadow: 0 0 0 1px rgba(185, 134, 40, .55), 0 0 0 6px var(--paper), 0 0 0 7px rgba(185, 134, 40, .35), 0 16px 34px rgba(14, 34, 33, .14); }
+.explore-grid { position: relative; gap: 26px; padding: 7px; }
+/* роза ветров в левом нижнем углу карты (буква севера — по языку) */
+.explore-grid::before { content: ""; position: absolute; left: 22px; top: calc(7px + 520px - 112px); width: 96px; height: 96px; z-index: 450;
+  background: url("/static/compass.svg") center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(14, 34, 33, .25)); }
+.explore-grid::after { content: "С"; position: absolute; left: 22px; width: 96px; top: calc(7px + 520px - 112px - 6px); text-align: center; z-index: 451;
+  font-family: var(--serif); font-weight: 700; font-size: .78rem; color: var(--gold-text); pointer-events: none; }
+html[lang="en"] .explore-grid::after { content: "N"; }
+@media (max-width: 900px) { .explore-grid::before, .explore-grid::after { display: none; } }
+
+/* кнопки масштаба — тёмные с золотом */
+.leaflet-control-zoom { border: 0 !important; box-shadow: 0 4px 12px rgba(14, 34, 33, .25) !important; border-radius: 8px !important; overflow: hidden; }
+.leaflet-control-zoom a { background: var(--night) !important; color: var(--gold-lt) !important; border-bottom-color: rgba(226, 184, 92, .25) !important; font-weight: 400; }
+.leaflet-control-zoom a:hover { background: #1C3B39 !important; }
+/* легенда и всплывающие окна — пергамент с золотой полосой */
+.map-legend { background: rgba(252, 248, 240, .96); border-top: 3px solid var(--gold); border-radius: 8px; box-shadow: 0 6px 18px rgba(14, 34, 33, .18); color: var(--ink); }
+.lg-head { font-family: var(--serif); }
+.leaflet-popup-content-wrapper { background: var(--paper); border-radius: 8px; border-top: 3px solid var(--gold); box-shadow: 0 10px 26px rgba(14, 34, 33, .22); color: var(--ink); }
+.leaflet-popup-content b:first-child { font-family: var(--serif); font-size: 1.02em; }
+.leaflet-popup-tip { background: var(--paper); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-control-attribution { background: rgba(252, 248, 240, .85) !important; border-radius: 6px 0 0 0; }
+
+/* панель памятника: пустое состояние — метка и розетка, карточка — с золотой полосой */
+#placePanel .place { border-top: 3px solid var(--gold); }
+#placePanel .empty { position: relative; padding: 54px 24px 46px; background: url("/static/rosette-faint.svg") center / 210px no-repeat; color: var(--ink2); font-family: var(--serif); font-size: 1.05rem; }
+#placePanel .empty::before { content: ""; display: block; width: 34px; height: 34px; margin: 0 auto 12px; background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-6-6-10.6a6 6 0 0 1 12 0C18 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='10.2' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-6-6-10.6a6 6 0 0 1 12 0C18 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='10.2' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.place h3 { font-size: 1.35rem; }
+.place img { border-bottom: 3px solid var(--gold); }
+/* подписи шкалы эпох: заголовок эпохи — засечный, с золотым ромбом */
+.slider .lbl b::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); margin: 0 8px 2px 0; vertical-align: middle; }
+/* мягкий бордюр: волна-лоза с лёгкими завитками вместо плотного ряда рогов */
+footer::before { height: 24px; top: 8px; background: url("/static/band-soft.svg") left center / 160px 24px repeat-x; opacity: .5; }
+footer::after { top: 40px; background: linear-gradient(90deg, transparent, rgba(226, 184, 92, .28) 20%, rgba(226, 184, 92, .28) 80%, transparent); }
+footer { padding-top: 58px; }
+header::after { height: 12px; background: url("/static/band-soft.svg") left center / 80px 12px repeat-x; opacity: .3; }

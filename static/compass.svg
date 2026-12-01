@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round">
+  <!-- Роза ветров для карты Mura AI: восемь лучей, север (С) золотом, кольцо с делениями, ромб в центре. -->
+  <circle cx="48" cy="48" r="30" fill="rgba(252,248,240,.78)" stroke="#B98628" stroke-width="1.2"/>
+  <circle cx="48" cy="48" r="26" fill="none" stroke="#B98628" stroke-width=".8" stroke-dasharray="1.2 3.2"/>
+  <!-- диагональные лучи -->
+  <path d="M48 48 L66 30 L52 44 Z M48 48 L66 66 L52 52 Z M48 48 L30 66 L44 52 Z M48 48 L30 30 L44 44 Z" fill="#3F5654" opacity=".55"/>
+  <!-- основные лучи: север золотой, остальные тёмные -->
+  <path d="M48 8 L53 43 L48 48 L43 43 Z" fill="#B98628"/>
+  <path d="M48 88 L53 53 L48 48 L43 53 Z" fill="#0F2524"/>
+  <path d="M88 48 L53 53 L48 48 L53 43 Z" fill="#0F2524"/>
+  <path d="M8 48 L43 43 L48 48 L43 53 Z" fill="#0F2524"/>
+  <path d="M48 8 L48 48 L43 43 Z M48 88 L48 48 L53 53 Z M88 48 L48 48 L53 53 Z M8 48 L48 48 L43 43 Z" fill="#fff" opacity=".18"/>
+  <path d="M48 43 L53 48 L48 53 L43 48 Z" fill="#FCF8F0" stroke="#B98628" stroke-width="1"/>
+</svg>
