@@ -294,10 +294,14 @@ def dispute_json(d: dict, lang: str) -> dict:
             "versions": [{"label": v["label"][lang], "evidence": evidence_card(v["evidence"], lang)} for v in d["versions"]]}
 
 
+DISPUTES_N = 5  # на главной за раз; при каждом заходе / «Показать другие» — сначала невиденные
+
+
 @app.get("/api/disputes")
-def api_disputes(lang: str = "ru"):
+def api_disputes(lang: str = "ru", exclude: str = "", ids: str = "", n: int = 0):
     lang = lang if lang in config.LANGS else "ru"
-    return [dispute_json(d, lang) for d in disputes()]
+    items = disputes() if n <= 0 and not exclude and not ids else pick(disputes(), n or DISPUTES_N, exclude, ids)
+    return [dispute_json(d, lang) for d in items]
 
 
 # ---------------- маршруты событий на карте ----------------

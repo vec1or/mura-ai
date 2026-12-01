@@ -69,11 +69,18 @@
     return `<details class="dispute k-${esc(d.kind)}"${open ? " open" : ""}><summary><span class="dz-tag">${esc(t(d.kind === "namesake" ? "dz_namesake" : "dz_date"))}</span> ${esc(d.title)}</summary>
       <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div></details>`;
   }
-  async function loadDisputes() {
+  let dzShown = null;
+  async function loadDisputes(next) {
     const box = $("#disputes"); if (!box) return;
     try {
-      const items = await (await fetch(`/api/disputes?lang=${st.lang}`)).json();
-      box.innerHTML = items.map((d) => disputeBlock(d, false)).join("");
+      // смена языка — те же споры; «Показать другие» и новый заход — сначала невиденные
+      const q = !next && dzShown ? `ids=${dzShown.join(",")}` : `exclude=${getSeen("disputes").join(",")}&n=5`;
+      const items = await (await fetch(`/api/disputes?lang=${st.lang}&${q}`)).json();
+      dzShown = items.map((d) => d.id);
+      markSeen("disputes", dzShown);
+      box.innerHTML = items.map((d) => disputeBlock(d, false)).join("") +
+        `<button class="btn ghost dz-more" id="dzMore">⟳ ${esc(t("dz_more"))}</button>`;
+      $("#dzMore").onclick = () => loadDisputes(true);
     } catch { box.innerHTML = ""; }
   }
 
@@ -378,7 +385,16 @@
     if (lg.area) rows.push(row('<i class="lg-area"></i>', esc(t("lg_area"))));
     if (lg.borders !== null) rows.push(row('<i class="lg-border"></i>', esc(t("lg_borders", { y: fmtYear(lg.borders) }))));
     if (lg.route) rows.push(row('<i class="lg-route">1</i>', esc(t("lg_route"))));
-    legendCtl.getContainer().innerHTML = `<b>${esc(t("lg_title"))}</b>` + rows.join("");
+    // легенду можно свернуть: клик по заголовку; выбор запоминается
+    const closed = localStorage.getItem("mura_legend") === "closed";
+    const box = legendCtl.getContainer();
+    box.classList.toggle("closed", closed);
+    box.innerHTML = `<button class="lg-head" aria-expanded="${!closed}">${esc(t("lg_title"))} <span>${closed ? "▸" : "▾"}</span></button>
+      <div class="lg-body">${rows.join("")}</div>`;
+    $(".lg-head", box).onclick = () => {
+      localStorage.setItem("mura_legend", box.classList.contains("closed") ? "open" : "closed");
+      renderLegend();
+    };
   }
   function updateEraLabel() {
     const y = +$("#year").value; const all = st.allEras !== false && y >= 2000;

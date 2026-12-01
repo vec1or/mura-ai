@@ -57,6 +57,7 @@ window.I18N = {
     ru: "История — это не один застывший абзац: публикации расходятся в датах, а тёзок легко спутать. Каждая версия — с цитатой из источника.",
     en: "History is not one frozen paragraph: publications disagree on dates, and namesakes are easy to confuse. Every version comes with a quote from its source.",
   },
+  dz_more: { kk: "Басқа даулы нүктелерді көрсету", ru: "Показать другие спорные точки", en: "Show other disputed points" },
   dz_date: { kk: "Дереккөздер әртүрлі", ru: "Источники расходятся", en: "Sources disagree" },
   dz_namesake: { kk: "Аттастар", ru: "Тёзки", en: "Namesakes" },
   lb_title: { kk: "Көшбасшылар кестесі", ru: "Таблица лидеров", en: "Leaderboard" },

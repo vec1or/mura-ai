@@ -76,6 +76,8 @@ items:
         evidence: {source: wiki_kazakh_khanate, contains: {ru: "принято считать 1465 год", kk: "1465 жылы Алтын Орданың", en: "the year 1465 is commonly accepted"}}
       - label: {ru: "1470–1471 — Т. И. Султанов (российская историография)", kk: "1470–1471 — Т. И. Сұлтанов (ресей тарихнамасы)", en: "1470–1471 — T. I. Sultanov (Russian historiography)"}
         evidence: {source: wiki_kazakh_khanate, contains: {ru: "(1470—1471 год)", en: "875 AH (1470–1471)"}}
+      - label: {ru: "1458 — Керей провозглашён первым ханом (казахская Википедия)", kk: "1458 — Керей тұңғыш хан болып жарияланды (қазақша Уикипедия)", en: "1458 — Kerei proclaimed the first khan (Kazakh Wikipedia)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {kk: "Қазақтың алғашқы ханы болып Керей жарияланды (1458-1473 жж"}}
 
   - id: abulkhair
     kind: namesake
@@ -93,3 +95,56 @@ items:
         evidence: {source: wiki_kazakh_khanate, contains: {ru: "молодой Шибанид Абулхаир", kk: "Әбілхайыр(1428-1468)", en: "Abu'l-Khayr of the Shibanid dynasty"}}
       - label: {ru: "XVIII век — хан Младшего жуза, полководец в войне с джунгарами", kk: "XVIII ғасыр — Кіші жүздің ханы, жоңғарлармен соғыстағы қолбасшы", en: "18th century — khan of the Junior Zhuz, commander against the Dzungars"}
         evidence: {source: arch_45, contains: {ru: "хан Младшего жуза с 1710 г", kk: "Кіші жүздің ханы – Әбілқайыр ханның (1693–1748", en: "Abulkhair khan (1693-1748)"}}
+
+  - id: tauke_death
+    kind: date
+    triggers: [[тауке, тәуке, tauke]]
+    title:
+      ru: "Когда умер Тауке-хан: 1715 или 1718?"
+      kk: "Тәуке хан қашан қайтыс болды: 1715 бе, 1718 бе?"
+      en: "When did Tauke Khan die: 1715 or 1718?"
+    note:
+      ru: "Энциклопедия на русском и английском прямо пишет «в 1715 или 1718 году»; казахская версия даёт годы правления 1680–1718."
+      kk: "Энциклопедияның орысша және ағылшынша нұсқасы «1715 немесе 1718 жылы» деп жазады; қазақша нұсқа билік жылдарын 1680–1718 деп береді."
+      en: "The Russian and English encyclopedia articles say “in 1715 or 1718”; the Kazakh one gives his reign as 1680–1718."
+    versions:
+      - label: {ru: "1715 или 1718 — дата не установлена точно", kk: "1715 не 1718 — нақты анықталмаған", en: "1715 or 1718 — not established precisely"}
+        evidence: {source: wiki_kazakh_khanate, contains: {ru: "После смерти хана Тауке в 1715 или 1718 году", en: "After the death of Khan Tauke in 1715 or 1718"}}
+      - label: {ru: "1718 (годы правления 1680–1718, казахская версия)", kk: "1718 (билік жылдары 1680–1718, қазақша нұсқа)", en: "1718 (reign 1680–1718, Kazakh version)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {kk: "Жәңгірдің баласы Тәуке (1680-1718) хан болды"}}
+
+  - id: kasym_reign
+    kind: date
+    triggers: [[касым, қасым, kasym, kasim]]
+    title:
+      ru: "Сколько правил Касым-хан: до 1521, 1523 или 1524 года?"
+      kk: "Қасым хан қашанға дейін билеген: 1521, 1523 әлде 1524?"
+      en: "How long did Kasym Khan rule: until 1521, 1523 or 1524?"
+    note:
+      ru: "Начало правления (1511) источники называют одинаково, а конец — по-разному."
+      kk: "Дереккөздер билігінің басын (1511) бірдей атайды, ал соңын — әртүрлі."
+      en: "The sources agree on the start of his reign (1511) but differ on its end."
+    versions:
+      - label: {ru: "1511–1521 (научная статья Г. А. Биляловой)", kk: "1511–1521 (Г. А. Билялованың ғылыми мақаласы)", en: "1511–1521 (G. A. Bilyalova, scholarly article)"}
+        evidence: {source: sci_bilyalova_2018, contains: {ru: "Касым-хана (1511-1521 гг."}}
+      - label: {ru: "1511–1523 (казахская Википедия)", kk: "1511–1523 (қазақша Уикипедия)", en: "1511–1523 (Kazakh Wikipedia)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {kk: "Қасым ханның (1511-1523 жж"}}
+      - label: {ru: "1511–1524 (статья о городище Сарайчик)", kk: "1511–1524 (Сарайшық қалашығы туралы мақала)", en: "1511–1524 (article on Saraichik)"}
+        evidence: {source: arch_75, contains: {ru: "Касым (1511–1524) сделал Сарайчик", kk: "Қасым (1511– 1524) Сарайшықты", en: "Kasym (1511-1524) made Saraichik"}}
+
+  - id: esim_death
+    kind: date
+    triggers: [[есим, есім, esim, yesim]]
+    title:
+      ru: "Когда умер Есим-хан: 1628 или 1645?"
+      kk: "Есім хан қашан қайтыс болды: 1628 бе, 1645 пе?"
+      en: "When did Esim Khan die: 1628 or 1645?"
+    note:
+      ru: "Обе даты — в одной и той же статье казахской энциклопедии; 1628 год она приводит со ссылкой на Махмуда ибн Вали."
+      kk: "Екі күн де қазақша энциклопедияның бір мақаласында; 1628 жылды Махмұд ибн Уәлиге сілтеме жасап келтіреді."
+      en: "Both dates appear in the same Kazakh encyclopedia article; it gives 1628 with reference to Mahmud ibn Wali."
+    versions:
+      - label: {ru: "1628 (по Махмуду ибн Вали)", kk: "1628 (Махмұд ибн Уәли бойынша)", en: "1628 (according to Mahmud ibn Wali)"}
+        evidence: {source: wiki_kazakh_khanate, contains: {kk: "Есім хан 1628-жылы қайтыс болған"}}
+      - label: {ru: "Правил до 1645", kk: "1645 жылға дейін билеген", en: "Ruled until 1645"}
+        evidence: {source: wiki_kazakh_khanate, contains: {kk: "Шығайұлы Есім хан (1628-1645)"}}

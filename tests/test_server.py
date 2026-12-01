@@ -235,3 +235,15 @@ def test_pick_fills_with_oldest_seen_not_last_round():
     assert {it["id"] for it in got} == {"q1", "q2", "q3", "q4", "q5"}
     got = server.pick(pool, 3, "q1,q2,q3,q4", "")
     assert {it["id"] for it in got} == {"q5", "q6", "q7"}   # сначала невиденные
+
+
+def test_disputes_rotation_shows_unseen_first(client):
+    first = client.get("/api/disputes?lang=ru&n=5").json()
+    assert len(first) == 5
+    seen = ",".join(d["id"] for d in first)
+    second = client.get(f"/api/disputes?lang=ru&n=5&exclude={seen}").json()
+    total = len(server.disputes())
+    fresh = [d for d in second if d["id"] not in seen.split(",")]
+    assert len(fresh) == min(5, total - 5)
+    assert server.matching_disputes("Когда умер Тауке-хан?") == ["tauke_death"]
+    assert "kasym_reign" in server.matching_disputes("Сколько лет правил Касым хан?")
