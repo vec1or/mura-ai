@@ -1,27 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#C4912F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Большая розетка «қошқар мүйіз» для водяных знаков: внутренний круг рогов, внешний круг рогов
-       со смещением на 45°, кольцо и ромбы-«тұмар». Нарисовано для Mura AI. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#D9A94A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Розетка «қошқар мүйіз» (бараньи рога): из стебля два рога расходятся и закручиваются спиралью —
+       как на сырмаках и текеметах. Четыре пары по сторонам света не касаются друг друга, между ними
+       ромбы-«тұмар», в центре ромб. Нарисовано для Mura AI. -->
   <defs>
-    <g id="inner">
-      <path d="M120 106 C120 88 129 77 141 77 C152 77 157 88 151 96 C146 102 137 99 139.5 91"/>
-      <path d="M120 106 C120 88 111 77 99 77 C88 77 83 88 89 96 C94 102 103 99 100.5 91"/>
+    <g id="horns">
+      <path d="M120 104 V 88"/>
+      <path d="M120 88 C 120 74 127 64 137 64 C 148 64 153 74 148.5 82 C 144.5 89 135.5 88.5 134.5 82 C 133.8 77 138.5 74.5 142 77.5"/>
+      <path d="M120 88 C 120 74 113 64 103 64 C 92 64 87 74 91.5 82 C 95.5 89 104.5 88.5 105.5 82 C 106.2 77 101.5 74.5 98 77.5"/>
+      <path d="M115 52 L120 44 L125 52 L120 60 Z" fill="#D9A94A"/>
     </g>
-    <g id="outer">
-      <path d="M120 64 C120 44 131 30 146 30 C160 30 166 44 158.5 54 C152 62 141 58 144 48.5"/>
-      <path d="M120 64 C120 44 109 30 94 30 C80 30 74 44 81.5 54 C88 62 99 58 96 48.5"/>
-      <path d="M120 64 V 74"/>
-      <path d="M120 14 L126 20 L120 26 L114 20 Z"/>
-    </g>
+    <path id="tumar" d="M0 -8 L6.5 0 L0 8 L-6.5 0 Z" fill="#D9A94A" stroke="none"/>
   </defs>
-  <circle cx="120" cy="120" r="70" stroke-width="1.2" stroke-dasharray="2 6"/>
-  <use xlink:href="#inner"/>
-  <use xlink:href="#inner" transform="rotate(90 120 120)"/>
-  <use xlink:href="#inner" transform="rotate(180 120 120)"/>
-  <use xlink:href="#inner" transform="rotate(270 120 120)"/>
-  <use xlink:href="#outer" transform="rotate(45 120 120)"/>
-  <use xlink:href="#outer" transform="rotate(135 120 120)"/>
-  <use xlink:href="#outer" transform="rotate(225 120 120)"/>
-  <use xlink:href="#outer" transform="rotate(315 120 120)"/>
-  <path d="M120 108 L132 120 L120 132 L108 120 Z"/>
-  <path d="M120 114 L126 120 L120 126 L114 120 Z" fill="#C4912F"/>
+  <use xlink:href="#horns"/>
+  <use xlink:href="#horns" transform="rotate(90 120 120)"/>
+  <use xlink:href="#horns" transform="rotate(180 120 120)"/>
+  <use xlink:href="#horns" transform="rotate(270 120 120)"/>
+  <path d="M120 104 L136 120 L120 136 L104 120 Z"/>
+  <path d="M120 113 L127 120 L120 127 L113 120 Z" fill="#D9A94A"/>
+  <use xlink:href="#tumar" transform="translate(166 74) rotate(45)"/>
+  <use xlink:href="#tumar" transform="translate(74 74) rotate(-45)"/>
+  <use xlink:href="#tumar" transform="translate(166 166) rotate(-45)"/>
+  <use xlink:href="#tumar" transform="translate(74 166) rotate(45)"/>
 </svg>

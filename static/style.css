@@ -594,3 +594,31 @@ body::after { width: 860px; height: 860px; left: -360px; bottom: -300px; }
 footer::before { height: 24px; background: url("/static/band.svg") left center / 64px 24px repeat-x; opacity: .7; }
 /* тот же бордюр — тонкой лентой под шапкой */
 header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: url("/static/band.svg") left center / 32px 12px repeat-x; opacity: .35; pointer-events: none; }
+
+/* ===== меньше узоров: в герое две крупные розетки «қошқар мүйіз» по бокам вместо плотной плитки ===== */
+.hero::before { animation: none; opacity: .2; -webkit-mask-image: none; mask-image: none;
+  background: url("/static/rosette.svg") left -110px center / 440px 440px no-repeat,
+              url("/static/rosette.svg") right -110px center / 440px 440px no-repeat; }
+#view-explore .hero::before, #view-about .hero::before { background-size: 320px 320px, 320px 320px;
+  background-position: left -80px center, right -80px center; }
+@media (max-width: 760px) { .hero::before { opacity: .13; background-size: 260px 260px, 260px 260px;
+  background-position: left -150px top 40px, right -150px bottom 60px; } }
+
+/* ===== «Миф или факт?» — в светлых цветах, как квест ===== */
+.game { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+.game::before { content: none; }
+.game h2 { color: var(--ink); }
+.game .sub { opacity: 1; color: var(--ink2); }
+.score { opacity: 1; color: var(--ink2); }
+.claim { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.choices button { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.choices button:hover { background: #FFFCF5; border-color: var(--gold); }
+.verdictbox.ok { background: var(--teal-bg); color: var(--ink); }
+.verdictbox.no { background: var(--bad-bg); color: var(--ink); }
+.game .btn:not(.ghost) { background: var(--night); color: #fff; }
+.game .btn:not(.ghost):hover { background: #1C3B39; }
+.game .lb { border-top-color: #ddd2b8; }
+.game .lbt th { color: #7a705e; }
+.game .lbt th, .game .lbt td { border-bottom-color: #efe6d2; }
+.game .lbt tr.me td { background: #FFF3D6; color: var(--ink); }
+.game .lb-done { color: var(--teal); }
