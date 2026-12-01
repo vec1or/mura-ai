@@ -283,3 +283,6 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .preset:hover { border-color: var(--teal); color: var(--teal); }
 
 .routes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.langs.pulse { animation: langPulse .5s ease-in-out 3; border-radius: 10px; }
+@keyframes langPulse { 50% { box-shadow: 0 0 0 4px var(--gold); } }

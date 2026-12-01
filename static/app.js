@@ -45,8 +45,20 @@
   function renderStats() {
     const m = st.meta; if (!m) return;
     $("#stats").innerHTML = [[m.stats.sources, "stat_sources"], [m.stats.unesco, "stat_unesco"], [m.stats.places, "stat_places"], [3, "stat_langs"]]
-      .map(([n, k]) => `<a href="#about" class="stat-link" data-lib="1"><b>${n}</b> ${t(k)}</a>`).join("");
-    $$("#stats .stat-link").forEach((a) => a.onclick = () => setTimeout(() => $("#library")?.scrollIntoView({ behavior: "smooth" }), 80));
+      .map(([n, k]) => `<a href="${k === "stat_places" ? "#explore" : k === "stat_langs" ? "#ask" : "#about"}" class="stat-link" data-k="${k}" title="${esc(t("tip_" + k))}"><b>${n}</b> ${t(k)}</a>`).join("");
+    // у каждой цифры — своё: все источники, только ЮНЕСКО, карта памятников, переключатель языков
+    $$("#stats .stat-link").forEach((a) => a.onclick = (e) => {
+      const k = a.dataset.k;
+      if (k === "stat_langs") {
+        e.preventDefault(); const l = $(".langs"); l.classList.add("pulse"); setTimeout(() => l.classList.remove("pulse"), 1600); return;
+      }
+      if (k === "stat_places") { st.allEras = true; setTimeout(() => { if (map) { $("#year").value = 2000; drawPlaces(); } }, 300); return; }
+      setTimeout(() => {
+        const tier = $("#libTier"), q = $("#libQ");
+        if (tier && q) { q.value = ""; tier.value = k === "stat_unesco" ? "1" : ""; tier.dispatchEvent(new Event("change")); }
+        $("#libTitle")?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    });
   }
   // библиотека источников: всё, по чему отвечает Mura, с фильтром по названию и уровню
   let libData = null;
@@ -196,21 +208,33 @@
     x.fillStyle = "#16302F"; x.fillRect(0, 0, W, 120);
     x.fillStyle = "#C9973B"; x.font = "bold 44px Georgia, serif"; x.fillText("◈ Mura AI", P, 78);
     x.fillStyle = "#E2F1EE"; x.font = "26px sans-serif"; x.textAlign = "right"; x.fillText(t("share_tagline"), W - P, 76); x.textAlign = "left";
-    let y = 190;
-    x.fillStyle = "#4B6261"; x.font = "italic 34px Georgia, serif";
-    wrapLines(x, q, W - 2 * P, 3).forEach((l) => { x.fillText(l, P, y); y += 46; });
-    y += 18;
-    const all = a.segments.map((s) => s.text).join(" ");
+    let y = 168;
+    // сегменты ответа уже содержат свои пробелы: склеиваем без лишних и убираем пробел перед знаками препинания
+    const all = a.segments.map((s) => s.text).join("");
+    const tidy = (s) => s.replace(/\s+/g, " ").replace(/\s+([.,!?;:»)])/g, "$1").replace(/([«(])\s+/g, "$1").trim();
     if (mode === "factcheck") {
-      const n = (tag) => (all.match(new RegExp(`\\[${tag}\\]`, "g")) || []).length;
+      // проверка текста: индекс достоверности — плашкой в самом верху карточки
+      const n = (tag) => all.split(`[${tag}]`).length - 1;
       const c = { ok: n("SUPPORTED"), bad: n("CONTRADICTED"), leg: n("LEGEND"), nf: n("NOT_FOUND") }, tot = c.ok + c.bad + c.leg + c.nf;
       if (tot) {
-        x.fillStyle = "#16302F"; x.font = "bold 40px sans-serif"; x.fillText(`${t("trust_title")}: ${Math.round(100 * c.ok / tot)}%`, P, y); y += 50;
-        x.fillStyle = "#4B6261"; x.font = "28px sans-serif"; x.fillText(t("trust_detail", c), P, y); y += 40;
+        const pct = Math.round(100 * c.ok / tot);
+        x.fillStyle = pct >= 70 ? "#E2F1EE" : pct >= 40 ? "#FBF1DC" : "#F9DFDA"; x.fillRect(P, y - 4, W - 2 * P, 132);
+        x.fillStyle = pct >= 70 ? "#1F7A73" : pct >= 40 ? "#8A6A1F" : "#A8321F";
+        x.font = "bold 46px sans-serif"; x.fillText(`${t("trust_title")}: ${pct}%`, P + 24, y + 52);
+        x.fillStyle = "#4B6261"; x.font = "28px sans-serif"; x.fillText(t("trust_detail", c), P + 24, y + 100);
+        // полоса: подтверждено / опровергнуто / предание / нет в источниках
+        let bx = P + 24; const bw = W - 2 * P - 48;
+        [["#2e8b57", c.ok], ["#c0392b", c.bad], ["#e08a1e", c.leg], ["#9aa0a6", c.nf]].forEach(([col, v]) => {
+          if (!v) return; x.fillStyle = col; const w = bw * v / tot; x.fillRect(bx, y + 114, w, 8); bx += w;
+        });
+        y += 164;
       }
     }
+    x.fillStyle = "#4B6261"; x.font = "italic 32px Georgia, serif";
+    wrapLines(x, tidy(q), W - 2 * P, mode === "factcheck" ? 2 : 3).forEach((l) => { x.fillText(l, P, y + 22); y += 44; });
+    y += 40;
     x.fillStyle = "#16302F"; x.font = "34px Georgia, serif";
-    wrapLines(x, plain(all).replace(/\s+/g, " ").trim(), W - 2 * P, mode === "factcheck" ? 7 : 9).forEach((l) => { x.fillText(l, P, y); y += 48; });
+    wrapLines(x, tidy(plain(all)), W - 2 * P, mode === "factcheck" ? 7 : 9).forEach((l) => { x.fillText(l, P, y); y += 48; });
     y += 16;
     if (a.verify && a.verify.facts) {
       x.fillStyle = a.verify.bad ? "#A8321F" : "#1F7A73"; x.font = "bold 28px sans-serif";
