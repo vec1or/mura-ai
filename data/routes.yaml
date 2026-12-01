@@ -1,5 +1,6 @@
 # Маршруты событий на карте. Координаты и названия берутся из карточек источников (meta.lat/lon),
 # подписи — только пересказ этих источников; спорные даты показываются через data/disputes.yaml.
+# order: way — путь (события или города по порядку на местности); time — хронология (от древнего к позднему, линия = время, не дорога).
 routes:
   - id: dzungar_1726_1730
     short: {ru: "Ордабасы → Аныракай", kk: "Ордабасы → Аңырақай", en: "Ordabasy → Anyrakai"}
@@ -52,3 +53,128 @@ routes:
         what: {ru: "Жент (Дженд)", kk: "Жент", en: "Zhent (Jand)"}
         disputes: []
 
+  # путь: каждый город источник называет стоящим на Великом Шёлковом пути; порядок — с запада на восток (схема, не точная трасса)
+  - id: silk_zhetysu
+    order: way
+    short: {ru: "Семиречье: Тараз → Каялык", kk: "Жетісу: Тараз → Қойлық", en: "Zhetysu: Taraz → Kayalyk"}
+    title:
+      ru: "Шёлковый путь через Семиречье: от Тараза до Каялыка"
+      kk: "Жетісу арқылы Жібек жолы: Таразнан Қойлыққа дейін"
+      en: "The Silk Road through Zhetysu: from Taraz to Kayalyk"
+    stops:
+      - source: arch_633
+        date: {ru: "I–XIX вв.", kk: "I–XIX ғғ.", en: "1st–19th c."}
+        what: {ru: "Тараз", kk: "Тараз", en: "Taraz"}
+        disputes: []
+      - source: arch_98
+        date: {ru: "VIII–XIII вв.", kk: "VIII–XIII ғғ.", en: "8th–13th c."}
+        what: {ru: "Орнек, городище", kk: "Өрнек қаласы", en: "Ornek, the hillfort"}
+        disputes: []
+      - source: arch_94
+        date: {ru: "VI–XIII вв.", kk: "VI–XIII ғғ.", en: "6th–13th c."}
+        what: {ru: "Кулан, город", kk: "Құлан қаласы", en: "Kulan, the city"}
+        disputes: []
+      - source: arch_84
+        date: {ru: "V–XIII вв.", kk: "V–XIII ғғ.", en: "5th–13th c."}
+        what: {ru: "Актобе, городище", kk: "Ақтөбе қаласы", en: "Aktobe, the hillfort"}
+        disputes: []
+      - source: arch_65
+        date: {ru: "VIII–XIII вв.", kk: "VIII–XIII ғғ.", en: "8th–13th c."}
+        what: {ru: "Талгар (Тальхир), городище", kk: "Талғар (Талхир) қаласы", en: "Talgar (Talkhir), the hillfort"}
+        disputes: []
+      - source: arch_61
+        date: {ru: "XI–XIII вв.", kk: "XI–XIII ғғ.", en: "11th–13th c."}
+        what: {ru: "Койлык (Каялык), город", kk: "Қойлық (Каялық) қаласы", en: "Koilyk (Kayalyk), the city"}
+        disputes: []
+
+  # хронология: от более древнего памятника к более позднему (датировка каталога), линия — порядок во времени, не дорога
+  - id: saka_time
+    order: time
+    title:
+      ru: "Курганы саков по векам: от Шиликты до Берела"
+      kk: "Сақ қорғандары ғасырлар бойы: Шіліктіден Берелге дейін"
+      en: "Saka kurgans through the centuries: from Shilikty to Berel"
+    stops:
+      - source: arch_306
+        date: {ru: "VIII–VII вв. до н.э.", kk: "б.з.д. VIII–VII ғғ.", en: "8th–7th c. BCE"}
+        what: {ru: "Могильник Шиликты", kk: "Шілікті қорымы", en: "Shilikty burial ground"}
+        disputes: []
+      - source: arch_54
+        date: {ru: "VI–V вв. до н.э.", kk: "б.з.д. VI–V ғғ.", en: "6th–5th c. BCE"}
+        what: {ru: "Иссыкский курган — «Золотой человек»", kk: "Есік қорғаны — «Алтын адам»", en: "Issyk kurgan — the “Golden Man”"}
+        disputes: []
+      - source: arch_51
+        date: {ru: "VI–V вв. до н.э.", kk: "б.з.д. VI–V ғғ.", en: "6th–5th c. BCE"}
+        what: {ru: "Могильник Бесшатыр", kk: "Бесшатыр қорымы", en: "Besshatyr burial ground"}
+        disputes: []
+      - source: arch_295
+        date: {ru: "V–III вв. до н.э.", kk: "б.з.д. V–III ғғ.", en: "5th–3rd c. BCE"}
+        what: {ru: "Могильник Берел", kk: "Берел қорымы", en: "Berel burial ground"}
+        disputes: []
+
+  # хронология
+  - id: aral_time
+    order: time
+    title:
+      ru: "Приаралье по векам: Чирик-Рабат, Жанкент, Кердери на дне Арала"
+      kk: "Арал өңірі ғасырлар бойы: Шірікрабат, Жанкент, Арал түбіндегі Кердері"
+      en: "The Aral region through the centuries: Chirik Rabat, Zhankent, Kerderi on the dry seabed"
+    stops:
+      - source: arch_173
+        date: {ru: "V–II вв. до н.э.", kk: "б.з.д. V–II ғғ.", en: "5th–2nd c. BCE"}
+        what: {ru: "Чирик Рабат, городище", kk: "Шірікрабат қалашығы", en: "Chirik Rabat, the hillfort"}
+        disputes: []
+      - source: arch_157
+        date: {ru: "IX–XI вв.", kk: "IX–XI ғғ.", en: "9th–11th c."}
+        what: {ru: "Жанкент, городище", kk: "Жанкент қаласы", en: "Zhankent, the hillfort"}
+        disputes: []
+      - source: arch_152
+        date: {ru: "XII–XIV вв.", kk: "XII–XIV ғғ.", en: "12th–14th c."}
+        what: {ru: "Араласар, поселение и мавзолей Кердери-2", kk: "Араласар қонысы мен Кердері-2 кесенесі", en: "Aralasar, the settlement and Kerderi-2 mausoleum"}
+        disputes: []
+
+  # хронология
+  - id: ulytau_time
+    order: time
+    title:
+      ru: "Улытау по векам: Алаша-хан, Домбауыл, Жошы-хан"
+      kk: "Ұлытау ғасырлар бойы: Алаша хан, Домбауыл, Жошы хан"
+      en: "Ulytau through the centuries: Alasha Khan, Dombauyl, Zhoshy Khan"
+    stops:
+      - source: arch_108
+        date: {ru: "X–XI вв.", kk: "X–XI ғғ.", en: "10th–11th c."}
+        what: {ru: "Алаша хан, мавзолей", kk: "Алаша хан кесенесі", en: "Alasha Khan, the mausoleum"}
+        disputes: []
+      - source: arch_119
+        date: {ru: "1000 – 1300", kk: "1000 – 1300 жж.", en: "1000 – 1300"}
+        what: {ru: "Домбауыл, культовое сооружение", kk: "Домбауыл діни-ғұрыптық құрылысы", en: "Dombauyl, a cult building"}
+        disputes: []
+      - source: arch_120
+        date: {ru: "XIII в.", kk: "XIII ғ.", en: "13th c."}
+        what: {ru: "Жошы хан, мавзолей", kk: "Жошы хан кесенесі", en: "Zhoshy Khan, the mausoleum"}
+        disputes: []
+
+  # хронология
+  - id: turkestan_time
+    order: time
+    title:
+      ru: "Святыни Туркестана по векам: от Укаш ата до Карнака"
+      kk: "Түркістан киелі орындары ғасырлар бойы: Үкаша атадан Қарнаққа дейін"
+      en: "Sacred sites of Turkestan through the centuries: from Ukash ata to Karnak"
+    stops:
+      - source: arch_252
+        date: {ru: "IX–X вв.", kk: "IX–X ғғ.", en: "9th–10th c."}
+        what: {ru: "Укаш ата, мавзолей и святой колодец", kk: "Үкаша ата мазары мен құдығы", en: "Ukash ata, the mausoleum and the holy well"}
+        disputes: []
+      - source: arystanbab_archaeology
+        date: {ru: "XII–XX вв.", kk: "XII–XX ғғ.", en: "12th–20th c."}
+        what: {ru: "Мавзолей-мечеть Арыстан Баб", kk: "Арыстан баб кесене-мешіті", en: "Arystan Bab, the mausoleum-mosque"}
+        disputes: []
+      - source: unesco_yasawi
+        date: {ru: "1389–1405", kk: "1389–1405 жж.", en: "1389–1405"}
+        what: {ru: "Мавзолей Ходжи Ахмеда Яссави", kk: "Қожа Ахмет Ясауи кесенесі", en: "Mausoleum of Khoja Ahmed Yasawi"}
+        disputes: []
+      - source: arch_392
+        date: {ru: "1870", kk: "1870 ж.", en: "1870"}
+        what: {ru: "Карнак, сакральный комплекс", kk: "Қарнақ, киелі кешені", en: "Karnak, the sacral complex"}
+        disputes: []

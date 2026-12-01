@@ -478,7 +478,8 @@ def api_routes(lang: str = "ru"):
                           "title": s.title_for(lang), "url": s.url_for(lang), "date": st["date"][lang], "what": st["what"][lang],
                           "disputes": [by_id[d]["title"][lang] for d in st["disputes"] if d in by_id]})
         short = (r.get("short") or {}).get(lang) or r["title"][lang].split(":")[0]
-        out.append({"id": r["id"], "title": r["title"][lang], "short": short, "stops": stops, "line": r.get("line", True)})
+        out.append({"id": r["id"], "title": r["title"][lang], "short": short, "stops": stops, "line": r.get("line", True),
+                    "order": r.get("order", "way")})
     return out
 
 

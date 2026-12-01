@@ -319,3 +319,10 @@ def test_every_route_stop_has_a_located_source(client):
         assert len(api[r["id"]]["stops"]) == len(r["stops"]), r["id"]
         for st in r["stops"]:
             assert set(st["date"]) == set(st["what"]) == {"kk", "ru", "en"}, (r["id"], st["source"])
+
+
+def test_routes_have_known_order():
+    # путь (way) или хронология (time) — от этого зависит вид линии и пояснение в легенде
+    import yaml
+    for r in yaml.safe_load((server.config.DATA_DIR / "routes.yaml").read_text(encoding="utf-8"))["routes"]:
+        assert r.get("order", "way") in {"way", "time"}, r["id"]

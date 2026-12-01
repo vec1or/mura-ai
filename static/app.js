@@ -549,11 +549,24 @@
     if (routeLayer) { routeLayer.remove(); routeLayer = null; }
     $$("#routes button").forEach((b) => b.classList.toggle("on", b.dataset.id === routeOn));
     const r = routes.find((x) => x.id === routeOn);
-    lg.route = r && r.stops.length ? r.title : false; lg.routeLine = !!r && r.line !== false; renderLegend();
+    lg.route = r && r.stops.length ? r.title : false; lg.routeLine = !!r && r.line !== false; lg.routeOrder = r ? r.order : null; renderLegend();
     if (!r || !r.stops.length) return;
     routeLayer = L.layerGroup();
     const pts = r.stops.map((s) => [s.lat, s.lon]);
-    if (r.line !== false) L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
+    if (r.line !== false) {
+      // путь — терракотовый пунктир; хронология — золотая точечная линия (порядок во времени, не дорога)
+      const time = r.order === "time", col = time ? "#A87B22" : "#B4552F";
+      L.polyline(pts, { color: col, weight: time ? 2.5 : 3, dashArray: time ? "1 7" : "8 8", lineCap: "round", opacity: .9 }).addTo(routeLayer);
+      // стрелка направления на середине каждого отрезка
+      for (let k = 0; k + 1 < pts.length; k++) {
+        const a = map.project(pts[k], 6), b = map.project(pts[k + 1], 6);  // фиксированный масштаб: не зависит от анимации приближения
+        if (a.distanceTo(b) < 46) continue;  // на коротком отрезке стрелка налезла бы на номера
+        const deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        const mid = [(pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2];
+        L.marker(mid, { interactive: false, keyboard: false, icon: L.divIcon({ className: "route-arrow", iconSize: [16, 16],
+          html: `<svg viewBox="0 0 16 16" style="transform:rotate(${deg.toFixed(1)}deg)"><path d="M3 3 L13 8 L3 13 L6 8 Z" fill="${col}"/></svg>` }) }).addTo(routeLayer);
+      }
+    }
     r.stops.forEach((s) => {
       const icon = L.divIcon({ className: "route-num", html: `<span>${s.n}</span>`, iconSize: [26, 26] });
       const dz = s.disputes.length ? `<div class="route-dz">⚖ ${s.disputes.map(esc).join("<br>⚖ ")}</div>` : "";
@@ -561,7 +574,10 @@
         <div class="route-src">${esc(s.title)} · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>`).addTo(routeLayer);
     });
     routeLayer.addTo(map);
-    map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 7 });  // не приближать так, чтобы вокруг стало пусто
+    // маршрут вписывается левее раскрытой легенды (иначе последние точки прячутся под ней);
+    // не приближать так, чтобы вокруг стало пусто
+    const leg = document.querySelector(".map-legend:not(.closed)"), lw = leg ? leg.offsetWidth + 24 : 24;
+    map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 7, paddingTopLeft: [40, 30], paddingBottomRight: [lw, 30] });
   }
   function renderEras() {
     $("#eras").innerHTML = `<span class="row-lbl">${esc(t("eras_lbl"))}</span>` + ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
@@ -589,7 +605,7 @@
     if (lg.borders !== null) rows.push(row('<i class="lg-border"></i>', esc(t("lg_borders", { y: fmtYear(lg.borders) }))));
     if (lg.route) {
       rows.push(row('<i class="lg-route">1</i>', esc(lg.route)));
-      if (lg.routeLine) rows.push(row('<i class="lg-rline"></i>', esc(t("lg_route_line"))));
+      if (lg.routeLine) rows.push(lg.routeOrder === "time" ? row('<i class="lg-rtime"></i>', esc(t("lg_route_time"))) : row('<i class="lg-rline"></i>', esc(t("lg_route_line"))));
     }
     // легенду можно свернуть: клик по заголовку; выбор запоминается
     const pref = localStorage.getItem("mura_legend");

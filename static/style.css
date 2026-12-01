@@ -781,3 +781,6 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 @media (max-width: 640px) { .era, .routes { padding-left: 0; } .row-lbl { position: static; } }
 
 .lg-rline { display: inline-block; width: 18px; height: 0; border-top: 2.5px dashed #B4552F; margin-top: 7px; }
+
+.route-arrow svg { width: 16px; height: 16px; display: block; filter: drop-shadow(0 0 2px rgba(255, 252, 244, .95)); }
+.lg-rtime { display: inline-block; width: 18px; height: 0; border-top: 3px dotted #A87B22; margin-top: 7px; }
