@@ -232,7 +232,7 @@
   // Только эпохи, где границы Cliopatria (Seshat) согласуются с источниками Mura AI
   // (проверка по Отрару, Туркестану, Таразу, Караганде, Атырау). Для -1500, -500, 600, 1000, 1400 набор
   // противоречит научным источникам (напр., 600 г. — Казахстан пуст, хотя Байпаков: Западнотюркский каганат).
-  const BORDER_YEARS = [650, 1400, 1650];  // Cliopatria (Seshat, CC BY 4.0) — только эпохи, согласные с источниками Mura
+  const BORDER_YEARS = [650, 1150, 1400, 1650];  // Cliopatria (Seshat, CC BY 4.0) — только эпохи, согласные с источниками Mura
   // ---- ареал эпохи: памятники каталога Института археологии с узкой датировкой ----
   let eraData = null, eraLayer = null, eraKey = null;
   function hull(pts) {  // выпуклая оболочка (монотонная цепь), точки [lat, lon]
@@ -278,16 +278,16 @@
   const hue = (s) => PALETTE[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
   const polityName = (n) => { const tr = (window.BORDER_NAMES || {})[n]; return tr && tr[st.lang] ? tr[st.lang] : n; };
   async function drawBorders(year) {
-    // ближайший год из набора Cliopatria (650, 1400, 1650)
+    // ближайший год из набора Cliopatria (650, 1150, 1400, 1650)
     let y = year === null ? null : BORDER_YEARS.reduce((a, b) => Math.abs(b - year) < Math.abs(a - year) ? b : a);
-    if (y !== null && Math.abs(y - year) > 120) y = null;  // для этой эпохи надёжных границ нет
+    if (y !== null && Math.abs(y - year) > 160) y = null;  // эпоха «Шёлковый путь» (1000) → границы около 1150  // для этой эпохи надёжных границ нет
     $("#borderInfo").textContent = year === null ? "" : (y === null ? t("no_borders") : `${t("borders_for")} ${fmtYear(y)}`);
     lg.borders = y; renderLegend();
     if (y === borderYear) return;
     borderYear = y;
     if (borderLayer) { map.removeLayer(borderLayer); borderLayer = null; }
     if (y === null) return;
-    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson?v=2`)).json());
+    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson?v=3`)).json());
     if (borderYear !== y) return;
     borderLayer = L.geoJSON(data, {
       filter: (f) => f.properties.name,

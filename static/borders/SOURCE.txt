@@ -1,5 +1,6 @@
 Cliopatria — Seshat Global History Databank, https://github.com/Seshat-Global-History-Databank/cliopatria
 Licence: CC BY 4.0. Paper: Scientific Data (2025), doi:10.1038/s41597-025-04516-9.
-Changes: only POLITY records for 650, 1400, 1650 CE; clipped to Central Asia; outlines simplified (RDP 0.04 deg).
-Borders are approximate (per the dataset authors). Eras not shown: Bronze Age and Saka (no polities in the dataset),
-1000 CE (dataset assigns Otrar/Turkestan to the Seljuks; Mura's sources: Karakhanids).
+Changes: only POLITY records for 650, 1150, 1400, 1650 CE; clipped to Central Asia; outlines simplified (RDP 0.04 deg).
+Borders are approximate (per the dataset authors). Eras not shown: Bronze Age (no polities in the dataset),
+1000 CE (dataset assigns Otrar/Turkestan to the Seljuks; Mura's sources: Karakhanids); Saka era (dataset: Yuezhi in Zhetysu;
+Mura's sources: Saka). The Silk Road era (900-1200) uses 1150 CE.

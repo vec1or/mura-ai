@@ -1,8 +1,10 @@
 """Границы государств для карты из Cliopatria (Seshat Global History Databank, CC BY 4.0).
 
 Берутся только эпохи, где Cliopatria согласуется с источниками Mura (проверка — scripts/check_cliopatria.py):
-650 (Западнотюркский каганат на юге), 1400 (Тимуриды / Чагатайский улус / Золотая Орда), 1650 (Казахское ханство).
+650 (Западнотюркский каганат на юге), 1150 (Каракитаи на юге, кимако-кыпчаки в центре — источник о Туркестане:
+«вассал Сельджукидов и Каракитаев»), 1400 (Тимуриды / Чагатайский улус / Золотая Орда), 1650 (Казахское ханство).
 1000 не берётся: Cliopatria относит Отрар и Туркестан к Сельджукам, а наши источники — к Караханидам.
+Саки (−500) не берутся: Cliopatria помещает в Жетысу юэчжей, наш источник — саков. Бронзовый век: государств нет.
 Только государства (Type = POLITY, без союзов и колоний в скобках), только полигоны в рамке Центральной Азии,
 контуры упрощены (Дуглас — Пекер), координаты округлены — чтобы файл был лёгким для браузера.
 Запуск (после check_cliopatria.py): python scripts/build_borders_cliopatria.py
@@ -16,7 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from check_cliopatria import BBOX, load_ca, rings  # noqa: E402
 
 OUT = ROOT / "static" / "borders"
-YEARS = [650, 1400, 1650]
+YEARS = [650, 1150, 1400, 1650]
 TOL = 0.04  # градуса (~4 км): достаточно для масштаба страны
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -76,9 +78,10 @@ def main():
     (OUT / "SOURCE.txt").write_text(
         "Cliopatria — Seshat Global History Databank, https://github.com/Seshat-Global-History-Databank/cliopatria\n"
         "Licence: CC BY 4.0. Paper: Scientific Data (2025), doi:10.1038/s41597-025-04516-9.\n"
-        "Changes: only POLITY records for 650, 1400, 1650 CE; clipped to Central Asia; outlines simplified (RDP 0.04 deg).\n"
-        "Borders are approximate (per the dataset authors). Eras not shown: Bronze Age and Saka (no polities in the dataset),\n"
-        "1000 CE (dataset assigns Otrar/Turkestan to the Seljuks; Mura's sources: Karakhanids).\n", encoding="utf-8")
+        "Changes: only POLITY records for 650, 1150, 1400, 1650 CE; clipped to Central Asia; outlines simplified (RDP 0.04 deg).\n"
+        "Borders are approximate (per the dataset authors). Eras not shown: Bronze Age (no polities in the dataset),\n"
+        "1000 CE (dataset assigns Otrar/Turkestan to the Seljuks; Mura's sources: Karakhanids); Saka era (dataset: Yuezhi in Zhetysu;\n"
+        "Mura's sources: Saka). The Silk Road era (900-1200) uses 1150 CE.\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

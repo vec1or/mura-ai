@@ -72,7 +72,7 @@ def test_disputes_have_evidence_for_every_version():
 def test_border_layers_only_for_checked_eras():
     import json
     borders = config.ROOT / "static" / "borders"
-    for year, must in [(650, "Western Göktürks"), (1400, "Timurid Empire"), (1650, "Kazakh Khanate")]:
+    for year, must in [(650, "Western Göktürks"), (1150, "Kara-Khitans"), (1400, "Timurid Empire"), (1650, "Kazakh Khanate")]:
         names = {f["properties"]["name"] for f in json.loads((borders / f"{year}.geojson").read_text(encoding="utf-8"))["features"]}
         assert must in names, year
         assert not any(n.startswith("(") for n in names)   # без колоний и союзов
