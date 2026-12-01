@@ -543,3 +543,54 @@ nav .ni .ico { width: 1.25em; height: 1.25em; }
 .play-tabs button.on small, .play-tabs button[data-play="game"].on small { color: rgba(243, 236, 223, .72); }
 .play-tabs button.on .ico { color: var(--gold-lt); }
 .play-tabs button:not(.on):hover { border-color: var(--gold); }
+
+/* ===== фон и лёгкое движение (static/motion.js) ===== */
+/* фактура бумаги и два больших водяных знака орнамента по краям, очень тихо вращаются */
+html { background: var(--bg) url("/static/grain.svg") repeat; } body { background: transparent; }
+body::before, body::after { content: ""; position: fixed; width: 560px; height: 560px; z-index: -1; pointer-events: none;
+  background: url("/static/ornament.svg") center / contain no-repeat; opacity: .055; }
+body::before { right: -190px; top: 22vh; animation: spin 240s linear infinite; }
+body::after { left: -220px; bottom: -160px; width: 620px; height: 620px; animation: spin 300s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { body::before, body::after { width: 340px; height: 340px; opacity: .045; } }
+
+/* звёзды над ночной степью */
+.sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sky i { position: absolute; width: var(--s, 1.5px); height: var(--s, 1.5px); border-radius: 50%; background: #F6E7C1; opacity: .25;
+  box-shadow: 0 0 6px rgba(246, 231, 193, .5); animation: twinkle 6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .85; } }
+/* орнамент героя медленно дрейфует, как ткань на ветру */
+.hero::before { animation: drift 140s linear infinite; }
+@keyframes drift { to { background-position: 96px 192px; } }
+
+/* плавное появление разделов (только если JS включил движение) */
+html.motion .rv { opacity: 0; transform: translateY(16px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+html.motion .rv.in { opacity: 1; transform: none; }
+
+/* объём карточек: поворот за курсором и мягкий золотой блик */
+.coll, .step { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, border-color .2s; will-change: transform; }
+.coll.tilt, .step.tilt { transition: transform .08s linear, box-shadow .3s, border-color .2s; box-shadow: 0 18px 36px rgba(14, 34, 33, .13);
+  background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(226, 184, 92, .16), transparent 55%); border-top-color: var(--gold); }
+
+/* ===== казахский орнамент «қошқар мүйіз»: крупнее и заметнее ===== */
+/* узор героя: плитка розеток 150 px, виднее по краям, к центру (под текстом) мягко гаснет */
+.hero::before { background-size: 150px 150px; opacity: .17;
+  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 42%, rgba(0,0,0,.25) 25%, #000 80%);
+  mask-image: radial-gradient(ellipse 55% 70% at 50% 42%, rgba(0,0,0,.25) 25%, #000 80%); }
+@keyframes drift { to { background-position: 150px 300px; } }
+/* знак над заголовком — большая розетка */
+.hero h1::before { width: 190px; height: 52px; background:
+  url("/static/rosette.svg") center / 52px 52px no-repeat,
+  linear-gradient(90deg, transparent, var(--gold-lt)) left center / 64px 1px no-repeat,
+  linear-gradient(90deg, var(--gold-lt), transparent) right center / 64px 1px no-repeat; }
+/* водяные знаки на пергаменте — большие розетки */
+body::before, body::after { background-image: url("/static/rosette.svg"); opacity: .11; }
+body::before { width: 760px; height: 760px; right: -300px; top: 14vh; }
+body::after { width: 860px; height: 860px; left: -360px; bottom: -300px; }
+@media (max-width: 760px) { body::before, body::after { width: 460px; height: 460px; opacity: .08; } }
+/* игра «Миф или факт?» — тот же узор, чуть заметнее */
+.game::before { background-size: 150px 150px; opacity: .09; }
+/* подвал — бегущий бордюр из рогов */
+footer::before { height: 24px; background: url("/static/band.svg") left center / 64px 24px repeat-x; opacity: .7; }
+/* тот же бордюр — тонкой лентой под шапкой */
+header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: url("/static/band.svg") left center / 32px 12px repeat-x; opacity: .35; pointer-events: none; }

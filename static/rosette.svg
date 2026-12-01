@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#C4912F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Большая розетка «қошқар мүйіз» для водяных знаков: внутренний круг рогов, внешний круг рогов
+       со смещением на 45°, кольцо и ромбы-«тұмар». Нарисовано для Mura AI. -->
+  <defs>
+    <g id="inner">
+      <path d="M120 106 C120 88 129 77 141 77 C152 77 157 88 151 96 C146 102 137 99 139.5 91"/>
+      <path d="M120 106 C120 88 111 77 99 77 C88 77 83 88 89 96 C94 102 103 99 100.5 91"/>
+    </g>
+    <g id="outer">
+      <path d="M120 64 C120 44 131 30 146 30 C160 30 166 44 158.5 54 C152 62 141 58 144 48.5"/>
+      <path d="M120 64 C120 44 109 30 94 30 C80 30 74 44 81.5 54 C88 62 99 58 96 48.5"/>
+      <path d="M120 64 V 74"/>
+      <path d="M120 14 L126 20 L120 26 L114 20 Z"/>
+    </g>
+  </defs>
+  <circle cx="120" cy="120" r="70" stroke-width="1.2" stroke-dasharray="2 6"/>
+  <use xlink:href="#inner"/>
+  <use xlink:href="#inner" transform="rotate(90 120 120)"/>
+  <use xlink:href="#inner" transform="rotate(180 120 120)"/>
+  <use xlink:href="#inner" transform="rotate(270 120 120)"/>
+  <use xlink:href="#outer" transform="rotate(45 120 120)"/>
+  <use xlink:href="#outer" transform="rotate(135 120 120)"/>
+  <use xlink:href="#outer" transform="rotate(225 120 120)"/>
+  <use xlink:href="#outer" transform="rotate(315 120 120)"/>
+  <path d="M120 108 L132 120 L120 132 L108 120 Z"/>
+  <path d="M120 114 L126 120 L120 126 L114 120 Z" fill="#C4912F"/>
+</svg>
