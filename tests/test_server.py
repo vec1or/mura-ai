@@ -260,7 +260,7 @@ def test_source_library_lists_every_source(client):
 
 def test_map_tours_have_all_stops_with_coordinates(client):
     routes = {r["id"]: r for r in client.get("/api/routes?lang=ru").json()}
-    assert len(routes["saka_kurgans"]["stops"]) == 4 and routes["saka_kurgans"]["line"] is False
+    assert all(r["line"] is not False for r in routes.values())  # на карте только маршруты-последовательности
     assert len(routes["silk_cities"]["stops"]) == 6 and routes["silk_cities"]["line"] is True
 
 
@@ -314,7 +314,7 @@ def test_every_route_stop_has_a_located_source(client):
     import yaml
     data = yaml.safe_load((server.config.DATA_DIR / "routes.yaml").read_text(encoding="utf-8"))["routes"]
     api = {r["id"]: r for r in client.get("/api/routes?lang=kk").json()}
-    assert len(api) >= 9
+    assert len(api) >= 2
     for r in data:
         assert len(api[r["id"]]["stops"]) == len(r["stops"]), r["id"]
         for st in r["stops"]:

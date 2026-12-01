@@ -781,4 +781,3 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 @media (max-width: 640px) { .era, .routes { padding-left: 0; } .row-lbl { position: static; } }
 
 .lg-rline { display: inline-block; width: 18px; height: 0; border-top: 2.5px dashed #B4552F; margin-top: 7px; }
-.lg-rset { display: inline-block; width: 16px; height: 12px; border-radius: 6px; border: 1px dashed rgba(180, 85, 47, .6); background: rgba(180, 85, 47, .12); }

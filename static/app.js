@@ -554,12 +554,6 @@
     routeLayer = L.layerGroup();
     const pts = r.stops.map((s) => [s.lat, s.lon]);
     if (r.line !== false) L.polyline(pts, { color: "#B4552F", weight: 3, dashArray: "8 8", opacity: .85 }).addTo(routeLayer);
-    else {
-      // подборка памятников одной темы — не путь: вместо линии мягкая общая область вокруг памятников
-      const hull = convexHull(pts);
-      if (hull.length >= 3) L.polygon(hull, { color: "#B4552F", weight: 1, dashArray: "3 5", opacity: .45, fillColor: "#B4552F", fillOpacity: .07, interactive: false }).addTo(routeLayer);
-      pts.forEach((p) => L.circle(p, { radius: 22000, color: "#B4552F", weight: 0, fillColor: "#B4552F", fillOpacity: .1, interactive: false }).addTo(routeLayer));
-    }
     r.stops.forEach((s) => {
       const icon = L.divIcon({ className: "route-num", html: `<span>${s.n}</span>`, iconSize: [26, 26] });
       const dz = s.disputes.length ? `<div class="route-dz">⚖ ${s.disputes.map(esc).join("<br>⚖ ")}</div>` : "";
@@ -568,16 +562,6 @@
     });
     routeLayer.addTo(map);
     map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 7 });  // не приближать так, чтобы вокруг стало пусто
-  }
-  // выпуклая оболочка точек [lat, lon] (алгоритм монотонной цепи)
-  function convexHull(points) {
-    const p = [...points].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    if (p.length < 3) return p;
-    const cross = (o, a, b) => (a[1] - o[1]) * (b[0] - o[0]) - (a[0] - o[0]) * (b[1] - o[1]);
-    const lo = [], up = [];
-    for (const q of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
-    for (const q of [...p].reverse()) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
-    return lo.slice(0, -1).concat(up.slice(0, -1));
   }
   function renderEras() {
     $("#eras").innerHTML = `<span class="row-lbl">${esc(t("eras_lbl"))}</span>` + ERAS.map((e, i) => `<button data-i="${i}">${esc(e[st.lang])}</button>`).join("");
@@ -605,7 +589,7 @@
     if (lg.borders !== null) rows.push(row('<i class="lg-border"></i>', esc(t("lg_borders", { y: fmtYear(lg.borders) }))));
     if (lg.route) {
       rows.push(row('<i class="lg-route">1</i>', esc(lg.route)));
-      rows.push(lg.routeLine ? row('<i class="lg-rline"></i>', esc(t("lg_route_line"))) : row('<i class="lg-rset"></i>', esc(t("lg_route_set"))));
+      if (lg.routeLine) rows.push(row('<i class="lg-rline"></i>', esc(t("lg_route_line"))));
     }
     // легенду можно свернуть: клик по заголовку; выбор запоминается
     const pref = localStorage.getItem("mura_legend");
