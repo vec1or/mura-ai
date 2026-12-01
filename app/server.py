@@ -200,22 +200,27 @@ def did_you_know(lang: str = "ru"):
             "source": sources()[it["evidence"]["source"]].title_for(lang)}
 
 
+def prepare(q: str, ui: str, mode: str) -> tuple[str, list, str]:
+    """Язык ответа, найденные фрагменты и ключ кэша — одинаково для сервера и scripts/warm_cache.py."""
+    # отвечаем на языке вопроса (спросили по-русски на казахском сайте — ответ и доказательства по-русски)
+    lang = detect_lang(q, ui)
+    r = retriever()
+    hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
+    # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
+    hits = r.localize(hits, lang)
+    return lang, hits, (q if mode == "answer" else f"[{mode}] {q}")
+
+
 @app.post("/api/ask")
 def ask(body: AskIn):
     ui = body.lang if body.lang in config.LANGS else "ru"
     mode = body.mode if body.mode in MODES else "answer"
     q = body.q.strip()
-    # отвечаем на языке вопроса (спросили по-русски на казахском сайте — ответ и доказательства по-русски)
-    lang = detect_lang(q, ui)
     history = [{"role": h.get("role"), "content": str(h.get("content", ""))[:4000]}
                for h in body.history if h.get("role") in ("user", "assistant") and h.get("content")]
     if mode == "factcheck":
         history = []
-    r = retriever()
-    hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
-    # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
-    hits = r.localize(hits, lang)
-    cache_q = q if mode == "answer" else f"[{mode}] {q}"
+    lang, hits, cache_q = prepare(q, ui, mode)
     spots = set(matching_disputes(q))
 
     def stream():
