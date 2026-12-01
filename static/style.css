@@ -732,3 +732,27 @@ footer::before { height: 24px; top: 8px; background: url("/static/band-soft.svg"
 footer::after { top: 40px; background: linear-gradient(90deg, transparent, rgba(226, 184, 92, .28) 20%, rgba(226, 184, 92, .28) 80%, transparent); }
 footer { padding-top: 58px; }
 header::after { height: 12px; background: url("/static/band-soft.svg") left center / 80px 12px repeat-x; opacity: .3; }
+
+/* ===== кнопки: лёгкий объём и свечение при наведении ===== */
+.era button, .route-btn, .preset, .chip, .btn, .play-tabs button, .modes button, .lb-form button, .dz-more, .dz-ask {
+  transition: transform .18s ease, box-shadow .25s ease, background-color .2s, border-color .2s, color .2s; }
+.era button, .preset, .chip, .btn.ghost { background: linear-gradient(180deg, #FFFDF8, #F7F0E3); box-shadow: 0 1px 0 rgba(185, 134, 40, .18); }
+.era button:not(.on):hover, .preset:hover, .chip:hover, .btn.ghost:hover, .play-tabs button:not(.on):hover {
+  border-color: var(--gold); color: var(--ink); transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(226, 184, 92, .32), 0 6px 20px rgba(185, 134, 40, .42); }
+.era button.on { position: relative; padding-left: 22px; box-shadow: 0 0 0 1px var(--night), 0 4px 12px rgba(14, 34, 33, .25); }
+.era button.on::before { content: ""; position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--gold-lt); transform: rotate(45deg); }
+.era button.on:hover { box-shadow: 0 0 0 1px var(--night), 0 0 0 4px rgba(226, 184, 92, .35), 0 6px 16px rgba(14, 34, 33, .3); }
+/* маршруты — терракотовое свечение, в цвет линий маршрута на карте */
+.route-btn { background: linear-gradient(180deg, #FFFDF8, #FBF0EA); box-shadow: 0 1px 0 rgba(180, 85, 47, .2); }
+.route-btn:not(.on):hover { transform: translateY(-1px); background: #FFF7F2; box-shadow: 0 0 0 3px rgba(180, 85, 47, .2), 0 6px 20px rgba(180, 85, 47, .38); }
+.route-btn.on { box-shadow: 0 4px 14px rgba(180, 85, 47, .35); }
+/* тёмные и золотые кнопки — золотое сияние */
+.btn:not(.ghost):hover, .send:hover:not(:disabled), .modes button:hover { box-shadow: 0 0 0 3px rgba(226, 184, 92, .3), 0 6px 18px rgba(185, 134, 40, .35); transform: translateY(-1px); }
+.langs button:not(.on):hover { color: var(--gold-lt); text-shadow: 0 0 10px rgba(226, 184, 92, .6); }
+nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
+/* нажатие — лёгкое «вдавливание» */
+.era button:active, .route-btn:active, .preset:active, .chip:active, .btn:active, .play-tabs button:active, .send:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 2px rgba(14, 34, 33, .15); }
+/* фокус с клавиатуры — то же свечение */
+.era button:focus-visible, .route-btn:focus-visible, .preset:focus-visible, .chip:focus-visible, .btn:focus-visible, .play-tabs button:focus-visible, .modes button:focus-visible, .langs button:focus-visible, nav a:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px rgba(226, 184, 92, .55), 0 6px 16px rgba(185, 134, 40, .3); }
