@@ -204,3 +204,11 @@ def test_routes_use_source_coordinates_and_disputes(client):
     assert [s["source_id"] for s in r["stops"]] == ["arch_454", "arch_118", "arch_48"]
     assert all(-90 < s["lat"] < 90 and s["url"].startswith("https://") for s in r["stops"])
     assert r["stops"][1]["disputes"] and r["stops"][2]["disputes"]  # Буланты и Аныракай — спорные даты/командование
+
+
+def test_wikipedia_language_versions_are_not_swapped():
+    r = server.retriever()
+    ru = next(c for c in r.chunks if c.source_id == "wiki_kazakh_khanate" and c.lang == "ru" and "Керей" in c.text)
+    from app.retriever import Hit
+    assert r.localize([Hit(ru, 1.0)], "en")[0].chunk.id == ru.id   # разные статьи — без подмены
+    assert r.parallel("Основателями ханства были соправители Керей и Джанибек", "wiki_kazakh_khanate", "en") is None

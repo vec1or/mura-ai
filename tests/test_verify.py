@@ -82,3 +82,21 @@ def test_thousands_separators_match_across_languages():
     assert numbers("в 1727, 1728 гг.") == {"1727", "1728"}
     c = check_segment("С обеих сторон билось около 80 000 человек.", ["about 80,000 people fought"], [])
     assert c.ok
+
+
+def test_factcheck_ignores_numbers_from_users_text():
+    hits = [NS(chunk=NS(text="Built by order of Timur in 1389–1405."))]
+    segs = [_seg("[CONTRADICTED] «built by Genghis Khan in the 13th century» — sources say Timur.", ["by order of Timur"])]
+    assert not check_answer(segs, hits)[0].ok
+    assert check_answer(segs, hits, ignore=numbers("built by Genghis Khan in the 13th century"))[0].ok
+
+
+def test_century_derived_from_years_in_evidence():
+    q = ["The Mausoleum was built between 1389 and 1405 by order of Timur."]
+    assert check_segment("It was built in the late 14th – early 15th century.", q, []).ok
+    assert check_segment("Кесене XIV ғасырдың соңында салына бастады.", q, []).ok
+    assert check_segment("Строили в конце XIV века.", q, []).ok
+    # то же число без слова «век» — не засчитывается по году
+    assert not check_segment("В мавзолее 15 помещений.", q, []).ok
+    # век, не соответствующий годам, — не подтверждён
+    assert not check_segment("It was built in the 13th century.", q, []).ok

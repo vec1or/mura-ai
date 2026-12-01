@@ -28,7 +28,7 @@ from app.geo import places
 from app.lang import detect_lang
 from app.llm import Answer, generate, offline_answer
 from app.retriever import Retriever, search_claims
-from app.verify import check_answer
+from app.verify import check_answer, numbers
 
 log = logging.getLogger("mura.server")
 STATIC = Path(__file__).resolve().parent.parent / "static"
@@ -122,7 +122,7 @@ def video_for(source_ids: list[str]) -> dict | None:
     return None
 
 
-def answer_json(ans: Answer, lang: str) -> dict:
+def answer_json(ans: Answer, lang: str, ignore_numbers: set[str] | frozenset = frozenset()) -> dict:
     out = {"error": ans.error, "offline": ans.offline, "cached": ans.cached, "truncated": ans.truncated,
            "segments": [], "evidence": [], "related": [],
            "video": None}
@@ -135,7 +135,7 @@ def answer_json(ans: Answer, lang: str) -> dict:
     num = {hi: n for n, hi in enumerate(used, 1)}
     # видео — только от источников, на которые ответ действительно ссылается
     out["video"] = video_for([ans.hits[i].chunk.source_id for i in used])
-    checks = check_answer(ans.segments, ans.hits)
+    checks = check_answer(ans.segments, ans.hits, ignore_numbers)
     for seg, chk in zip(ans.segments, checks, strict=True):
         out["segments"].append({
             "text": seg.text,
@@ -229,7 +229,8 @@ def ask(body: AskIn):
 
         def final(ans):
             # ответ, карточки и параллельная фраза — на языке вопроса; подписи интерфейса — на языке сайта
-            return line({"type": "final", "answer": {**answer_json(ans, lang), "lang": lang,
+            ignore = numbers(q) if mode == "factcheck" else frozenset()
+            return line({"type": "final", "answer": {**answer_json(ans, lang, ignore), "lang": lang,
                                                       "disputes": [dispute_json(d, lang) for d in disputes() if d["id"] in spots]}})
 
         if not hits:

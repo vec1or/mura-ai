@@ -68,7 +68,7 @@ def main() -> int:
         lang, hits, key = server.prepare(q, ui, mode)
         if not hits:
             status = "нет в базе (кэш не нужен)"
-        elif server.cache().get(key, lang, None):
+        elif (c := server.cache().get(key, lang, None)) and [h.chunk.id for h in c.hits] == [h.chunk.id for h in hits]:
             status = "✓ в кэше"
         else:
             status = "— нет ответа"

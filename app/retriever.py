@@ -182,6 +182,9 @@ class Retriever:
         srcs = load_sources()
         self._titles = {sid: " ".join(s.title.values()).lower() for sid, s in srcs.items()}
         self._tier = {sid: s.tier for sid, s in srcs.items()}
+        # источники, у которых версии на разных языках — самостоятельные тексты (Википедия), а не переводы:
+        # для них нельзя подменять фрагмент «тем же абзацем на другом языке»
+        self._independent = {sid for sid, s in srcs.items() if (s.meta or {}).get("independent_langs")}
         self._by_src: dict[str, list[int]] = {}
         self._pos: dict[int, int] = {}
         for i, c in enumerate(self.chunks):
@@ -217,7 +220,7 @@ class Retriever:
         seen: set[int] = set()
         for h in hits:
             c = h.chunk
-            if c.lang != lang:
+            if c.lang != lang and c.source_id not in self._independent:
                 i = self._pos[c.id]
                 cands = [j for j in self._by_src.get(c.source_id, []) if self.chunks[j].lang == lang]
                 if cands:
@@ -242,6 +245,8 @@ class Retriever:
         и числа совпадают — иначе None (лучше не показать, чем показать не то место).
         """
         from app.verify import numbers  # локально: verify не зависит от поиска
+        if source_id in self._independent:
+            return None
         sents = [x for i in self._by_src.get(source_id, []) if self.chunks[i].lang == lang
                  for x in re.split(r"(?<=[.!?…])\s+", self.chunks[i].text) if len(x) > 20]
         if not sents or not quote.strip():

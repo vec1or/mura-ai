@@ -103,6 +103,7 @@ sources:
   - id: wiki_kazakh_khanate
     ref: 6
     tier: 3
+    meta: {independent_langs: true}  # языковые версии — разные статьи, не переводы
     collection: history
     topics: [kazakh_khanate]
     author: "Авторы Википедии / Wikipedia contributors"
@@ -123,6 +124,7 @@ sources:
   - id: wiki_saka
     ref: 7
     tier: 3
+    meta: {independent_langs: true}  # языковые версии — разные статьи, не переводы
     collection: history
     topics: [saka]
     author: "Авторы Википедии / Wikipedia contributors"
