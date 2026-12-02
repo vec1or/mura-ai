@@ -123,7 +123,7 @@ The tests also verify that every quote in the curated claim registry (`data/clai
    - Mausoleum of Khoja Ahmed Yasawi;
    - Silk Roads: the Chang'an–Tianshan Corridor;
    - Petroglyphs of Tanbaly (Tamgaly);
-   - Underground mosques of Mangystau.
+   - Rock Mosques and Associated Sacred Sites of Mangystau (2026).
 
    Also 14 Intangible Cultural Heritage elements involving Kazakhstan.
 2. **Margulan Institute of Archaeology**, Archaeology.kz catalogue: monument descriptions with authors and publication ("Geography of Sacred Places of Kazakhstan", 2017). Collected with `scripts/fetch_archaeology.py`.
