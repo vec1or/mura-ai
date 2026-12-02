@@ -849,3 +849,8 @@ html[lang="en"] #map::before { content: "N"; }
 
 /* перевод Mura AI под оригинальной цитатой — отличается от издательской параллели (пунктирная граница, курсив) */
 .ev .par blockquote.mt { border-left-style: dashed; border-left-color: var(--gold); background: #FBF7EE; font-style: italic; }
+
+.ev .full .orig-tg, .dv .dv-tg { display: inline-block; margin-top: 8px; border: 0; background: none; color: var(--teal); font: inherit; font-size: .78rem; font-weight: 600; padding: 0; cursor: pointer; }
+.ev .full-tr { font-style: italic; }
+.ev .acts .gtr { color: var(--teal); }
+.dv blockquote.mt { font-style: italic; }

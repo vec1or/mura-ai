@@ -99,14 +99,28 @@
     const vs = d.versions.map((v) => {
       const e = v.evidence;
       const q = e ? (e.quotes[0] || "") : "";
+      const orig = `${esc(q)}${q.length >= 180 ? "…" : ""}`;
+      // фрагмент на другом языке — показываем перевод (издательский или Mura AI), оригинал по кнопке
+      const quote = e && e.parallel && e.lang !== st.lang
+        ? `<blockquote class="mt">${esc(e.parallel.text)}</blockquote>
+           <blockquote class="dv-orig hidden">${orig}</blockquote>
+           <button class="dv-tg" type="button" data-l="${esc(e.lang.toUpperCase())}">${esc(t("show_orig"))} (${esc(e.lang.toUpperCase())})</button>`
+        : `<blockquote>${orig}</blockquote>`;
       return `<div class="dv"><div class="dv-label">${esc(v.label)}</div>
-        ${e ? `<blockquote>${esc(q)}${q.length >= 180 ? "…" : ""}</blockquote>
+        ${e ? `${quote}
         <div class="dv-src"><span class="tag tlang">${esc(e.lang.toUpperCase())}</span> ${esc(e.title)} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : ""}</div>`;
     }).join("");
     return `<details class="dispute k-${esc(d.kind)}"${open ? " open" : ""}><summary><span class="dz-tag">${esc(t(d.kind === "namesake" ? "dz_namesake" : "dz_date"))}</span> ${esc(d.title)}</summary>
       <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div>
       <button class="btn ghost dz-ask" data-q="${esc(d.title)}">💬 ${esc(t("dig_deeper"))}</button></details>`;
   }
+  // «Показать оригинал / перевод» в спорных точках (и в ленте, и в ответе) — одним делегированным обработчиком
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".dv-tg"); if (!b) return;
+    const dv = b.closest(".dv"), tr = $("blockquote.mt", dv), or = $(".dv-orig", dv);
+    const showOrig = or.classList.contains("hidden"); or.classList.toggle("hidden", !showOrig); tr.classList.toggle("hidden", showOrig);
+    b.textContent = showOrig ? t("show_tr") : `${t("show_orig")} (${b.dataset.l})`;
+  });
   let dzShown = null;
   async function loadDisputes(next) {
     const box = $("#disputes"); if (!box) return;
@@ -416,8 +430,13 @@
       <div class="title">${esc(c.title)}</div><div class="author">${esc(c.author)}</div>
       <blockquote>${esc(quote)}</blockquote>
       ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc(c.parallel.mt ? (I18N.mt_label || {})[c.parallel.lang] || "" : (I18N.parallel || {})[c.parallel.lang] || t("parallel"))}<blockquote${c.parallel.mt ? ' class="mt"' : ""}>${esc(c.parallel.text)}</blockquote></div>` : ""}
-      <div class="full">${highlight(c.text, c.quotes || [])}</div>
-      <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a>${c.has_place ? `<button class="to-map" data-id="${esc(c.source_id)}">📍 ${esc(t("on_map"))}</button>` : ""}</div>
+      ${c.parallel && c.parallel.full
+        ? `<div class="full"><div class="full-tr">${highlight(c.parallel.full, c.parallel.full_hl || [])}</div>
+            <div class="full-orig hidden">${highlight(c.text, c.quotes || [])}</div>
+            <button class="orig-tg" type="button" data-l="${esc(c.lang.toUpperCase())}">${esc(t("show_orig"))} (${esc(c.lang.toUpperCase())})</button></div>`
+        : `<div class="full">${highlight(c.text, c.quotes || [])}</div>`}
+      <div class="acts"><button class="tg">${esc(t("open_full"))}</button>${c.lang !== st.lang && !c.parallel
+        ? `<a class="gtr" href="https://translate.google.com/?sl=${c.lang}&tl=${st.lang}&op=translate&text=${encodeURIComponent((c.quotes && c.quotes[0]) || c.text.slice(0, 1500))}" target="_blank" rel="noopener" title="${esc(t("gtr_tip"))}">${esc(t("gtr"))} ↗</a>` : ""}<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a>${c.has_place ? `<button class="to-map" data-id="${esc(c.source_id)}">📍 ${esc(t("on_map"))}</button>` : ""}</div>
     </div>`;
   }
   const videoBlock = (v) => v && /^[A-Za-z0-9_-]{11}$/.test(v.youtube) ? `<div class="evh">▶ ${esc(t("video"))}</div>
@@ -425,6 +444,11 @@
     <div class="hint" style="margin:4px 0 14px">${esc(v.credit || "UNESCO")} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : "";
   const bindCards = (root) => {
     $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
+    $$(".ev .orig-tg", root).forEach((b) => b.onclick = () => {
+      const f = b.closest(".full"); const tr = $(".full-tr", f), or = $(".full-orig", f);
+      const showOrig = or.classList.contains("hidden"); or.classList.toggle("hidden", !showOrig); tr.classList.toggle("hidden", showOrig);
+      b.textContent = showOrig ? t("show_tr") : `${t("show_orig")} (${b.dataset.l || ""})`.replace(" ()", "");
+    });
     $$(".ev .to-map", root).forEach((b) => b.onclick = () => goToPlace(b.dataset.id));
   };
   // из ответа — на карту: «Все эпохи», приближение к памятнику и его карточка

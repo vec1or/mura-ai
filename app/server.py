@@ -9,6 +9,7 @@ import json
 import logging
 import queue
 import random
+import re
 import sqlite3
 import threading
 from contextlib import asynccontextmanager
@@ -87,11 +88,54 @@ def _yaml(name: str):
 
 
 # ---------------- сериализация ----------------
+# Издатели и лицензии в подписях источников — на языке сайта. Имена авторов и названия цитируемых
+# изданий остаются как в оригинале (библиографическая запись), переводятся только служебные слова.
+_META = [
+    ("UNESCO Intangible Cultural Heritage", {"ru": "Нематериальное культурное наследие ЮНЕСКО", "kk": "ЮНЕСКО материалдық емес мәдени мұрасы"}),
+    ("UNESCO World Heritage Centre", {"ru": "Центр всемирного наследия ЮНЕСКО", "kk": "ЮНЕСКО Бүкіләлемдік мұра орталығы"}),
+    ("Description CC-BY-SA IGO 3.0", {"ru": "Описание: CC-BY-SA IGO 3.0", "kk": "Сипаттама: CC-BY-SA IGO 3.0"}),
+    ("Институт археологии им. А.Х. Маргулана",
+     {"kk": "Ә.Х. Марғұлан атындағы Археология институты", "en": "A.Kh. Margulan Institute of Archaeology"}),
+    ("Официальный сайт музея-заповедника", {"kk": "Музей-қорықтың ресми сайты", "en": "Official website of the museum-reserve"}),
+    ("Авторы Википедии / Wikipedia contributors", {"ru": "Авторы Википедии", "kk": "Уикипедия авторлары", "en": "Wikipedia contributors"}),
+    ("Музей-заповедник «Отырар» / Otyrar Museum-Reserve",
+     {"ru": "Музей-заповедник «Отырар»", "kk": "«Отырар» музей-қорығы", "en": "Otyrar Museum-Reserve"}),
+    ("; изд.: ", {"kk": "; басылым: ", "en": "; publ.: "}),
+    ("По изданию: ", {"kk": "Басылым бойынша: ", "en": "Edition: "}),
+]
+_INSCRIBED = re.compile(r"UNESCO, Representative List of the Intangible Cultural Heritage of Humanity \(inscribed (\d{4})\)")
+
+
+def meta_text(text: str | None, lang: str, author: bool = False) -> str | None:
+    if not text:
+        return text
+    for src, tr in _META:
+        if src in text and lang in tr:
+            text = text.replace(src, tr[lang])
+    if lang == "ru":
+        text = _INSCRIBED.sub(r"ЮНЕСКО, Репрезентативный список нематериального культурного наследия человечества (включено в \1 г.)", text)
+    elif lang == "kk":
+        text = _INSCRIBED.sub(r"ЮНЕСКО, Адамзаттың материалдық емес мәдени мұрасының репрезентативтік тізімі (\1 жылы енгізілген)", text)
+    # «К. М. Байпаков / K. M. Baipakov» — одно имя на двух языках: на английском — латиницей, иначе — кириллицей
+    if author and " / " in text and "/" not in text.replace(" / ", "", 1):
+        left, right = text.split(" / ", 1)
+        tail = right.split(", ", 1)
+        if len(tail) == 2:
+            text = (tail[0] if lang == "en" else left) + ", " + tail[1]
+        else:
+            text = right if lang == "en" else left
+    return text
+
+
 def source_card(c: Chunk, lang: str, n: int | None = None, quotes: list[str] | None = None) -> dict:
     s = sources()[c.source_id]
+    # заголовок — на языке сайта, если у издателя есть официальное название на нём; у независимых
+    # статей (Википедия: kk/ru/en — разные тексты) — название именно той статьи, откуда фрагмент
+    own = (s.meta or {}).get("independent_langs") or lang not in s.title
     return {
-        "n": n, "source_id": s.id, "title": s.title_for(c.lang), "author": s.author, "tier": s.tier,
-        "type": c.type, "lang": c.lang, "url": s.url_for(c.lang), "license": s.license, "section": c.section,
+        "n": n, "source_id": s.id, "title": s.title_for(c.lang) if own else s.title[lang],
+        "author": meta_text(s.author, lang, author=True), "tier": s.tier,
+        "type": c.type, "lang": c.lang, "url": s.url_for(c.lang), "license": meta_text(s.license, lang), "section": c.section,
         "text": c.text, "quotes": [q for q in (quotes or []) if q and q.strip()],
         "region": (s.meta or {}).get("location", ""), "period": (s.meta or {}).get("period", ""),
         "video": videos().get(s.id, {}).get("youtube"),
@@ -107,10 +151,16 @@ def parallel_for(c: Chunk, lang: str, quotes: list[str] | None) -> dict | None:
         return None
     text = retriever().parallel(q, c.source_id, lang)
     if text:
-        return {"lang": lang, "text": text}
-    # официальной версии на языке сайта нет — перевод Mura AI процитированных предложений (data/translations.json)
-    mt = translate_quote(c.source_id, q, lang)
-    return {"lang": lang, "text": mt, "mt": True} if mt else None
+        # «Весь фрагмент» — тот же абзац в издательской версии на языке сайта, с подсвеченной фразой
+        full = retriever().passage_with(text, c.source_id, lang)
+        return {"lang": lang, "text": text, "full": full, "full_hl": [text] if full else []}
+    # официальной версии на языке сайта нет — перевод Mura AI (data/translations.json): цитата и весь фрагмент
+    mt = translate_quote(c.source_id, q, lang, c.lang, c.text)
+    if not mt:
+        return None
+    full = translate_text(c.source_id, c.text, lang, c.lang)
+    hl = [x for x in (translate_quote(c.source_id, qq, lang, c.lang, c.text) for qq in (quotes or []) if qq and qq.strip()) if x]
+    return {"lang": lang, "text": mt, "mt": True, "full": full, "full_hl": hl}
 
 
 @lru_cache(maxsize=1)
@@ -119,15 +169,55 @@ def _translations() -> dict:
     return json.loads(p.read_text(encoding="utf-8")).get("sources", {}) if p.exists() else {}
 
 
-def translate_quote(source_id: str, quote: str, lang: str) -> str | None:
-    """Перевод цитаты по предложениям: берутся предложения источника, которые цитата затрагивает."""
+def _norm(s: str) -> str:
+    return " ".join(s.split()).lower()
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?…])\s+", text) if s.strip()]
+
+
+def translate_quote(source_id: str, quote: str, lang: str, src: str = "en", context: str | None = None) -> str | None:
+    """Перевод цитаты по предложениям: берутся предложения источника, которые цитата затрагивает.
+
+    С context (текст фрагмента) предложения выбираются по месту цитаты во фрагменте — точно,
+    без ложных совпадений коротких обрывков вроде «1723 г.»."""
     rows = _translations().get(source_id)
-    if not rows or lang not in ("ru", "kk"):
+    if not rows or lang == src or not rows[0].get(lang) or not rows[0].get(src):
         return None
-    norm = lambda s: " ".join(s.split()).lower()  # noqa: E731
-    qn = norm(quote)
-    hit = [r[lang] for r in rows if (en := norm(r["en"])) and (qn in en or en in qn or en[:60] in qn or qn[:60] in en)]
+    qn = _norm(quote)
+    if context:
+        by = {_norm(r[src]): r[lang] for r in rows}
+        sents = [_norm(s) for s in _sentences(context)]
+        start = " ".join(sents).find(qn)
+        if start >= 0:
+            out, pos = [], 0
+            for s in sents:
+                if pos < start + len(qn) and start < pos + len(s):
+                    if s not in by:
+                        out = []
+                        break
+                    out.append(by[s])
+                pos += len(s) + 1
+            if out:
+                return " ".join(out)
+    hit = [r[lang] for r in rows if len(o := _norm(r[src])) >= 15 and (qn in o or o in qn or o[:60] in qn or qn[:60] in o)]
     return " ".join(hit) or None
+
+
+def translate_text(source_id: str, text: str, lang: str, src: str) -> str | None:
+    """Весь фрагмент — предложение за предложением; если хоть одного перевода нет — None (не смешиваем языки)."""
+    rows = _translations().get(source_id)
+    if not rows or lang == src or not rows[0].get(lang) or not rows[0].get(src):
+        return None
+    by = {_norm(r[src]): r[lang] for r in rows}
+    out = []
+    for sent in _sentences(text):
+        t = by.get(_norm(sent))
+        if t is None:
+            return None
+        out.append(t)
+    return " ".join(out) or None
 
 
 @lru_cache(maxsize=1)
@@ -441,7 +531,8 @@ def api_sources(lang: str = "ru"):
     for s in sources().values():
         # поиск по библиотеке — по названиям на всех языках («Taraz» находит «Тараз» на русском сайте)
         names = " ".join(dict.fromkeys(s.title_for(lg) for lg in config.LANGS))
-        out.append({"id": s.id, "title": s.title_for(lang), "names": names, "author": s.author, "tier": s.tier, "license": s.license,
+        out.append({"id": s.id, "title": s.title_for(lang), "names": names,
+                    "author": meta_text(s.author, lang, author=True), "tier": s.tier, "license": meta_text(s.license, lang),
                     "url": s.url_for(lang), "langs": sorted(langs.get(s.id, {})), "fragments": sum(langs.get(s.id, {}).values()),
                     "has_place": (s.meta or {}).get("lat") not in (None, "")})
     out.sort(key=lambda x: (x["tier"], x["title"]))

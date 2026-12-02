@@ -246,6 +246,11 @@ class Retriever:
                 out.append(h)
         return out
 
+    def passage_with(self, sentence: str, source_id: str, lang: str) -> str | None:
+        """Фрагмент той же статьи на языке lang, в котором стоит это предложение (для «Весь фрагмент»)."""
+        return next((self.chunks[i].text for i in self._by_src.get(source_id, [])
+                     if self.chunks[i].lang == lang and sentence in self.chunks[i].text), None)
+
     def parallel(self, quote: str, source_id: str, lang: str) -> str | None:
         """Та же фраза из той же статьи на другом языке (статьи каталога переведены самим издателем).
 

@@ -334,3 +334,47 @@ def test_quote_translation_for_english_only_source():
     kk = server.translate_quote("ich_aitys", q, "kk")
     assert ru and ru.startswith("Айтыс — это состязание") and kk and "суырыпсалма" in kk
     assert server.translate_quote("ich_aitys", q, "en") is None and server.translate_quote("arch_45", q, "ru") is None
+
+
+def test_full_fragment_translation_never_mixes_languages():
+    from app.corpus import read_chunks
+    chunks = [c for c in read_chunks() if c.source_id in ("ich_assyk", "sci_bilyalova_2018", "unesco_yasawi")]
+    assert {c.source_id for c in chunks} == {"ich_assyk", "sci_bilyalova_2018", "unesco_yasawi"}
+    for c in chunks:
+        for lang in {"kk", "ru", "en"} - {c.lang}:
+            full = server.translate_text(c.source_id, c.text, lang, c.lang)
+            assert full, (c.source_id, c.lang, lang)
+            if lang == "en":
+                assert not __import__("re").search(r"[А-Яа-яЁё]{4,}", full), (c.source_id, full[:80])
+    # фрагмент с незнакомым предложением — целиком без перевода, а не наполовину
+    c = chunks[0]
+    assert server.translate_text(c.source_id, c.text + " Completely unknown sentence here.", "ru", c.lang) is None
+
+
+def test_quote_translation_from_russian_original():
+    q = "Казахское ханство"
+    from app.corpus import read_chunks
+    c = next(c for c in read_chunks() if c.source_id == "sci_bilyalova_2018")
+    first = __import__("re").split(r"(?<=[.!?…])\s+", c.text)[0]
+    kk = server.translate_quote(c.source_id, first, "kk", "ru")
+    en = server.translate_quote(c.source_id, first, "en", "ru")
+    assert kk and __import__("re").search(r"[әғқңөұүһі]", kk, __import__("re").I) and en and q not in en
+
+
+def test_quote_translation_uses_position_in_fragment():
+    # короткие обрывки («1723 ж.») не должны подмешиваться к чужим цитатам: предложения берутся по месту цитаты
+    from app.corpus import read_chunks
+    c = next(c for c in read_chunks() if c.source_id == "arch_454" and c.lang == "kk" and "Ордабасы – халықтың" in c.text)
+    q = "Ордабасы – халықтың береке-бірлігінің, тәуелсіздігі мен бостандығының нышаны."
+    ru = server.translate_quote(c.source_id, q, "ru", "kk", c.text)
+    assert ru == "Ордабасы — символ согласия и единства народа, его независимости и свободы."
+
+
+def test_source_meta_in_site_language():
+    lic = "UNESCO, Representative List of the Intangible Cultural Heritage of Humanity (inscribed 2016)"
+    assert server.meta_text(lic, "ru").endswith("(включено в 2016 г.)")
+    assert "2016 жылы" in server.meta_text(lic, "kk") and server.meta_text(lic, "en") == lic
+    assert server.meta_text("К. М. Байпаков / K. M. Baipakov, Archaeology.kz", "en", author=True) == "K. M. Baipakov, Archaeology.kz"
+    assert server.meta_text("К. М. Байпаков / K. M. Baipakov, Archaeology.kz", "kk", author=True) == "К. М. Байпаков, Archaeology.kz"
+    # «/» внутри библиографической записи лицензии не трогаем
+    assert " / Под ред." in server.meta_text("Книга / Под ред. X", "en")

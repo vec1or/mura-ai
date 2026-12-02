@@ -96,8 +96,8 @@ def test_claims_registry_evidence_exists():
             assert not _evidence_exists(ev), (c["id"], ev["contains"])
 
 
-def test_mura_translations_cover_english_only_sources():
-    # перевод Mura AI: для каждого предложения английских источников без ru/kk — оба перевода, на своём языке
+def test_mura_translations_cover_single_language_sources():
+    # перевод Mura AI: каждое предложение источника без официальных версий — на всех трёх языках, каждый на своём
     import json
     import re
     data = json.loads((config.DATA_DIR / "translations.json").read_text(encoding="utf-8"))["sources"]
@@ -110,3 +110,4 @@ def test_mura_translations_cover_english_only_sources():
             assert not re.search(r"[A-Za-z]{4,}\s+[A-Za-z]{4,}\s+[A-Za-z]{4,}", r["ru"] + " " + r["kk"]), (sid, r["en"][:40])
             if len(r["kk"]) > 60:
                 assert kk_letters.search(r["kk"]), (sid, r["kk"][:40])
+            assert not re.search(r"[А-Яа-яЁё]{3,}", r["en"]), (sid, r["en"][:40])
