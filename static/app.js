@@ -502,7 +502,11 @@
   // плавный переход к памятнику: страница карты проявляется → прокрутка к карте → общий вид →
   // перелёт к памятнику → пульсирующее кольцо на месте и карточка памятника
   async function goToPlace(id) {
-    location.hash = "#explore";
+    // сначала даём сработать смене раздела (route прокручивает страницу наверх), и только потом едем к карте —
+    // иначе, если карта уже загружена, прокрутка к ней тут же отменялась и страница оставалась вверху
+    if (location.hash !== "#explore") {
+      await new Promise((r) => { addEventListener("hashchange", () => setTimeout(r, 0), { once: true }); location.hash = "#explore"; });
+    }
     for (let k = 0; k < 50 && (!map || !st.places.length); k++) await new Promise((r) => setTimeout(r, 100));
     const p = st.places.find((x) => x.id === id); if (!p || !map) return;
     st.allEras = true; $("#year").value = 2000; drawPlaces();
