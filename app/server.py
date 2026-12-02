@@ -106,7 +106,28 @@ def parallel_for(c: Chunk, lang: str, quotes: list[str] | None) -> dict | None:
     if not q or c.lang == lang or not _ret:
         return None
     text = retriever().parallel(q, c.source_id, lang)
-    return {"lang": lang, "text": text} if text else None
+    if text:
+        return {"lang": lang, "text": text}
+    # официальной версии на языке сайта нет — перевод Mura AI процитированных предложений (data/translations.json)
+    mt = translate_quote(c.source_id, q, lang)
+    return {"lang": lang, "text": mt, "mt": True} if mt else None
+
+
+@lru_cache(maxsize=1)
+def _translations() -> dict:
+    p = config.DATA_DIR / "translations.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("sources", {}) if p.exists() else {}
+
+
+def translate_quote(source_id: str, quote: str, lang: str) -> str | None:
+    """Перевод цитаты по предложениям: берутся предложения источника, которые цитата затрагивает."""
+    rows = _translations().get(source_id)
+    if not rows or lang not in ("ru", "kk"):
+        return None
+    norm = lambda s: " ".join(s.split()).lower()  # noqa: E731
+    qn = norm(quote)
+    hit = [r[lang] for r in rows if (en := norm(r["en"])) and (qn in en or en in qn or en[:60] in qn or qn[:60] in en)]
+    return " ".join(hit) or None
 
 
 @lru_cache(maxsize=1)

@@ -326,3 +326,11 @@ def test_routes_have_known_order():
     import yaml
     for r in yaml.safe_load((server.config.DATA_DIR / "routes.yaml").read_text(encoding="utf-8"))["routes"]:
         assert r.get("order", "way") in {"way", "time"}, r["id"]
+
+
+def test_quote_translation_for_english_only_source():
+    q = "Aitysh/Aitys is a contest centred on improvised oral poetry spoken or sung to the accompaniment of traditional musical instruments"
+    ru = server.translate_quote("ich_aitys", q, "ru")
+    kk = server.translate_quote("ich_aitys", q, "kk")
+    assert ru and ru.startswith("Айтыс — это состязание") and kk and "суырыпсалма" in kk
+    assert server.translate_quote("ich_aitys", q, "en") is None and server.translate_quote("arch_45", q, "ru") is None

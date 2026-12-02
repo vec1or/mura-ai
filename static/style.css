@@ -846,3 +846,6 @@ html[lang="en"] #map::before { content: "N"; }
 /* длинные названия в библиотеке переносятся, а не обрезаются */
 .lib-main a { overflow-wrap: anywhere; }
 .lb-err { display: block; width: 100%; color: var(--bad); margin-top: 4px; }
+
+/* перевод Mura AI под оригинальной цитатой — отличается от издательской параллели (пунктирная граница, курсив) */
+.ev .par blockquote.mt { border-left-style: dashed; border-left-color: var(--gold); background: #FBF7EE; font-style: italic; }

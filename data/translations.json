@@ -1,0 +1,805 @@
+{
+ "_note": "Перевод Mura AI (не издательский): английские тексты ЮНЕСКО без официальных ru/kk версий, по предложениям. Показывается под оригинальной цитатой с пометкой «перевод Mura AI».",
+ "sources": {
+  "ich_aitys": [
+   {
+    "en": "Aitysh/Aitys is a contest centred on improvised oral poetry spoken or sung to the accompaniment of traditional musical instruments – the Kazakh dombra or Kyrgyz komuz.",
+    "ru": "Айтыс — это состязание в импровизированной устной поэзии, которую произносят или поют под аккомпанемент традиционных музыкальных инструментов — казахской домбры или кыргызского комуза.",
+    "kk": "Айтыс — қазақтың домбырасы немесе қырғыздың қомузы сияқты дәстүрлі музыкалық аспаптардың сүйемелдеуімен айтылатын не орындалатын суырыпсалма ауыз әдебиеті сайысы."
+   },
+   {
+    "en": "Two performers (akyns) compete with one other to improvise verses on topical themes in a battle of wits that alternates between humorous ripostes and penetrating philosophical reflections.",
+    "ru": "Два исполнителя (акына) соревнуются друг с другом, импровизируя стихи на злободневные темы в настоящей битве остроумия, где шутливые ответы чередуются с глубокими философскими размышлениями.",
+    "kk": "Екі орындаушы (ақын) өзекті тақырыптарға өлең шығарып жарысады: бұл тапқырлық сайысында әзіл-қалжың жауаптар терең философиялық толғаныстармен алмасып отырады."
+   },
+   {
+    "en": "During the competition, the performers sit opposite one another improvising a dialogue on topics chosen by the audience.",
+    "ru": "Во время состязания исполнители сидят друг напротив друга и импровизируют диалог на темы, которые выбирает публика.",
+    "kk": "Сайыс кезінде ақындар бір-біріне қарама-қарсы отырып, тыңдаушылар таңдаған тақырыптарда суырыпсалма диалог құрады."
+   },
+   {
+    "en": "The winner is the performer considered to have demonstrated the best musical skills, rhythm, originality, resourcefulness, wisdom and wit.",
+    "ru": "Побеждает тот, кто, по общему мнению, показал лучшее музыкальное мастерство, чувство ритма, оригинальность, находчивость, мудрость и остроумие.",
+    "kk": "Жеңімпаз — музыкалық шеберлігі, ырғақ сезімі, өзіндік ерекшелігі, тапқырлығы, даналығы мен ұшқыр ойы ең жақсы деп танылған ақын."
+   },
+   {
+    "en": "The most meaningful and witty expressions often become popular sayings.",
+    "ru": "Самые меткие и остроумные выражения часто становятся поговорками.",
+    "kk": "Ең мағыналы әрі ұтымды сөздер жиі халық арасында мәтелге айналады."
+   },
+   {
+    "en": "The element is practised on a variety of occasions, ranging from local festivities to nationwide events, where practitioners often use the contest to raise important social issues.",
+    "ru": "Айтыс проводится по самым разным поводам — от местных праздников до общенациональных событий, и исполнители часто используют состязание, чтобы поднять важные общественные вопросы.",
+    "kk": "Айтыс жергілікті мерекелерден бастап жалпыұлттық шараларға дейін әртүрлі жағдайда өтеді, ақындар оны маңызды қоғамдық мәселелерді көтеру үшін жиі пайдаланады."
+   },
+   {
+    "en": "Although it was traditionally performed only by men, many women now participate in Aitysh/Aitys and use the contest to express women's aspirations and viewpoints.",
+    "ru": "Хотя традиционно айтыс исполняли только мужчины, сегодня в нём участвует много женщин, которые выражают в нём женские стремления и взгляды.",
+    "kk": "Дәстүр бойынша айтысқа тек ер адамдар шыққанымен, бүгінде оған көптеген әйелдер қатысып, әйелдердің арман-мүддесі мен көзқарасын жеткізеді."
+   },
+   {
+    "en": "Today, Aitysh/Aitys is a very popular cultural component of Kyrgyzstan's and Kazakhstan's multi-ethnic societies and constitutes a vital part of the identity of bearer communities.",
+    "ru": "Сегодня айтыс — очень популярная часть культуры многонациональных обществ Кыргызстана и Казахстана и важная часть идентичности сообществ — его носителей.",
+    "kk": "Бүгінде айтыс — Қырғызстан мен Қазақстанның көпұлтты қоғамдарындағы аса танымал мәдени құбылыс әрі оны ұстанатын қауымдардың болмысының маңызды бөлігі."
+   },
+   {
+    "en": "Older performers teach and transmit their knowledge and skills to younger generations.",
+    "ru": "Старшие исполнители учат молодое поколение и передают ему свои знания и умения.",
+    "kk": "Аға буын ақындар білімі мен шеберлігін жас ұрпаққа үйретіп, мұра етіп қалдырады."
+   }
+  ],
+  "ich_assyk": [
+   {
+    "en": "Kazakh traditional Assyk games are an ancient tradition in Kazakhstan.",
+    "ru": "Казахские традиционные игры в асыки — древняя традиция Казахстана.",
+    "kk": "Қазақтың дәстүрлі асық ойындары — Қазақстандағы ежелгі дәстүр."
+   },
+   {
+    "en": "Each player has their own set of 'Assyks', traditionally made out of the talus bone of a sheep, and a 'Saka' dyed in bright colours.",
+    "ru": "У каждого игрока есть свой набор асыков, традиционно сделанных из таранной кости овцы, и «сака», окрашенная в яркие цвета.",
+    "kk": "Әр ойыншының дәстүр бойынша қойдың асығынан жасалған өз асықтары және ашық түске боялған «сақасы» болады."
+   },
+   {
+    "en": "Players use their Assyk to knock out other Assyks from the field, and the focus is on the position of the bone.",
+    "ru": "Игроки своим асыком выбивают другие асыки с поля, и главное в игре — положение кости.",
+    "kk": "Ойыншылар өз асығымен басқа асықтарды алаңнан ұрып шығарады, ойында асықтың қалай түскені маңызды."
+   },
+   {
+    "en": "The community concerned comprises most of the population of Kazakhstan, including members of the Federation 'Assyk Atu' Game as well as the larger community of practitioners, mainly children aged between four and eighteen.",
+    "ru": "Сообщество носителей охватывает бо́льшую часть населения Казахстана, включая членов Федерации игры «Асык ату», а также более широкий круг играющих — в основном детей от четырёх до восемнадцати лет.",
+    "kk": "Бұл мұраның иелері — Қазақстан халқының басым бөлігі, соның ішінде «Асық ату» ойыны федерациясының мүшелері және негізінен төрт пен он сегіз жас аралығындағы балалардан тұратын кең ойыншылар қауымы."
+   },
+   {
+    "en": "The element is an outdoor activity that helps develop children's analytical thinking and physical state, fostering friendship and social inclusiveness.",
+    "ru": "Это игра на открытом воздухе, которая развивает у детей аналитическое мышление и физическую форму, укрепляет дружбу и социальное единство.",
+    "kk": "Бұл — балалардың аналитикалық ойлауы мен дене бітімін дамытып, достық пен әлеуметтік бірлікті нығайтатын ашық ауадағы ойын."
+   },
+   {
+    "en": "It is also a good model for positive collaboration, uniting people regardless of their age, ethnic background or religious affiliation.",
+    "ru": "Это также хороший пример позитивного сотрудничества, объединяющего людей независимо от возраста, этнического происхождения или вероисповедания.",
+    "kk": "Сонымен бірге ол жасына, ұлтына немесе дініне қарамастан адамдарды біріктіретін игі ынтымақтастықтың жақсы үлгісі."
+   },
+   {
+    "en": "It is widely practised at festive celebrations and gatherings, and the community plays a key role in safeguarding the practice, as well as in popularizing it among other ethnic groups in Kazakhstan, turning it into a national symbol of childhood.",
+    "ru": "В асыки широко играют на праздниках и собраниях; сообщество играет ключевую роль в сохранении игры и её популяризации среди других народов Казахстана, превращая её в национальный символ детства.",
+    "kk": "Асық ойыны мерекелер мен жиындарда кеңінен ойналады; қауым бұл дәстүрді сақтауда және оны Қазақстандағы басқа ұлттар арасында насихаттауда басты рөл атқарып, оны балалықтың ұлттық символына айналдыруда."
+   },
+   {
+    "en": "It is transmitted from older boys to younger ones through observation, as well as through radio and TV documentaries aimed at encouraging children to play Assyk and acquainting people with their cultural heritage.",
+    "ru": "Игра передаётся от старших мальчиков к младшим через наблюдение, а также через радио- и телепередачи, которые побуждают детей играть в асыки и знакомят людей с их культурным наследием.",
+    "kk": "Ойын үлкен балалардан кішілерге көру арқылы, сондай-ақ балаларды асық ойнауға ынталандырып, адамдарды мәдени мұрамен таныстыратын радио және теледеректі бағдарламалар арқылы беріледі."
+   }
+  ],
+  "ich_betashar": [
+   {
+    "en": "In Kazakhstan, the Betashar ritual is the ceremony of revealing the bride's face during a wedding ceremony.",
+    "ru": "В Казахстане беташар — это обряд открытия лица невесты во время свадьбы.",
+    "kk": "Қазақстанда беташар — үйлену тойы кезінде келіннің бетін ашу рәсімі."
+   },
+   {
+    "en": "It originated in medieval times, when the groom rarely saw his future bride before the wedding.",
+    "ru": "Он возник в Средние века, когда жених редко видел будущую невесту до свадьбы.",
+    "kk": "Бұл рәсім күйеу жігіт болашақ қалыңдығын тойға дейін сирек көретін орта ғасырларда пайда болған."
+   },
+   {
+    "en": "At the beginning of the ceremony, the bride's mother dresses her in the traditional Kazakh headdress and a veil.",
+    "ru": "В начале обряда мать невесты надевает на неё традиционный казахский головной убор и покрывало.",
+    "kk": "Рәсімнің басында қалыңдықтың анасы оған дәстүрлі қазақ бас киімі мен жаулық жамылғысын кигізеді."
+   },
+   {
+    "en": "She is escorted into the hall, where the guests await her appearance.",
+    "ru": "Невесту вводят в зал, где гости ждут её появления.",
+    "kk": "Келінді қонақтар күтіп отырған залға алып кіреді."
+   },
+   {
+    "en": "The 'akyn' (the singer and leader of ceremony) starts the bridal song, praising the groom's family and ancestors.",
+    "ru": "Акын (певец и ведущий обряда) начинает свадебную песню, восхваляя семью и предков жениха.",
+    "kk": "Ақын (әнші әрі рәсімді жүргізуші) күйеу жақтың әулеті мен ата-бабасын мадақтап, беташар жырын бастайды."
+   },
+   {
+    "en": "As a sign of respect and greeting, the bride and her sisters-in-law bow to each person as they are mentioned.",
+    "ru": "В знак уважения и приветствия невеста и её золовки кланяются каждому, кого называют в песне.",
+    "kk": "Құрмет пен сәлем белгісі ретінде келін мен абысындары жырда аты аталған әр адамға иіліп сәлем салады."
+   },
+   {
+    "en": "The 'akyn' then lifts the bride's veil to reveal her face to the guests.",
+    "ru": "Затем акын поднимает покрывало невесты, открывая её лицо гостям.",
+    "kk": "Содан кейін ақын келіннің жамылғысын көтеріп, оның бетін қонақтарға ашады."
+   },
+   {
+    "en": "The groom's mother welcomes the bride as a new family member, and the groom takes her by the hand.",
+    "ru": "Мать жениха принимает невесту как нового члена семьи, а жених берёт её за руку.",
+    "kk": "Күйеу жігіттің анасы келінді отбасының жаңа мүшесі ретінде қарсы алады, ал күйеу жігіт оның қолынан ұстайды."
+   },
+   {
+    "en": "Relatives then shower the newlyweds with sweets and coins.",
+    "ru": "Затем родственники осыпают молодожёнов сладостями и монетами.",
+    "kk": "Содан кейін туыстар жас жұбайларға тәттілер мен тиындар шашады."
+   },
+   {
+    "en": "The social norms and knowledge related to betashar are transmitted from grandmothers to grandchildren.",
+    "ru": "Социальные нормы и знания, связанные с беташаром, передаются от бабушек к внукам.",
+    "kk": "Беташарға қатысты әлеуметтік нормалар мен білім әжелерден немерелерге беріледі."
+   },
+   {
+    "en": "Akyns and the craftspeople who create the traditional wedding attire and accessories transmit their knowledge through apprenticeships.",
+    "ru": "Акыны и мастера, создающие традиционный свадебный наряд и украшения, передают свои знания через ученичество.",
+    "kk": "Ақындар мен дәстүрлі той киімі мен әшекейлерін жасайтын шеберлер өз білімін шәкірттеріне үйрету арқылы жеткізеді."
+   },
+   {
+    "en": "The ritual unites new family members and neighbours.",
+    "ru": "Обряд объединяет новых членов семьи и соседей.",
+    "kk": "Бұл рәсім отбасының жаңа мүшелері мен көршілерді біріктіреді."
+   },
+   {
+    "en": "It also allows for the exchange of traditional knowledge, such as folk songs, while enhancing mutual understanding and dialogue.",
+    "ru": "Он также позволяет обмениваться традиционными знаниями, например народными песнями, укрепляя взаимопонимание и диалог.",
+    "kk": "Сонымен қатар ол халық әндері сияқты дәстүрлі біліммен алмасуға мүмкіндік беріп, өзара түсіністік пен сұхбатты нығайтады."
+   }
+  ],
+  "ich_falconry": [
+   {
+    "en": "Submitting States: United Arab Emirates, Austria, Belgium, Croatia, Czechia, France, Germany, Hungary, Ireland, Italy, Kazakhstan, Republic of Korea, Kyrgyzstan, Mongolia, Morocco, Netherlands (Kingdom of the), Pakistan, Poland, Portugal, Qatar, Saudi Arabia, Slovakia, Spain, Syrian Arab Republic.",
+    "ru": "Подавшие заявку государства: Объединённые Арабские Эмираты, Австрия, Бельгия, Хорватия, Чехия, Франция, Германия, Венгрия, Ирландия, Италия, Казахстан, Республика Корея, Кыргызстан, Монголия, Марокко, Нидерланды (Королевство), Пакистан, Польша, Португалия, Катар, Саудовская Аравия, Словакия, Испания, Сирийская Арабская Республика.",
+    "kk": "Өтінім берген мемлекеттер: Біріккен Араб Әмірліктері, Австрия, Бельгия, Хорватия, Чехия, Франция, Германия, Венгрия, Ирландия, Италия, Қазақстан, Корея Республикасы, Қырғызстан, Моңғолия, Марокко, Нидерланды (Корольдігі), Пәкістан, Польша, Португалия, Катар, Сауд Арабиясы, Словакия, Испания, Сирия Араб Республикасы."
+   },
+   {
+    "en": "Falconry is the traditional art and practice of training and flying falcons (and sometimes eagles, hawks, buzzards and other birds of prey).",
+    "ru": "Соколиная охота — это традиционное искусство и практика обучения соколов (а иногда орлов, ястребов, канюков и других хищных птиц) и охоты с ними.",
+    "kk": "Құсбегілік — лашынды (кейде бүркітті, қаршығаны, сарыалақазды және басқа да жыртқыш құстарды) баулып, онымен аң аулаудың дәстүрлі өнері мен тәжірибесі."
+   },
+   {
+    "en": "It has been practised for over 4000 years.",
+    "ru": "Ею занимаются более 4000 лет.",
+    "kk": "Ол 4000 жылдан астам уақыт бойы қолданылып келеді."
+   },
+   {
+    "en": "The practice of falconry in early and medieval periods of history is documented in many parts of the world.",
+    "ru": "Соколиная охота в древности и Средневековье задокументирована во многих частях мира.",
+    "kk": "Құсбегіліктің ерте және орта ғасырлардағы тарихы әлемнің көптеген бөліктерінде құжатталған."
+   },
+   {
+    "en": "Originally a means of obtaining food, falconry has acquired other values over time and has been integrated into communities as a social and recreational practice and as a way of connecting with nature.",
+    "ru": "Изначально будучи способом добычи пищи, соколиная охота со временем обрела иные ценности и вошла в жизнь сообществ как социальная практика, отдых и способ связи с природой.",
+    "kk": "Бастапқыда азық табу тәсілі болған құсбегілік уақыт өте келе басқа құндылықтарға ие болып, қауым өміріне әлеуметтік және демалыс тәжірибесі, табиғатпен байланыс жолы ретінде енді."
+   },
+   {
+    "en": "Today, falconry is practised by people of all ages in many countries.",
+    "ru": "Сегодня соколиной охотой занимаются люди всех возрастов во многих странах.",
+    "kk": "Бүгінде құсбегілікпен көптеген елдерде барлық жастағы адамдар айналысады."
+   },
+   {
+    "en": "As an important cultural symbol in many of those countries, it is transmitted from generation to generation through a variety of means, including through mentoring, within families or in training clubs.",
+    "ru": "Как важный культурный символ во многих из этих стран, она передаётся из поколения в поколение разными способами — через наставничество, в семьях или в клубах.",
+    "kk": "Сол елдердің көбінде маңызды мәдени символ болғандықтан, ол ұрпақтан ұрпаққа ұстаздық, отбасы немесе үйірмелер арқылы әртүрлі жолмен беріледі."
+   },
+   {
+    "en": "The modern practice of falconry focuses on safeguarding falcons, quarry and habitats, as well as the practice itself.",
+    "ru": "Современная соколиная охота нацелена на сохранение соколов, добычи и мест обитания, а также самой практики.",
+    "kk": "Қазіргі құсбегілік лашындарды, олар аулайтын аңдарды және мекендейтін ортасын, сондай-ақ дәстүрдің өзін сақтауға бағытталған."
+   },
+   {
+    "en": "And while falconers come from different backgrounds, they share universal values, traditions and practices, including the methods of breeding, training and caring for birds, the equipment used and the bonds between the falconer and the bird.",
+    "ru": "И хотя сокольники приходят из разных сред, их объединяют общие ценности, традиции и практики, включая методы разведения, обучения и ухода за птицами, используемое снаряжение и связь между сокольником и птицей.",
+    "kk": "Құсбегілер әртүрлі ортадан шыққанымен, оларды ортақ құндылықтар, дәстүрлер мен тәжірибелер біріктіреді: құстарды өсіру, баулу және күту әдістері, қолданылатын жабдықтар және құсбегі мен құстың арасындағы байланыс."
+   },
+   {
+    "en": "The falconry community includes supporting entities such as falcon hospitals, breeding centres, conservation agencies and traditional equipment makers.",
+    "ru": "В сообщество сокольников входят и вспомогательные организации: соколиные больницы, питомники, природоохранные учреждения и мастера традиционного снаряжения.",
+    "kk": "Құсбегілер қауымына лашын ауруханалары, өсіру орталықтары, табиғатты қорғау мекемелері мен дәстүрлі жабдық жасайтын шеберлер сияқты көмекші ұйымдар да кіреді."
+   }
+  ],
+  "ich_flatbread": [
+   {
+    "en": "The culture of making and sharing flatbread in communities of Azerbaijan, Iran, Kazakhstan, Kyrgyzstan and Turkey carries social functions that have enabled it to continue as a widely-practised tradition.",
+    "ru": "Культура приготовления и совместной трапезы с лепёшками в общинах Азербайджана, Ирана, Казахстана, Кыргызстана и Турции выполняет социальные функции, благодаря которым эта традиция остаётся широко распространённой.",
+    "kk": "Әзірбайжан, Иран, Қазақстан, Қырғызстан және Түркия қауымдарындағы нан пісіріп, бөлісу мәдениеті әлеуметтік қызмет атқарады, сондықтан бұл дәстүр кеңінен сақталып келеді."
+   },
+   {
+    "en": "Making the bread (lavash, katyrma, jupka or yufka) involves at least three people, often family members, with each having a role in its preparation and baking.",
+    "ru": "В приготовлении хлеба (лаваш, катырма, жупка или юфка) участвуют не меньше трёх человек, часто члены одной семьи, и у каждого своя роль в замешивании и выпечке.",
+    "kk": "Нан (лаваш, қатырма, жұпқа немесе юфка) пісіруге кемінде үш адам, көбіне бір отбасының мүшелері қатысады, әрқайсысының дайындау мен пісірудегі өз міндеті бар."
+   },
+   {
+    "en": "In rural areas, neighbours participate in the process together.",
+    "ru": "В сельской местности в этом участвуют вместе соседи.",
+    "kk": "Ауылдық жерлерде көршілер де бірге қатысады."
+   },
+   {
+    "en": "Traditional bakeries also make the bread.",
+    "ru": "Такой хлеб пекут и традиционные пекарни.",
+    "kk": "Мұндай нанды дәстүрлі наубайханалар да пісіреді."
+   },
+   {
+    "en": "It is baked using a tandyr/tanur (an earth or stone oven in the ground), saj (a metal plate) or kazan (a cauldron).",
+    "ru": "Его пекут в тандыре (земляной или каменной печи в земле), на садже (металлической пластине) или в казане.",
+    "kk": "Оны тандырда (жерге орнатылған топырақ не тас пеште), табада (металл тақтада) немесе қазанда пісіреді."
+   },
+   {
+    "en": "Besides regular meals, flatbread is shared at weddings, births, funerals, various holidays and during prayers.",
+    "ru": "Кроме повседневной еды, лепёшками делятся на свадьбах, при рождении детей, на похоронах, в праздники и во время молитв.",
+    "kk": "Күнделікті тамақтан бөлек, нанмен тойда, бала туғанда, жерлеу рәсімінде, түрлі мерекелерде және дұға кезінде бөліседі."
+   },
+   {
+    "en": "In Azerbaijan and Iran, it is put on the bride's shoulders or crumbled over her head to wish the couple prosperity while in Turkey it is given to the couple's neighbours.",
+    "ru": "В Азербайджане и Иране лепёшку кладут на плечи невесты или крошат над её головой, желая паре благополучия, а в Турции её дарят соседям молодожёнов.",
+    "kk": "Әзірбайжан мен Иранда жас жұбайға береке тілеп, нанды қалыңдықтың иығына салады немесе басынан үгітіп шашады, ал Түркияда оны жас жұбайлардың көршілеріне береді."
+   },
+   {
+    "en": "At funerals in Kazakhstan it is believed the bread should be prepared to protect the deceased while a decision is made from God and in Kyrgyzstan sharing the bread provides a better afterlife for the deceased.",
+    "ru": "В Казахстане на похоронах считается, что хлеб нужно приготовить, чтобы защитить усопшего, пока Бог принимает решение, а в Кыргызстане совместная трапеза с хлебом дарует покойному лучшую загробную жизнь.",
+    "kk": "Қазақстанда жерлеу кезінде Құдай шешім қабылдағанша марқұмды қорғау үшін нан пісіру керек деп сенеді, ал Қырғызстанда нанмен бөлісу марқұмның о дүниесін жеңілдетеді деп есептеледі."
+   },
+   {
+    "en": "The practice, transmitted by participation within families and from master to apprentice, expresses hospitality, solidarity and certain beliefs that symbolize common cultural roots reinforcing community belonging.",
+    "ru": "Эта практика, передаваемая через участие внутри семьи и от мастера к ученику, выражает гостеприимство, солидарность и верования, символизирующие общие культурные корни и укрепляющие чувство принадлежности к общине.",
+    "kk": "Отбасы ішінде бірге атсалысу арқылы және шеберден шәкіртке берілетін бұл дәстүр қонақжайлылықты, ынтымақты және ортақ мәдени тамырды бейнелейтін сенімдерді білдіріп, қауымға тиесілік сезімін нығайтады."
+   }
+  ],
+  "ich_horse_rites": [
+   {
+    "en": "Traditional spring festive rites of the Kazakh horse breeders – taking place in Terisakkan Village in the Ulytau District of Karaganda Oblast – mark the end of the old and the beginning of the new yearly horse-breeding cycle.",
+    "ru": "Традиционные весенние праздничные обряды казахских коневодов, которые проходят в селе Терісаққан Улытауского района Карагандинской области, отмечают конец старого и начало нового годового цикла коневодства.",
+    "kk": "Қарағанды облысы Ұлытау ауданының Терісаққан ауылында өтетін қазақ жылқышыларының дәстүрлі көктемгі мерекелік рәсімдері жылқы шаруашылығының ескі жылдық кезеңінің аяқталып, жаңасының басталғанын білдіреді."
+   },
+   {
+    "en": "Rooted in traditional knowledge about nature and the age-old relations between man and horse, the rites involve skills inherited from nomadic ancestors, adapted to present-day reality.",
+    "ru": "Обряды основаны на традиционных знаниях о природе и вековых отношениях человека и лошади и включают навыки, унаследованные от предков-кочевников и приспособленные к современности.",
+    "kk": "Табиғат туралы дәстүрлі білімге және адам мен жылқының ғасырлық байланысына негізделген бұл рәсімдер көшпелі ата-бабадан мұра болған, бүгінгі өмірге бейімделген дағдыларды қамтиды."
+   },
+   {
+    "en": "Preceded by year-long preparations, the main constituents of the practice are: 'Biye baylau' (literally, 'tethering mares'), the ancient 'first milking' rite encompassing the separation of mares and foals from the herds, milking the mares, and celebrating with songs, dances and games; 'Ayghyr kosu' (figuratively, the 'stallion's marriage'), a recent rite for adjoining stallions in herds; and 'Kymyz muryndyk' (metaphorically, the 'initiation of koumiss'), the 'first koumiss sharing' rite, opening the season of its production and sharing.",
+    "ru": "Им предшествует подготовка в течение всего года, а основные части обрядов таковы: «Бие байлау» (буквально «привязывание кобылиц») — древний обряд «первого доения», включающий отделение кобылиц и жеребят от табунов, доение кобылиц и празднование с песнями, танцами и играми; «Айғыр қосу» (образно — «женитьба жеребца»), недавно появившийся обряд присоединения жеребцов к табунам; и «Қымыз мұрындық» (метафорически — «посвящение кумыса»), обряд «первого угощения кумысом», открывающий сезон его приготовления и угощения.",
+    "kk": "Бір жыл бойғы дайындықтан кейін өтетін рәсімнің негізгі бөліктері: «Бие байлау» — биелер мен құлындарды үйірден бөліп, бие сауып, ән-биімен, ойын-сауықпен тойлайтын ежелгі «алғашқы сауын» рәсімі; «Айғыр қосу» — айғырларды үйірге қосатын кейінгі кезеңде пайда болған рәсім; және «Қымыз мұрындық» — қымыз ашыту мен бөлісу маусымын ашатын «алғашқы қымыз» рәсімі."
+   },
+   {
+    "en": "The rites take around three weeks in total, until the koumiss sharing ceremonies, which take place in every household, are over.",
+    "ru": "Всего обряды длятся около трёх недель — до окончания церемоний угощения кумысом, которые проходят в каждом доме.",
+    "kk": "Рәсімдер жалпы үш аптадай созылады, әр үйде өтетін қымыз мұрындық рәсімдері аяқталғанша жалғасады."
+   },
+   {
+    "en": "The rites open a new yearly cycle of reproduction and manifest traditional Kazakh hospitality.",
+    "ru": "Обряды открывают новый годовой цикл воспроизводства и выражают традиционное казахское гостеприимство.",
+    "kk": "Бұл рәсімдер төлдің жаңа жылдық кезеңін ашып, дәстүрлі қазақ қонақжайлылығын көрсетеді."
+   },
+   {
+    "en": "Faced with the forced transition in the twentieth century from a nomadic way of life to a settled one, bearers have adapted the traditional form of horse breeding to meet present-day conditions to ensure its continued viability.",
+    "ru": "Столкнувшись в XX веке с вынужденным переходом от кочевого образа жизни к оседлому, носители традиции приспособили традиционное коневодство к современным условиям, чтобы оно продолжало жить.",
+    "kk": "ХХ ғасырда көшпелі өмірден отырықшылыққа мәжбүрлі түрде көшкенде, дәстүр иелері оның өміршеңдігін сақтау үшін жылқы шаруашылығының дәстүрлі түрін бүгінгі жағдайға бейімдеді."
+   }
+  ],
+  "ich_korkyt": [
+   {
+    "en": "The epic culture, folk tales and music of Dede Qorqud/Korkyt Ata/Dede Korkut are based on twelve heroic legends, stories and tales and thirteen traditional musical compositions shared and transmitted across the generations through oral expressions, performing arts, cultural codes and musical compositions.",
+    "ru": "Эпическая культура, народные сказания и музыка Деде Коркута / Коркыт ата основаны на двенадцати героических легендах, историях и сказаниях и тринадцати традиционных музыкальных произведениях, которые передаются из поколения в поколение через устное творчество, исполнительское искусство, культурные коды и музыку.",
+    "kk": "Қорқыт ата / Деде Қорқұттың эпостық мәдениеті, халық аңыздары мен музыкасы ұрпақтан ұрпаққа ауыз әдебиеті, орындаушылық өнер, мәдени кодтар мен музыка арқылы жеткен он екі батырлық аңыз-әңгімеге және он үш дәстүрлі күйге негізделген."
+   },
+   {
+    "en": "Dede Qorqud appears in each story as a legendary figure and wise individual, a sage of minstrels whose words, music and expressions of wisdom relate to traditions of birth, marriage and death.",
+    "ru": "Деде Коркут появляется в каждой истории как легендарный персонаж и мудрец, старейшина сказителей, чьи слова, музыка и мудрые изречения связаны с традициями рождения, свадьбы и смерти.",
+    "kk": "Қорқыт әр әңгімеде аңызға айналған тұлға әрі дана, жыршылардың ақсақалы ретінде көрінеді; оның сөзі, күйі мен нақыл сөздері туу, үйлену және өлім дәстүрлерімен байланысты."
+   },
+   {
+    "en": "In the musical compositions, the main intonations are reproduced using a musical instrument called the Kobyz through the sounds of nature, and imitation soundscapes are characteristic of this medium (such as the imitation of a wolf's howl or a swan's note).",
+    "ru": "В музыкальных произведениях основные интонации передаются на музыкальном инструменте кобыз через звуки природы; для этого жанра характерно звукоподражание (например, подражание вою волка или крику лебедя).",
+    "kk": "Күйлерде негізгі сарындар қобыз аспабында табиғат дыбыстары арқылы беріледі, бұл жанрға дыбыс еліктеу тән (мысалы, қасқырдың ұлуына немесе аққудың үніне еліктеу)."
+   },
+   {
+    "en": "The musical compositions are all interconnected by the epic stories that accompany them.",
+    "ru": "Все музыкальные произведения связаны между собой эпическими историями, которые их сопровождают.",
+    "kk": "Барлық күйлер оларды сүйемелдейтін эпостық әңгімелер арқылы бір-бірімен байланысқан."
+   },
+   {
+    "en": "The element encompasses social, cultural and moral values such as heroism, dialogue, physical and spiritual wellness and unity as well as respect for nature, and contains profound knowledge about the history and culture of Turkic-speaking communities.",
+    "ru": "Эта традиция заключает в себе социальные, культурные и нравственные ценности — героизм, диалог, физическое и духовное благополучие, единство, уважение к природе — и содержит глубокие знания об истории и культуре тюркоязычных народов.",
+    "kk": "Бұл мұра ерлік, сұхбат, тән мен рух саулығы, бірлік және табиғатқа құрмет сияқты әлеуметтік, мәдени және адамгершілік құндылықтарды қамтиды әрі түркітілдес халықтардың тарихы мен мәдениеті туралы терең білімді сақтайды."
+   },
+   {
+    "en": "It is practised and sustained by the community concerned on a wide variety of occasions – from family events to national and international festivals – and is therefore well-rooted in society, serving as a connecting thread between generations.",
+    "ru": "Её практикуют и поддерживают по самым разным поводам — от семейных событий до национальных и международных фестивалей, поэтому она глубоко укоренена в обществе и служит связующей нитью между поколениями.",
+    "kk": "Оны қауым отбасылық шаралардан бастап ұлттық және халықаралық фестивальдерге дейін әртүрлі жағдайда орындап, сақтап келеді, сондықтан ол қоғамда терең тамыр жайып, ұрпақтар арасындағы байланыс жібіне айналған."
+   }
+  ],
+  "ich_kozhanasyr": [
+   {
+    "en": "The Telling Tradition of Nasreddin Anecdotes refers to the social practices and festivals around the telling of anecdotes attributed to Nasreddin, a philosopher and wiseman recognized for his wisdom and humorous analyses and representations of society and life experiences.",
+    "ru": "Традиция рассказывания анекдотов о Насреддине — это общественные обычаи и фестивали, связанные с рассказыванием анекдотов, приписываемых Насреддину, философу и мудрецу, известному своей мудростью и юмористическими наблюдениями над обществом и жизнью.",
+    "kk": "Насреддин анекдоттарын айту дәстүрі — даналығымен және қоғам мен өмір жайындағы әзіл-оспақ пайымдауларымен танымал ойшыл, дана Насреддинге телінетін анекдоттарды айтуға байланысты әлеуметтік дәстүрлер мен фестивальдер."
+   },
+   {
+    "en": "Although there are slight differences across communities in terms of imagery, character names and stories, the key features are shared as a common heritage in Azerbaijan, Kazakhstan, Kyrgyzstan, Tajikistan, Türkiye, Turkmenistan and Uzbekistan.",
+    "ru": "Хотя в разных сообществах образы, имена персонажей и сюжеты немного различаются, главные черты являются общим наследием Азербайджана, Казахстана, Кыргызстана, Таджикистана, Турции, Туркменистана и Узбекистана.",
+    "kk": "Түрлі қауымдарда бейнелері, кейіпкер есімдері мен сюжеттері сәл өзгеше болғанымен, негізгі ерекшеліктері Әзірбайжан, Қазақстан, Қырғызстан, Тәжікстан, Түркия, Түрікменстан және Өзбекстанның ортақ мұрасы болып саналады."
+   },
+   {
+    "en": "The anecdotes are transmitted through oral tradition and written sources and have inspired local idioms and proverbs.",
+    "ru": "Анекдоты передаются через устную традицию и письменные источники и вдохновили местные идиомы и пословицы.",
+    "kk": "Анекдоттар ауызша дәстүр мен жазба деректер арқылы таралып, жергілікті тұрақты тіркестер мен мақалдарға арқау болған."
+   },
+   {
+    "en": "Many have become classics and are also distributed in printed and visual media and in television programmes prepared for children.",
+    "ru": "Многие из них стали классикой и распространяются также в печатных и визуальных изданиях и в телепередачах для детей.",
+    "kk": "Олардың көбі классикаға айналып, баспа және көрнекі басылымдарда, балаларға арналған телебағдарламаларда да таралады."
+   },
+   {
+    "en": "Characterized by their wisdom, witty repartees, absurdity and element of surprise, the Nasreddin anecdotes often break with accepted norms, with the narrator finding unexpected ways out of complicated situations and always coming out as the winner by the power of word.",
+    "ru": "Анекдоты о Насреддине отличаются мудростью, остроумными ответами, абсурдом и неожиданностью; они часто нарушают привычные нормы, а рассказчик находит неожиданный выход из сложных ситуаций и всегда побеждает силой слова.",
+    "kk": "Даналығымен, тапқыр жауаптарымен, абсурдымен және күтпеген шешімдерімен ерекшеленетін Насреддин анекдоттары қалыптасқан нормаларды жиі бұзады, ал әңгімеші күрделі жағдайдан күтпеген жол тауып, сөз құдіретімен әрдайым жеңіп шығады."
+   },
+   {
+    "en": "The anecdotes have an instructive and entertaining function, and communities use them to enrich conversations, reinforce arguments, persuade others or explain a situation.",
+    "ru": "Анекдоты выполняют поучительную и развлекательную функцию, а сообщества используют их, чтобы обогатить беседу, подкрепить доводы, убедить других или объяснить ситуацию.",
+    "kk": "Анекдоттар тәрбиелік әрі көңіл көтеру қызметін атқарады, қауым оларды әңгімені байыту, дәлелді күшейту, басқаларды сендіру немесе жағдайды түсіндіру үшін қолданады."
+   },
+   {
+    "en": "Municipalities, universities and non-governmental organizations play a vital role in the transmission of the anecdotes, organizing various activities and festivals for their commemoration at local, national and international levels.",
+    "ru": "Муниципалитеты, университеты и неправительственные организации играют важную роль в передаче анекдотов, организуя различные мероприятия и фестивали в их честь на местном, национальном и международном уровнях.",
+    "kk": "Әкімдіктер, университеттер мен үкіметтік емес ұйымдар анекдоттарды кейінгі ұрпаққа жеткізуде маңызды рөл атқарып, оларға арналған түрлі шаралар мен фестивальдерді жергілікті, ұлттық және халықаралық деңгейде ұйымдастырады."
+   }
+  ],
+  "ich_kuresi": [
+   {
+    "en": "Kuresi in Kazakhstan is a type of wrestling that requires players to battle it out on foot, the objective being to get the opponent's shoulders on the ground.",
+    "ru": "Казакша курес — это вид борьбы, в которой соперники борются стоя, а цель — положить противника на лопатки.",
+    "kk": "Қазақ күресі — палуандар аяқпен тұрып белдесетін, мақсаты қарсыласын жауырынымен жерге тигізу болып табылатын күрес түрі."
+   },
+   {
+    "en": "It is a traditional practice where trainers would coach young boys who would then take part in local contests.",
+    "ru": "Это традиционная практика: наставники обучали мальчиков, которые затем участвовали в местных состязаниях.",
+    "kk": "Бұл — дәстүрлі өнер: бапкерлер жас балаларды баулып, кейін олар жергілікті сайыстарға қатысқан."
+   },
+   {
+    "en": "These days, kuresi in Kazakhstan is a national sport practised by men and women, up to professional level.",
+    "ru": "Сегодня казакша курес — национальный вид спорта, которым занимаются мужчины и женщины, вплоть до профессионального уровня.",
+    "kk": "Бүгінде қазақ күресі — ерлер мен әйелдер кәсіби деңгейге дейін айналысатын ұлттық спорт түрі."
+   },
+   {
+    "en": "International competitions also take place, such as the annual tournament the Kazakhstan Barysy, broadcast in more than 100 countries.",
+    "ru": "Проводятся и международные соревнования, например ежегодный турнир «Қазақстан Барысы», который транслируется более чем в 100 странах.",
+    "kk": "Халықаралық жарыстар да өтеді, мысалы, 100-ден астам елде көрсетілетін жыл сайынғы «Қазақстан Барысы» турнирі."
+   },
+   {
+    "en": "Transmission of kuresi in Kazakhstan occurs in sports clubs, which may also be affiliated to schools, as well as via master classes run by experienced kuresi wrestlers.",
+    "ru": "Казакша курес передаётся в спортивных клубах, которые могут быть связаны со школами, а также через мастер-классы опытных борцов.",
+    "kk": "Қазақ күресі мектептермен байланысты болуы мүмкін спорт клубтарында және тәжірибелі палуандардың шеберлік сабақтары арқылы үйретіледі."
+   },
+   {
+    "en": "The minimum age of learners can be as young as 10 and no restrictions apply concerning the background of participants.",
+    "ru": "Начинать можно уже с 10 лет, и никаких ограничений по происхождению участников нет.",
+    "kk": "Үйренушілердің ең кіші жасы 10-ға дейін болуы мүмкін, қатысушылардың шыққан тегіне ешқандай шектеу жоқ."
+   },
+   {
+    "en": "The sport of kuresi also has a place in traditional folklore in Kazakhstan.",
+    "ru": "Курес занимает место и в традиционном фольклоре Казахстана.",
+    "kk": "Күрестің Қазақстанның дәстүрлі фольклорында да өз орны бар."
+   },
+   {
+    "en": "The wrestlers, known as Baluans, have been regarded as strong and courageous and depicted as such in epics, poetry and literature.",
+    "ru": "Борцов, которых называют балуанами (палуанами), считали сильными и мужественными и так изображали в эпосе, поэзии и литературе.",
+    "kk": "Палуандар деп аталатын күрес шеберлері күшті әрі батыл саналып, эпостарда, поэзия мен әдебиетте солай суреттелген."
+   },
+   {
+    "en": "The practice of kuresi teaches younger generations in Kazakhstan to respect their history and culture, and aim to be like the heroic Baluans.",
+    "ru": "Курес учит молодое поколение Казахстана уважать свою историю и культуру и стремиться быть похожими на героических палуанов.",
+    "kk": "Күрес Қазақстанның жас ұрпағын өз тарихы мен мәдениетін құрметтеуге және батыр палуандарға ұқсауға тәрбиелейді."
+   },
+   {
+    "en": "It also helps to build tolerance, goodwill and solidarity amongst communities.",
+    "ru": "Он также помогает укреплять толерантность, добрую волю и солидарность между сообществами.",
+    "kk": "Ол сондай-ақ қауымдар арасындағы төзімділікті, ізгі ниет пен ынтымақты нығайтуға көмектеседі."
+   }
+  ],
+  "ich_kuy": [
+   {
+    "en": "The art of Dombra Kuy refers to a short solo composition performed on a traditional pear-shaped, long-necked, two-stringed, plucked musical instrument known as a dombra.",
+    "ru": "Искусство домбрового кюя — это короткое сольное произведение, исполняемое на традиционном грушевидном двухструнном щипковом инструменте с длинным грифом — домбре.",
+    "kk": "Домбыра күйі өнері — алмұрт пішінді, ұзын мойынды, екі ішекті, шертіп ойналатын дәстүрлі аспап — домбырада орындалатын қысқа жеке туынды."
+   },
+   {
+    "en": "The music aims to connect people to their historic roots and traditions through classical and improvised pieces that engage the audience at a spiritual and emotional level.",
+    "ru": "Эта музыка связывает людей с их историческими корнями и традициями через классические и импровизированные пьесы, которые трогают слушателей на духовном и эмоциональном уровне.",
+    "kk": "Бұл музыка тыңдаушыны рухани әрі эмоциялық тұрғыда баурайтын классикалық және суырыпсалма туындылар арқылы адамдарды тарихи тамыры мен дәстүрлеріне жақындатады."
+   },
+   {
+    "en": "Public engagement in the performance serves as one of the most important means of social communication between people and contributes to the transfer of knowledge and skills related to Kazakh culture.",
+    "ru": "Участие публики в исполнении — одно из важнейших средств общения между людьми, оно помогает передавать знания и умения, связанные с казахской культурой.",
+    "kk": "Тыңдаушылардың орындауға қатысуы адамдар арасындағы әлеуметтік қарым-қатынастың маңызды құралдарының бірі болып, қазақ мәдениетіне қатысты білім мен дағдыны жеткізуге ықпал етеді."
+   },
+   {
+    "en": "The music is usually accompanied by narrated stories and legends.",
+    "ru": "Музыку обычно сопровождают рассказанные истории и легенды.",
+    "kk": "Күй әдетте айтылатын әңгімелер мен аңыздармен сүйемелденеді."
+   },
+   {
+    "en": "It is traditionally performed at social gatherings, holidays and festive celebrations, amid a rich variety of food and musical entertainment.",
+    "ru": "Традиционно кюй исполняют на общественных собраниях, в праздники и на торжествах, среди богатого угощения и музыкальных развлечений.",
+    "kk": "Дәстүр бойынша күй мол дастарқан мен музыкалық ойын-сауық қатар жүретін жиындарда, мерекелер мен тойларда орындалады."
+   },
+   {
+    "en": "It serves as a vital social and cultural experience, strengthening people's identity and promoting solidarity and mutual understanding in society.",
+    "ru": "Он служит важным социальным и культурным опытом, укрепляя идентичность людей и способствуя солидарности и взаимопониманию в обществе.",
+    "kk": "Ол маңызды әлеуметтік-мәдени тәжірибе ретінде адамдардың болмысын нығайтып, қоғамдағы ынтымақ пен өзара түсіністікке ықпал етеді."
+   },
+   {
+    "en": "Aspiring and talented musicians are apprenticed to masters from the moment a child demonstrates an interest in the philosophy and virtuosity of traditional music and performance.",
+    "ru": "Одарённых начинающих музыкантов отдают в ученики к мастерам с того момента, как ребёнок проявляет интерес к философии и виртуозности традиционной музыки и исполнения.",
+    "kk": "Бала дәстүрлі музыка мен орындаушылықтың философиясы мен шеберлігіне қызығушылық таныта бастағаннан-ақ дарынды жас музыканттарды шеберлерге шәкірттікке береді."
+   },
+   {
+    "en": "Amateur musicians then apprentice themselves to other more experienced and talented performers from their region to increase their skills and repertoire.",
+    "ru": "Затем музыканты-любители становятся учениками других, более опытных и талантливых исполнителей своего края, чтобы совершенствовать мастерство и расширять репертуар.",
+    "kk": "Кейін әуесқой музыканттар шеберлігін шыңдап, репертуарын кеңейту үшін өз өңіріндегі тәжірибелі әрі талантты басқа орындаушыларға шәкірт болады."
+   }
+  ],
+  "ich_nauryz": [
+   {
+    "en": "Nauryz is a traditional folk spring festival based on the worship of nature, the sun and the universe.",
+    "ru": "Наурыз — традиционный народный весенний праздник, основанный на почитании природы, солнца и вселенной.",
+    "kk": "Наурыз — табиғатты, күнді және ғаламды қастерлеуге негізделген дәстүрлі халықтық көктем мерекесі."
+   },
+   {
+    "en": "Observed in several countries in Asia and the Middle East, it is associated with a love of nature and all living things, a respect for human beings, and the spread of good.",
+    "ru": "Его отмечают в ряде стран Азии и Ближнего Востока; он связан с любовью к природе и всему живому, уважением к человеку и распространением добра.",
+    "kk": "Азия мен Таяу Шығыстың бірқатар елдерінде тойланатын бұл мереке табиғат пен бүкіл тіршілікке деген сүйіспеншілікпен, адамға құрметпен және жақсылықты таратумен байланысты."
+   },
+   {
+    "en": "In Mongolia, it is one of the most important holidays of the year.",
+    "ru": "В Монголии это один из важнейших праздников года.",
+    "kk": "Моңғолияда бұл — жылдың ең маңызды мерекелерінің бірі."
+   },
+   {
+    "en": "Mongolia is home to over 130,000 Kazakh people who form 4% of the national population.",
+    "ru": "В Монголии живут более 130 000 казахов — 4% населения страны.",
+    "kk": "Моңғолияда 130 000-нан астам қазақ тұрады, олар ел халқының 4%-ын құрайды."
+   },
+   {
+    "en": "On 22 March, the Kazakh people of Mongolia rise early to greet the sunrise of the new year.",
+    "ru": "22 марта казахи Монголии встают рано, чтобы встретить восход солнца нового года.",
+    "kk": "22 наурызда Моңғолия қазақтары жаңа жылдың күн шығысын қарсы алу үшін ерте тұрады."
+   },
+   {
+    "en": "They light two candles to symbolize happiness and abundance in the new year, fill containers with yogurt, milk or spring water, and cook and eat koje, a traditional Nauryz soup.",
+    "ru": "Они зажигают две свечи — символ счастья и изобилия в новом году, наполняют сосуды йогуртом, молоком или родниковой водой, варят и едят коже — традиционный наурызовский суп.",
+    "kk": "Олар жаңа жылдағы бақыт пен молшылықтың белгісі ретінде екі шырақ жағады, ыдыстарды айран, сүт немесе бұлақ суымен толтырады, дәстүрлі наурыз көже пісіріп ішеді."
+   },
+   {
+    "en": "For the practitioners, Nauryz is a time for settling debts and disputes.",
+    "ru": "Для его участников Наурыз — время улаживать долги и споры.",
+    "kk": "Мерекені тойлаушылар үшін Наурыз — қарызды өтеп, дау-дамайды шешетін кез."
+   },
+   {
+    "en": "The celebrations – which include games, sports competitions, folk music and song and dance performances – promote respect, unity and solidarity, as everybody can participate freely.",
+    "ru": "Празднования, включающие игры, спортивные состязания, народную музыку, песни и танцы, способствуют уважению, единству и солидарности, ведь участвовать может каждый.",
+    "kk": "Ойындар, спорттық жарыстар, халық музыкасы, ән мен биді қамтитын мерекелік шаралар құрметке, бірлік пен ынтымаққа ықпал етеді, өйткені оған кез келген адам еркін қатыса алады."
+   },
+   {
+    "en": "Nauryz traditions are transmitted from older to younger generations informally, through observation and participation.",
+    "ru": "Традиции Наурыза неформально передаются от старших к младшим — через наблюдение и участие.",
+    "kk": "Наурыз дәстүрлері үлкендерден кішілерге бейресми түрде — көріп, қатысу арқылы беріледі."
+   },
+   {
+    "en": "As a shared living heritage in Asia and the Middle East, the Nauryz festival encourages mutual understanding and friendship between different ethnic communities and can play a determining role in bringing together people of different cultures, countries and nations.",
+    "ru": "Как общее живое наследие Азии и Ближнего Востока, праздник Наурыз способствует взаимопониманию и дружбе между разными народами и может сыграть решающую роль в объединении людей разных культур, стран и наций.",
+    "kk": "Азия мен Таяу Шығыстың ортақ тірі мұрасы ретінде Наурыз мерекесі түрлі ұлттар арасындағы өзара түсіністік пен достыққа ықпал етеді және әртүрлі мәдениет, ел мен халық өкілдерін біріктіруде шешуші рөл атқара алады."
+   }
+  ],
+  "ich_orteke": [
+   {
+    "en": "Orteke is an indigenous Kazakh performing art that combines theatre, music and puppetry.",
+    "ru": "Ортеке — самобытное казахское исполнительское искусство, сочетающее театр, музыку и кукольное представление.",
+    "kk": "Ортеке — театрды, музыканы және қуыршақ өнерін ұштастыратын төл қазақ орындаушылық өнері."
+   },
+   {
+    "en": "This folk art entails a music performance with a dombyra, a traditional two-stringed instrument, and a dance performed by a wooden puppet.",
+    "ru": "Это народное искусство включает игру на домбре — традиционном двухструнном инструменте — и танец деревянной куклы.",
+    "kk": "Бұл халық өнері дәстүрлі екі ішекті аспап — домбырада ойналатын күйден және ағаш қуыршақтың биінен тұрады."
+   },
+   {
+    "en": "Attached to the surface of a traditional drum with a metal rod, a wooden puppet in the shape of a mountain goat is connected to the fingers of a musician by one or several strings.",
+    "ru": "Деревянная кукла в виде горного козла прикреплена металлическим стержнем к поверхности традиционного барабана и соединена с пальцами музыканта одной или несколькими нитями.",
+    "kk": "Тау ешкісі пішініндегі ағаш қуыршақ дәстүрлі дабылдың бетіне металл өзекпен бекітіліп, музыканттың саусақтарына бір немесе бірнеше жіппен байланады."
+   },
+   {
+    "en": "As the musician strikes their fingers to play the dombyra, the puppet comes to life, hopping in sync with the music while tapping a rhythmic beat on the drum.",
+    "ru": "Когда музыкант ударяет пальцами по струнам домбры, кукла оживает: подпрыгивает в такт музыке и выстукивает ритм на барабане.",
+    "kk": "Музыкант домбыраны шерткенде, қуыршақ жанданып, музыка ырғағымен секіріп, дабылды ырғақпен тықылдатады."
+   },
+   {
+    "en": "Some experts can play with three or more puppets at a time.",
+    "ru": "Некоторые мастера управляют сразу тремя и более куклами.",
+    "kk": "Кейбір шеберлер бір мезгілде үш немесе одан да көп қуыршақпен ойнай алады."
+   },
+   {
+    "en": "This performance, fascinating for its simplicity, is enjoyed by children and adults alike.",
+    "ru": "Это представление, завораживающее своей простотой, нравится и детям, и взрослым.",
+    "kk": "Қарапайымдылығымен баурайтын бұл өнер балаларға да, үлкендерге де ұнайды."
+   },
+   {
+    "en": "It is primarily transmitted within communities and through apprenticeships, although the Kokil Musical College in Almaty has also established a team of researchers dedicated to the art.",
+    "ru": "В основном оно передаётся внутри сообществ и через ученичество, хотя в Алматинском музыкальном колледже «Көкіл» также создана группа исследователей этого искусства.",
+    "kk": "Ол негізінен қауым ішінде және шәкірт тәрбиелеу арқылы беріледі, дегенмен Алматыдағы «Көкіл» музыкалық колледжінде бұл өнерді зерттейтін топ та құрылған."
+   },
+   {
+    "en": "The biennial Orteke international festivals and regional puppet art competitions are other platforms for the learning and sharing of skills and experience between puppet artists from Kazakhstan and neighbouring countries.",
+    "ru": "Международные фестивали ортеке, проходящие раз в два года, и региональные конкурсы кукольного искусства — ещё одна площадка для обучения и обмена опытом между кукольниками Казахстана и соседних стран.",
+    "kk": "Екі жылда бір өтетін халықаралық Ортеке фестивальдері мен өңірлік қуыршақ өнері байқаулары — Қазақстан мен көрші елдердің қуыршақшылары арасында тәжірибе алмасып, үйренудің тағы бір алаңы."
+   },
+   {
+    "en": "An important part of the region's folk heritage and identity, Orteke also serves as a communication tool between adults and children.",
+    "ru": "Ортеке — важная часть народного наследия и идентичности региона — служит также средством общения между взрослыми и детьми.",
+    "kk": "Өңірдің халықтық мұрасы мен болмысының маңызды бөлігі ретінде Ортеке үлкендер мен балалар арасындағы қарым-қатынас құралы қызметін де атқарады."
+   }
+  ],
+  "ich_togyzqumalaq": [
+   {
+    "en": "Traditional intelligence and strategy game: Togyzqumalaq, Toguz Korgool, Mangala/Göçürme is a traditional game which can be played on special boards or improvised ones such as pits on the ground.",
+    "ru": "Традиционная интеллектуальная и стратегическая игра тогызкумалак (тогуз коргоол, мангала/гёчюрме) — это традиционная игра, в которую играют на специальных досках или на подручных, например на лунках в земле.",
+    "kk": "Дәстүрлі зияткерлік әрі стратегиялық ойын — тоғызқұмалақ (тогуз коргоол, мангала/гёчюрме) арнайы тақталарда немесе жердегі шұқыршақтар сияқты қолдан жасалған тақталарда ойналатын дәстүрлі ойын."
+   },
+   {
+    "en": "The game can be played with pellets made of stone, wood, metal and bone, nuts, or seeds, which are distributed across the pits; the player who gathers the most pellets wins the game.",
+    "ru": "Играют шариками-кумалаками из камня, дерева, металла и кости, орехами или семенами, которые раскладывают по лункам; побеждает тот, кто соберёт больше всего кумалаков.",
+    "kk": "Ойын тастан, ағаштан, металдан және сүйектен жасалған құмалақтармен, жаңғақтармен немесе дәндермен ойналады, олар отауларға таратылады; ең көп құмалақ жинаған ойыншы жеңеді."
+   },
+   {
+    "en": "There are several variations of the game.",
+    "ru": "У игры есть несколько разновидностей.",
+    "kk": "Ойынның бірнеше түрі бар."
+   },
+   {
+    "en": "For example, the board can have two, three, four, six or nine pits arranged in order according to the number of players, and the duration varies according to the number of players.",
+    "ru": "Например, на доске может быть две, три, четыре, шесть или девять лунок, расположенных в зависимости от числа игроков, и продолжительность игры тоже зависит от числа игроков.",
+    "kk": "Мысалы, тақтада ойыншылар санына қарай ретімен орналасқан екі, үш, төрт, алты немесе тоғыз отау болуы мүмкін, ойынның ұзақтығы да ойыншылар санына байланысты."
+   },
+   {
+    "en": "In the submitting States, the element is linked to other traditional crafts such as wood and stone carving and jewellery making.",
+    "ru": "В государствах, подавших заявку, игра связана с другими традиционными ремёслами — резьбой по дереву и камню и ювелирным делом.",
+    "kk": "Өтінім берген мемлекеттерде ойын ағаш пен тасқа ою салу және зергерлік сияқты басқа дәстүрлі қолөнермен байланысты."
+   },
+   {
+    "en": "Wood and stone carving masters and jewellers make elaborately decorated boards and pellets as well as practical ones, reflecting traditional worldviews and their artistic creativity.",
+    "ru": "Резчики по дереву и камню и ювелиры делают как богато украшенные, так и простые доски и кумалаки, отражающие традиционное мировоззрение и художественное творчество мастеров.",
+    "kk": "Ағаш пен тас оюшылары және зергерлер дәстүрлі дүниетанымы мен көркемдік шығармашылығын бейнелейтін әшекейлі де, қарапайым да тақталар мен құмалақтар жасайды."
+   },
+   {
+    "en": "The game improves players' cognitive, motor and social skills and strategic and creative thinking, and teaches them to be patient and considerate.",
+    "ru": "Игра развивает у игроков познавательные, двигательные и социальные навыки, стратегическое и творческое мышление, учит терпению и внимательности к другим.",
+    "kk": "Ойын ойыншылардың танымдық, қимыл және әлеуметтік дағдыларын, стратегиялық әрі шығармашылық ойлауын дамытып, сабырлылық пен өзгені құрметтеуге үйретеді."
+   },
+   {
+    "en": "It is transmitted both informally and through formal education.",
+    "ru": "Её передают как неформально, так и через школьное образование.",
+    "kk": "Ол бейресми түрде де, ресми білім беру арқылы да үйретіледі."
+   },
+   {
+    "en": "Recently, the communities concerned have also developed mobile device applications for learning and/or playing the game, which provide a new way of transmitting related skills and increasing the visibility of the practice among younger generations.",
+    "ru": "Недавно сообщества разработали и мобильные приложения для обучения игре и/или игры, которые дают новый способ передавать навыки и делают игру заметнее для молодого поколения.",
+    "kk": "Жақында қауымдар ойынды үйрену және/немесе ойнау үшін мобильді қосымшалар да әзірледі; олар дағдыларды жеткізудің жаңа жолын ашып, ойынды жастар арасында кеңірек танытады."
+   }
+  ],
+  "ich_yurt": [
+   {
+    "en": "The yurt is a nomadic dwelling with a collapsible wooden circular frame covered with felt and braided with ropes.",
+    "ru": "Юрта — жилище кочевников с разборным деревянным круглым каркасом, покрытым войлоком и обвязанным верёвками.",
+    "kk": "Киіз үй — киізбен жабылып, арқанмен таңылған, жиналмалы ағаш дөңгелек қаңқасы бар көшпелілер баспанасы."
+   },
+   {
+    "en": "It can be easily assembled and dismantled within a short period of time.",
+    "ru": "Её можно быстро собрать и разобрать.",
+    "kk": "Оны қысқа уақытта оңай тігіп, жығуға болады."
+   },
+   {
+    "en": "Yurts are made from natural and renewable raw materials.",
+    "ru": "Юрты делают из природных и возобновляемых материалов.",
+    "kk": "Киіз үй табиғи әрі жаңартылатын шикізаттан жасалады."
+   },
+   {
+    "en": "Men and their apprentices make the wooden frames by hand, along with wooden, leather, bone and metal details.",
+    "ru": "Мужчины со своими учениками вручную делают деревянный каркас, а также деревянные, кожаные, костяные и металлические детали.",
+    "kk": "Ер адамдар шәкірттерімен бірге ағаш сүйегін, сондай-ақ ағаш, былғары, сүйек және металл бөлшектерін қолмен жасайды."
+   },
+   {
+    "en": "Women make the interior decorations and exterior coverings, which are ornamented with organic or geometric patterns.",
+    "ru": "Женщины делают внутреннее убранство и внешние покрытия, украшенные растительным или геометрическим орнаментом.",
+    "kk": "Әйелдер өсімдік тектес немесе геометриялық оюлармен әшекейленген ішкі жасау мен сыртқы жабындарды жасайды."
+   },
+   {
+    "en": "As a rule, they work in community-based groups supervised by experienced women artisans, and employ weaving, spinning, braiding, felting, embroidering, sewing and other traditional techniques.",
+    "ru": "Как правило, они работают общинными группами под руководством опытных мастериц и используют ткачество, прядение, плетение, валяние войлока, вышивку, шитьё и другие традиционные техники.",
+    "kk": "Әдетте олар тәжірибелі шебер әйелдердің басшылығымен қауым болып жұмыс істеп, тоқу, иіру, өру, киіз басу, кесте тігу, тігін және басқа да дәстүрлі тәсілдерді қолданады."
+   },
+   {
+    "en": "Related knowledge and skills are transmitted within families or from teachers to apprentices.",
+    "ru": "Связанные с этим знания и навыки передаются внутри семей или от учителей к ученикам.",
+    "kk": "Бұған қатысты білім мен дағды отбасы ішінде немесе ұстаздан шәкіртке беріледі."
+   },
+   {
+    "en": "The practice is also transmitted by community elders, during various cultural events (exhibitions, festivals and workshops) and through the media.",
+    "ru": "Практику передают также старейшины общин — на культурных мероприятиях (выставках, фестивалях и мастер-классах) — и средства массовой информации.",
+    "kk": "Бұл тәжірибені қауым ақсақалдары түрлі мәдени шараларда (көрмелер, фестивальдер мен шеберлік сабақтарында), сондай-ақ бұқаралық ақпарат құралдары арқылы да жеткізеді."
+   },
+   {
+    "en": "Yurt creation fosters common human values, cooperation and creativity.",
+    "ru": "Создание юрты воспитывает общечеловеческие ценности, сотрудничество и творчество.",
+    "kk": "Киіз үй жасау жалпыадамзаттық құндылықтарды, ынтымақтастық пен шығармашылықты тәрбиелейді."
+   },
+   {
+    "en": "All festivities, ceremonies, births, weddings and funeral rituals are held in yurts, which are kept within the family and passed from parents to children as a sacred family relic.",
+    "ru": "Все праздники, церемонии, рождения, свадьбы и похоронные обряды проводятся в юртах, которые хранятся в семье и передаются от родителей к детям как священная семейная реликвия.",
+    "kk": "Барлық мерекелер, рәсімдер, бала туу, үйлену тойлары мен жерлеу рәсімдері киіз үйде өтеді, ол отбасында сақталып, ата-анадан балаға қасиетті отбасылық мұра ретінде беріледі."
+   },
+   {
+    "en": "As such, the yurt remains a symbol of family history that is fundamental to the identity of the practising communities.",
+    "ru": "Поэтому юрта остаётся символом семейной истории, лежащим в основе идентичности сообществ — её носителей.",
+    "kk": "Сондықтан киіз үй оны ұстанатын қауымдардың болмысына негіз болатын отбасы тарихының символы болып қала береді."
+   },
+   {
+    "en": "It also contributes to social cohesion as well as to respect for cultural diversity and nature.",
+    "ru": "Она также способствует социальной сплочённости, уважению к культурному разнообразию и природе.",
+    "kk": "Ол сондай-ақ әлеуметтік бірлікке, мәдени әралуандық пен табиғатқа құрметке ықпал етеді."
+   }
+  ],
+  "unesco_silkroads": [
+   {
+    "en": "This property is a 5,000 km section of the extensive Silk Roads network, stretching from Chang'an/Luoyang, the central capital of China in the Han and Tang dynasties, to the Zhetysu region of Central Asia.",
+    "ru": "Этот объект — участок обширной сети Шёлкового пути длиной 5000 км, протянувшийся от Чанъаня/Лояна, центральной столицы Китая при династиях Хань и Тан, до региона Жетысу (Семиречья) в Центральной Азии.",
+    "kk": "Бұл нысан — Хань және Тан әулеттері тұсындағы Қытайдың орталық астанасы Чанъань/Лояннан Орталық Азиядағы Жетісу өңіріне дейін созылған, кең тармақты Жібек жолы желісінің 5000 шақырымдық бөлігі."
+   },
+   {
+    "en": "It took shape between the 2nd century BC and 1st century AD and remained in use until the 16th century, linking multiple civilizations and facilitating far-reaching exchanges of activities in trade, religious beliefs, scientific knowledge, technological innovation, cultural practices and the arts.",
+    "ru": "Он сложился между II веком до н. э. и I веком н. э. и использовался до XVI века, связывая множество цивилизаций и способствуя масштабному обмену в торговле, религиозных верованиях, научных знаниях, технических новшествах, культурных практиках и искусстве.",
+    "kk": "Ол б.з.д. II ғасыр мен б.з. I ғасыры аралығында қалыптасып, XVI ғасырға дейін пайдаланылды; көптеген өркениеттерді байланыстырып, сауда, діни нанымдар, ғылыми білім, техникалық жаңалықтар, мәдени дәстүрлер мен өнер саласындағы кең ауқымды алмасуға жол ашты."
+   },
+   {
+    "en": "The thirty-three components included in the routes network include capital cities and palace complexes of various empires and Khan kingdoms, trading settlements, Buddhist cave temples, ancient paths, posthouses, passes, beacon towers, sections of The Great Wall, fortifications, tombs and religious buildings.",
+    "ru": "Тридцать три компонента этой сети маршрутов включают столичные города и дворцовые комплексы разных империй и ханств, торговые поселения, буддийские пещерные храмы, древние дороги, почтовые станции, перевалы, сигнальные башни, участки Великой Китайской стены, укрепления, гробницы и культовые здания.",
+    "kk": "Бағыттар желісіне кіретін отыз үш құрамдас бөлікке түрлі империялар мен хандықтардың астаналары мен сарай кешендері, сауда қоныстары, будда үңгір-ғибадатханалары, ежелгі жолдар, бекеттер, асулар, белгі мұнаралары, Ұлы Қытай қорғанының бөліктері, бекіністер, қабірлер мен діни ғимараттар жатады."
+   },
+   {
+    "en": "The property was inscribed on the World Heritage List in 2014 (criteria ii, iii, v, vi) as a serial property of China, Kazakhstan and Kyrgyzstan.",
+    "ru": "Объект внесён в Список всемирного наследия в 2014 году (критерии ii, iii, v, vi) как серийный объект Китая, Казахстана и Кыргызстана.",
+    "kk": "Нысан 2014 жылы Қытай, Қазақстан және Қырғызстанның сериялық нысаны ретінде Дүниежүзілік мұра тізіміне енгізілді (ii, iii, v, vi өлшемдері)."
+   },
+   {
+    "en": "The Silk Roads were an interconnected web of routes linking the ancient societies of Asia, the Subcontinent, Central Asia, Western Asia and the Near East, and contributed to the development of many of the world's great civilizations.",
+    "ru": "Шёлковый путь был взаимосвязанной сетью маршрутов, соединявших древние общества Азии, Индостана, Центральной Азии, Западной Азии и Ближнего Востока, и способствовал развитию многих великих цивилизаций мира.",
+    "kk": "Жібек жолы Азияның, Үндістан түбегінің, Орталық Азияның, Батыс Азия мен Таяу Шығыстың ежелгі қоғамдарын байланыстырған өзара тоғысқан бағыттар желісі болды және әлемнің көптеген ұлы өркениеттерінің дамуына ықпал етті."
+   },
+   {
+    "en": "They represent one of the world's preeminent long-distance communication networks stretching as the crow flies to around 7,500 km but extending to in excess of 35,000 km along specific routes.",
+    "ru": "Это одна из важнейших в мире сетей дальних коммуникаций: по прямой она тянется примерно на 7500 км, а по конкретным маршрутам — более чем на 35 000 км.",
+    "kk": "Бұл — әлемдегі ең маңызды алыс байланыс желілерінің бірі: түзу сызықпен шамамен 7500 шақырымға созылса, нақты бағыттар бойымен 35 000 шақырымнан асады."
+   },
+   {
+    "en": "While some of these routes had been in use for millennia, by the 2nd century BC the volume of exchange had increased substantially, as had the long distance trade between east and west in high value goods.",
+    "ru": "Хотя некоторые из этих маршрутов использовались тысячелетиями, ко II веку до н. э. объём обмена значительно вырос, как и дальняя торговля дорогими товарами между Востоком и Западом.",
+    "kk": "Бұл бағыттардың кейбірі мыңдаған жылдар бойы қолданылғанымен, б.з.д. II ғасырға қарай алмасу көлемі, сондай-ақ Шығыс пен Батыс арасындағы қымбат тауарлардың алыс саудасы айтарлықтай өсті."
+   },
+   {
+    "en": "The routes served principally to transfer raw materials, foodstuffs, and luxury goods.",
+    "ru": "Маршруты служили главным образом для перевозки сырья, продовольствия и предметов роскоши.",
+    "kk": "Бағыттар негізінен шикізат, азық-түлік және сән-салтанат бұйымдарын тасымалдауға қызмет етті."
+   },
+   {
+    "en": "Some areas had a monopoly on certain materials or goods: notably China, who supplied Central Asia, the Subcontinent, West Asia and the Mediterranean world with silk.",
+    "ru": "У некоторых областей была монополия на определённые материалы или товары — прежде всего у Китая, который снабжал шёлком Центральную Азию, Индостан, Западную Азию и Средиземноморье.",
+    "kk": "Кейбір өңірлердің белгілі бір шикізатқа немесе тауарға монополиясы болды — ең алдымен Орталық Азияны, Үндістан түбегін, Батыс Азия мен Жерорта теңізі әлемін жібекпен қамтамасыз еткен Қытайдың."
+   },
+   {
+    "en": "Many of the high value trade goods were transported over vast distances – by pack animals and river craft – and probably by a string of different merchants.",
+    "ru": "Многие дорогие товары перевозили на огромные расстояния — на вьючных животных и речных судах — и, вероятно, через цепочку разных купцов.",
+    "kk": "Көптеген қымбат тауарлар үлкен қашықтыққа — жүк артатын малмен және өзен кемелерімен — және, сірә, бірнеше саудагердің қолынан өтіп жеткізілді."
+   },
+   {
+    "en": "The Tian-shan corridor is one section or corridor of this extensive overall Silk Roads network.",
+    "ru": "Тяньшаньский коридор — один из участков, или коридоров, этой обширной общей сети Шёлкового пути.",
+    "kk": "Тянь-Шань дәлізі — Жібек жолының осы ауқымды жалпы желісінің бір бөлігі немесе дәлізі."
+   },
+   {
+    "en": "Extending across a distance of around 5,000 km, it encompassed a complex network of trade routes extending to some 8,700 km that developed to link Chang'an in central China with the heartland of Central Asia between the 2nd century BC and 1st century AD, when long distance trade in high value goods, particularly silk, started to expand between the Chinese and Roman Empires.",
+    "ru": "Протянувшись примерно на 5000 км, он включал сложную сеть торговых путей общей длиной около 8700 км, которая сложилась, чтобы связать Чанъань в центральном Китае с сердцем Центральной Азии между II веком до н. э. и I веком н. э., когда начала расширяться дальняя торговля дорогими товарами, особенно шёлком, между Китайской и Римской империями.",
+    "kk": "Шамамен 5000 шақырымға созылған дәліз жалпы ұзындығы 8700 шақырымға жуық күрделі сауда жолдары желісін қамтыды; ол б.з.д. II ғасыр мен б.з. I ғасыры аралығында, Қытай мен Рим империялары арасында қымбат тауарлардың, әсіресе жібектің, алыс саудасы кеңейе бастаған кезде орталық Қытайдағы Чанъаньды Орталық Азияның қақ ортасымен байланыстыру үшін қалыптасты."
+   },
+   {
+    "en": "It flourished between the 6th and 14th century AD and remained in use as a major trade route until the 16th century.",
+    "ru": "Он процветал с VI по XIV век н. э. и оставался главным торговым путём до XVI века.",
+    "kk": "Ол б.з. VI–XIV ғасырларында гүлденіп, XVI ғасырға дейін басты сауда жолы болып қала берді."
+   },
+   {
+    "en": "Starting on the Loess plateau at Chang'an, the routes of the Tian-shan corridor passed westwards through the Hosi Corridor across the Qin and Qilian Mountains to the Yumen Pass of Dunhuang.",
+    "ru": "Начинаясь на Лёссовом плато у Чанъаня, маршруты Тяньшаньского коридора шли на запад через Хэсийский коридор, через горы Циньлин и Цилянь к заставе Юймэнь у Дуньхуана.",
+    "kk": "Чанъань маңындағы Лёсс үстіртінен басталған Тянь-Шань дәлізінің жолдары батысқа қарай Хэси дәлізі арқылы Цинь және Цилянь тауларынан асып, Дуньхуандағы Юймэнь қақпасына жетті."
+   },
+   {
+    "en": "From Loulan/Hami, they continued along the northern and southern flanks of the Tian-shan Mountain and then through passes to reach the Ili, Chuy and Talas valleys in the Zhetysu Region of Central Asia, linking two of the great power centres that drove the Silk Roads trade.",
+    "ru": "От Лоуланя/Хами они продолжались вдоль северного и южного склонов Тянь-Шаня, а затем через перевалы выходили в долины Или, Чу и Таласа в регионе Жетысу (Семиречье) Центральной Азии, связывая два великих центра силы, двигавших торговлю на Шёлковом пути.",
+    "kk": "Лоулань/Хамиден олар Тянь-Шаньның солтүстік және оңтүстік беткейлерімен жалғасып, асулар арқылы Орталық Азиядағы Жетісу өңірінің Іле, Шу және Талас аңғарларына жетті; осылайша Жібек жолы саудасын қозғаған екі ұлы билік орталығын байланыстырды."
+   },
+   {
+    "en": "The formal system of posthouses and beacon towers provided by the Chinese Empire facilitated trade, as did the system of forts, caravanserai and way stations operated by states in the Zhetysu region.",
+    "ru": "Торговле способствовала официальная система почтовых станций и сигнальных башен Китайской империи, а также система крепостей, караван-сараев и придорожных станций, которыми управляли государства региона Жетысу.",
+    "kk": "Саудаға Қытай империясы құрған бекеттер мен белгі мұнараларының ресми жүйесі, сондай-ақ Жетісу өңіріндегі мемлекеттер басқарған бекіністер, керуен-сарайлар мен жол бекеттері жүйесі ықпал етті."
+   },
+   {
+    "en": "The cities of the Chuy valley are witness to the power centre of the Zhetysu region from the 9th to the 14th centuries and their organisation of the long distance trade.",
+    "ru": "Города Чуйской долины свидетельствуют о центре силы региона Жетысу с IX по XIV век и об организации им дальней торговли.",
+    "kk": "Шу аңғарының қалалары IX–XIV ғасырлардағы Жетісу өңірінің билік орталығы мен ол ұйымдастырған алыс сауданың куәсі."
+   },
+   {
+    "en": "Other religious buildings reflect the co-existence of many religions (as well as many ethnic groups) along the corridor including Zoroastrianism, the main religion of the Sogdians of Zhetysu region, Manichaeism in the Chuy and Talas valleys and in Qocho city and Luoyong, Nestorian Christianity also in Qocho city, around Xinjiang and in Chang'an, and Islam in Burana.",
+    "ru": "Другие культовые здания отражают сосуществование многих религий (а также многих народов) вдоль коридора: зороастризма — главной религии согдийцев Жетысу, манихейства в долинах Чу и Таласа, в городе Кочо и Лояне, несторианского христианства — также в Кочо, в районе Синьцзяна и в Чанъане, и ислама в Буране.",
+    "kk": "Басқа діни ғимараттар дәліз бойындағы көптеген діндердің (сондай-ақ көптеген халықтардың) қатар өмір сүргенін көрсетеді: Жетісу соғдыларының басты діні — зороастризм, Шу мен Талас аңғарларында, Кочо қаласы мен Лоянда — манихейлік, Кочода, Шыңжаң маңында және Чанъаньда — несториандық христиандық, ал Буранада — ислам."
+   },
+   {
+    "en": "The massive scale of the trading activities fostered large, prosperous and thriving towns and cities that also reflect the interface between settled and nomadic communities in a variety of ways: the mutual inter-dependence of nomads and farmers and different peoples such as between Turks and Sogdians in the Zhetysu region.",
+    "ru": "Огромный размах торговли породил большие, процветающие города, которые по-разному отражают и взаимодействие оседлых и кочевых сообществ: взаимозависимость кочевников и земледельцев и разных народов — например, тюрков и согдийцев в регионе Жетысу.",
+    "kk": "Сауданың орасан ауқымы ірі, гүлденген қалалардың өсуіне жол ашты; олар отырықшы және көшпелі қауымдардың өзара әрекетін әртүрлі жолмен бейнелейді: көшпелілер мен егіншілердің, түрлі халықтардың, мысалы, Жетісу өңіріндегі түріктер мен соғдылардың өзара тәуелділігін."
+   },
+   {
+    "en": "Diverse and large scale water management systems were essential to facilitate the growth of towns, trading settlements, forts, and caravanserai and the agriculture necessary to support them; in the Zhetsyu region, river water distribution through canals and pipes and collection in reservoirs.",
+    "ru": "Для роста городов, торговых поселений, крепостей и караван-сараев и для земледелия, которое их кормило, были необходимы разнообразные и масштабные системы водоснабжения; в регионе Жетысу — распределение речной воды по каналам и трубам и её сбор в водохранилищах.",
+    "kk": "Қалалардың, сауда қоныстарының, бекіністер мен керуен-сарайлардың және оларды асырайтын егіншіліктің өсуі үшін әртүрлі әрі ауқымды су жүйелері қажет болды; Жетісу өңірінде өзен суы арықтар мен құбырлар арқылы таратылып, су қоймаларына жиналды."
+   },
+   {
+    "en": "Criterion (ii): The vastness of the continental routes networks, the ultra-long duration of use, the diversity of heritage remains and their dynamic interlinks, the richness of the cultural exchange they facilitated, the varied geographical environments they connected and crossed, clearly demonstrates the extensive interaction that took place within various cultural regions, especially the nomadic steppe and settled agrarian/oasis/pastoral civilizations, on the Eurasian continent between the 2nd century BC and the 16th century AD.",
+    "ru": "Критерий (ii): огромная протяжённость континентальных сетей маршрутов, сверхдолгий срок использования, разнообразие сохранившегося наследия и его живые взаимосвязи, богатство культурного обмена, которому они способствовали, разнообразие природных сред, которые они соединяли и пересекали, ясно показывают масштабное взаимодействие между разными культурными регионами, особенно между кочевой степной и оседлыми земледельческими, оазисными и пастушескими цивилизациями, на Евразийском континенте между II веком до н. э. и XVI веком н. э.",
+    "kk": "(ii) өлшемі: құрлықтағы жол желілерінің орасан ұзындығы, аса ұзақ пайдаланылуы, сақталған мұраның алуан түрлілігі мен олардың тірі байланыстары, олар ықпал еткен мәдени алмасудың байлығы, олар жалғаған және кесіп өткен табиғи ортаның әртүрлілігі б.з.д. II ғасыр мен б.з. XVI ғасыры аралығында Еуразия құрлығындағы түрлі мәдени өңірлер, әсіресе көшпелі дала өркениеті мен отырықшы егіншілік, оазис және мал шаруашылығы өркениеттері арасындағы кең өзара әрекетті айқын көрсетеді."
+   },
+   {
+    "en": "Criterion (iii): The Tian-shan corridor bears an exceptional witness to traditions of communication and exchange in economy and culture, and to social development across the Eurasian continent between the 2nd century BC to the 16th century AD.",
+    "ru": "Критерий (iii): Тяньшаньский коридор — исключительное свидетельство традиций связи и обмена в экономике и культуре и социального развития на Евразийском континенте со II века до н. э. по XVI век н. э.",
+    "kk": "(iii) өлшемі: Тянь-Шань дәлізі — б.з.д. II ғасырдан б.з. XVI ғасырына дейін Еуразия құрлығындағы экономика мен мәдениеттегі байланыс пен алмасу дәстүрлерінің және әлеуметтік дамудың ерекше куәсі."
+   },
+   {
+    "en": "Criterion (v): The Tian-shan corridor is an outstanding example of the way high value, long-distance trade prompted the growth of sizeable towns and cities, supported by elaborate, sophisticated water management systems that harvested water from rivers, wells and underground springs for residents, travellers and the irrigation of crops.",
+    "ru": "Критерий (v): Тяньшаньский коридор — выдающийся пример того, как дальняя торговля дорогими товарами вызвала рост крупных городов, опиравшихся на сложные, продуманные системы водоснабжения, которые брали воду из рек, колодцев и подземных источников для жителей, путников и орошения посевов.",
+    "kk": "(v) өлшемі: Тянь-Шань дәлізі — қымбат тауарлардың алыс саудасы тұрғындар, жолаушылар және егінді суару үшін өзендерден, құдықтардан және жер асты бұлақтарынан су алатын күрделі, мұқият ойластырылған су жүйелеріне сүйенген ірі қалалардың өсуіне қалай түрткі болғанының көрнекті үлгісі."
+   },
+   {
+    "en": "Criterion (vi): The Tian-shan Corridor is directly associated with Zhang Qian's diplomatic mission to the Western Regions, a milestone event in the history of human civilization and cultural interchange in the Eurasian Continent.",
+    "ru": "Критерий (vi): Тяньшаньский коридор напрямую связан с дипломатической миссией Чжан Цяня в Западный край — вехой в истории человеческой цивилизации и культурного обмена на Евразийском континенте.",
+    "kk": "(vi) өлшемі: Тянь-Шань дәлізі Чжан Цяньның Батыс өлкеге жасаған дипломатиялық сапарымен — Еуразия құрлығындағы адамзат өркениеті мен мәдени алмасу тарихындағы маңызды белеспен тікелей байланысты."
+   },
+   {
+    "en": "It also reflects the spread of Nestorian Christianity (which reached China in 500 AD), Manichaeism, Zoroastrianism and early Islam.",
+    "ru": "Он также отражает распространение несторианского христианства (которое достигло Китая в 500 году н. э.), манихейства, зороастризма и раннего ислама.",
+    "kk": "Ол сондай-ақ несториандық христиандықтың (Қытайға б.з. 500 жылы жеткен), манихейліктің, зороастризмнің және ерте исламның таралуын бейнелейді."
+   },
+   {
+    "en": "In the Zhetysu region, all the eleven archaeological sites are backfilled and covered for protection and to control deterioration, which in the current absence of adequate means to stabilise exposed bricks is essential.",
+    "ru": "В регионе Жетысу все одиннадцать археологических памятников засыпаны и укрыты для защиты и предотвращения разрушения, что при нынешнем отсутствии надёжных способов укрепить открытый кирпич необходимо.",
+    "kk": "Жетісу өңірінде он бір археологиялық ескерткіштің бәрі қорғау және бүлінуін болдырмау үшін көміліп, жабылған; ашық күйдегі кірпішті бекітудің тиісті тәсілдері әзірге болмағандықтан, бұл қажет."
+   },
+   {
+    "en": "There is a need for more archaeological and academic research to clarify the functions particularly of urban sites and to link them more clearly through interpretation to the ancient routes to which they were associated.",
+    "ru": "Нужны дополнительные археологические и научные исследования, чтобы уточнить назначение прежде всего городских памятников и через интерпретацию яснее связать их с древними путями, к которым они относились.",
+    "kk": "Әсіресе қалалық ескерткіштердің қызметін нақтылау және оларды түсіндіру арқылы өздері байланысты болған ежелгі жолдармен айқынырақ байланыстыру үшін қосымша археологиялық және ғылыми зерттеулер қажет."
+   },
+   {
+    "en": "For Kazakhstan a timetable for developing detailed management plans for all sites had been approved and the work will be undertaken between 2014 and 2016.",
+    "ru": "Для Казахстана утверждён график разработки подробных планов управления для всех памятников, и эта работа будет проведена в 2014–2016 годах.",
+    "kk": "Қазақстан үшін барлық ескерткіштерге егжей-тегжейлі басқару жоспарларын әзірлеу кестесі бекітілді, бұл жұмыс 2014–2016 жылдары жүргізіледі."
+   }
+  ]
+ }
+}

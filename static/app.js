@@ -415,7 +415,7 @@
         <span class="tag ${c.type === "legend" ? "tl" : "tf"}">${esc(t(c.type))}</span><span class="tag tlang">${esc(c.lang.toUpperCase())}</span></div>
       <div class="title">${esc(c.title)}</div><div class="author">${esc(c.author)}</div>
       <blockquote>${esc(quote)}</blockquote>
-      ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc((I18N.parallel || {})[c.parallel.lang] || t("parallel"))}<blockquote>${esc(c.parallel.text)}</blockquote></div>` : ""}
+      ${c.parallel ? `<div class="par"><span class="tag tlang">${esc(c.parallel.lang.toUpperCase())}</span> ${esc(c.parallel.mt ? (I18N.mt_label || {})[c.parallel.lang] || "" : (I18N.parallel || {})[c.parallel.lang] || t("parallel"))}<blockquote${c.parallel.mt ? ' class="mt"' : ""}>${esc(c.parallel.text)}</blockquote></div>` : ""}
       <div class="full">${highlight(c.text, c.quotes || [])}</div>
       <div class="acts"><button class="tg">${esc(t("open_full"))}</button><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a>${c.has_place ? `<button class="to-map" data-id="${esc(c.source_id)}">📍 ${esc(t("on_map"))}</button>` : ""}</div>
     </div>`;
