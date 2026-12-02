@@ -278,6 +278,7 @@ class AskIn(BaseModel):
     lang: str = "ru"
     mode: str = "answer"
     history: list[dict] = Field(default_factory=list, max_length=8)
+    force_lang: bool = False  # ответ строго на языке lang (кнопка «Ответить на …» под ответом на другом языке)
 
 
 @app.get("/")
@@ -318,10 +319,11 @@ def did_you_know(lang: str = "ru"):
             "source": sources()[it["evidence"]["source"]].title_for(lang)}
 
 
-def prepare(q: str, ui: str, mode: str) -> tuple[str, list, str]:
+def prepare(q: str, ui: str, mode: str, force_lang: bool = False) -> tuple[str, list, str]:
     """Язык ответа, найденные фрагменты и ключ кэша — одинаково для сервера и scripts/warm_cache.py."""
-    # отвечаем на языке вопроса (спросили по-русски на казахском сайте — ответ и доказательства по-русски)
-    lang = detect_lang(q, ui)
+    # отвечаем на языке вопроса (спросили по-русски на казахском сайте — ответ и доказательства по-русски);
+    # force_lang — человек сам нажал «Ответить на казахском»: отвечаем на языке сайта, на каком бы ни был вопрос
+    lang = ui if force_lang else detect_lang(q, ui)
     r = retriever()
     hits = search_claims(r, q, lang) if mode == "factcheck" else r.search(q, lang=lang, k=6)
     # доказательства — на языке вопроса: фрагмент из версии той же статьи на этом языке, если она есть
@@ -372,7 +374,7 @@ def ask(body: AskIn, request: Request):
                for h in body.history if h.get("role") in ("user", "assistant") and h.get("content")]
     if mode == "factcheck":
         history = []
-    lang, hits, cache_q = prepare(q, ui, mode)
+    lang, hits, cache_q = prepare(q, ui, mode, body.force_lang)
     spots = set(matching_disputes(q))
 
     def stream():

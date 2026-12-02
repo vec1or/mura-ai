@@ -43,17 +43,19 @@
   // Ответы не на языке сайта: готовый вопрос (демо) — сразу заменяем ответом на новом языке (из кэша);
   // свой вопрос — полоска «Этот ответ на английском · Ответить на русском» (новый запрос — только по нажатию).
   async function relangTurns() {
-    for (const turn of $$("#thread .turn")) {
-      const old = $(".relang", turn); if (old) old.outerHTML = "";
-      const { q, mode, lang } = turn.dataset;
-      if (!q || !lang || lang === st.lang) continue;
-      const same = sameQuestion(q, mode, st.lang);
-      if (same && !st.busy) { await ask(same, { replace: turn, mode }); continue; }
-      const bar = document.createElement("div"); bar.className = "relang";
-      bar.innerHTML = `<span>${esc(t("relang_from_" + lang))}</span> <button class="btn ghost" type="button">${esc(t("relang_btn"))}</button>`;
-      $("button", bar).onclick = () => ask(q, { replace: turn, mode });
-      $(".qbubble", turn).after(bar);
-    }
+    for (const turn of $$("#thread .turn")) await relangTurn(turn);
+  }
+  async function relangTurn(turn, barOnly = false) {
+    const old = $(".relang", turn); if (old) old.outerHTML = "";
+    const { q, mode, lang } = turn.dataset;
+    if (!q || !lang || lang === st.lang || !turn.isConnected) return;
+    const same = sameQuestion(q, mode, st.lang);
+    if (same && !st.busy && !barOnly) { await ask(same, { replace: turn, mode }); return; }
+    // «Ответить на казахском» — тот же вопрос, но ответ строго на языке сайта (force_lang), а не на языке вопроса
+    const bar = document.createElement("div"); bar.className = "relang";
+    bar.innerHTML = `<span>${esc(t("relang_from_" + lang))}</span> <button class="btn ghost" type="button">${esc(t("relang_btn"))}</button>`;
+    $("button", bar).onclick = () => ask(q, { replace: turn, mode, force: true });
+    $(".qbubble", turn).after(bar);
   }
 
   function route() {
@@ -222,7 +224,7 @@
     const follow = opts.replace ? { step() {}, stop() {} } : followText(turn);
     try {
       const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q, lang: st.lang, mode, history: mode === "answer" ? st.history.slice(-4) : [] }) });
+        body: JSON.stringify({ q, lang: st.lang, mode, force_lang: !!opts.force, history: mode === "answer" ? st.history.slice(-4) : [] }) });
       const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
       for (;;) {
         const { done, value } = await reader.read(); if (done) break;
@@ -242,6 +244,8 @@
     follow.stop();
     // без автофокуса: поле остаётся узкой полоской и не закрывает ответ; клик по полоске — снова ввод
     st.busy = false; $("#send").disabled = false;
+    // ответ пришёл не на языке сайта (вопрос на другом языке или язык сменили, пока он печатался) — сразу предлагаем перевод
+    if (turn.dataset.lang && turn.dataset.lang !== st.lang) relangTurn(turn, true);
   }
 
   // страница идёт за печатающимся текстом: последняя строка ответа держится над полем ввода.

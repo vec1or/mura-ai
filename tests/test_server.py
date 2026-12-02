@@ -154,6 +154,10 @@ def test_answer_language_follows_question_not_interface(client, monkeypatch):
     ans = read_stream(client.post("/api/ask", json={"q": q, "lang": "ru"}))[-1]["answer"]
     # ответ может прийти из кэша тестов (такой же вопрос уже задавали) — тогда модель не вызывается
     assert ans["lang"] == "en" and all(c["lang"] == "en" for c in calls)
+    # кнопка «Ответить на русском» под этим ответом: тот же английский вопрос, ответ — строго по-русски
+    q2 = "Why do historians call Anyrakai a turning point for the Kazakh militia?"
+    ans = read_stream(client.post("/api/ask", json={"q": q2, "lang": "kk", "force_lang": True}))[-1]["answer"]
+    assert ans["lang"] == "kk" and all(c["lang"] == "kk" for c in calls if c["q"] == q2)
 
 
 def test_parallel_sentence_from_same_article():
