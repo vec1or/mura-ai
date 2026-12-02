@@ -1,80 +1,141 @@
 # Mura AI
 
-Многоязычный ИИ-гид по истории и культуре Казахстана **с проверяемыми источниками**: «Спроси историю — получи доказательство».
-ITFest 2026 · History & Culture in Motion. Автор: Қалжан Даниал Бахытұлы.
+**Ask history — get the evidence.** A multilingual AI guide to the history and culture of Kazakhstan that backs every claim with a verbatim quote from a trustworthy source.
 
-## Возможности
+ITFest 2026 · History & Culture in Motion · Author: Kalzhan Danial Bakhytuly (Astana IT University)
 
-- **3 языка** (қазақша, русский, English): ответ — на языке вопроса; цитата-доказательство — дословная, плюс та же фраза из версии статьи на языке ответа, если издатель её перевёл.
-- **Спросить** — ответ только по найденным фрагментам источников, каждое утверждение со сноской на дословную цитату (Claude Citations API); даты и числа автоматически сверяются с цитатами (⚠ — если не подтверждены).
-- **Проверить текст** (ответ ChatGPT, конспект к ЕНТ, пост из соцсетей): каждое утверждение — ✅ подтверждается / ❌ противоречит / 🟠 предание / ❔ нет в источниках, с цитатой; **индекс достоверности** текста.
-- **Спорные точки истории** — где источники расходятся (Буланты 1727/1728/1721, Аныракай, образование ханства 1465/1470–71/1458, Тауке, Касым, Есим) и **ловушка тёзок** (два Абулхаира); под ответом — если вопрос о такой теме.
-- **Машина времени** — карта 161 памятника по координатам Института археологии; находки каждой эпохи из каталога; **границы государств** по научному набору Cliopatria (только эпохи, согласные с нашими источниками); маршруты-пути («1726–1730: Ордабасы → Аныракай», «Города Шёлкового пути», «Шёлковый путь через Семиречье») и хронологии по векам (курганы саков, Приаралье) со стрелками направления; атласные подписи рек, гор, озёр и пустынь; легенда «Как читать карту».
-- **Игры**: «Миф или факт?» и квест «Путь по Великой степи» — после каждого ответа доказательство из источника; при каждом прохождении новые вопросы; **таблица лидеров**.
-- **Экспорт**: карточка-картинка с вердиктом и цитатой, текст ответа со ссылками на источники.
-- **Библиотека источников** — все документы базы: уровень надёжности, автор, лицензия, языки, число фрагментов.
-- Уровни надёжности: 1 — ЮНЕСКО; 2 — научные и музейные учреждения; 3 — энциклопедия. Народные предания размечены отдельно от фактов; если ответа в базе нет — Mura AI прямо говорит об этом.
+General-purpose chatbots answer questions about Kazakh history confidently, but their answers cannot be checked: they mix up namesakes, present disputed dates as settled and retell legends as facts. Mura AI answers **only** from retrieved fragments of its source library. Each sentence carries a footnote that opens the exact quote, its reliability tier, author and a link to the original. If the sources do not cover a question, Mura AI says so instead of inventing an answer.
 
-## Архитектура (RAG)
+## Features
+
+- **Three languages: Kazakh, Russian and English.** An answer follows the language of the question. Switching the site language rebuilds the answer in that language. When a quote comes from a source in another language, Mura AI shows the publisher's own translation of the same sentence. If the publisher has none, it shows a clearly labelled Mura AI translation. The original is always one click away.
+- **Ask.** Answers are grounded with the Claude Citations API. Dates and numbers in the answer are automatically checked against the cited quotes; unconfirmed ones are flagged with ⚠.
+- **Fact-check a text.** Paste a chatbot answer, exam notes or a social media post. Mura AI splits it into claims and marks each one:
+  - ✅ supported;
+  - ❌ contradicted;
+  - 🟠 legend;
+  - ❔ not in the sources.
+
+  Each verdict comes with its quote, and the whole text gets a reliability score.
+- **Disputed points of history.** Where historians disagree, every position is shown with its quote instead of picking a "correct" one. Examples:
+  - the Battle of Bulanty: 1727, 1728 or 1721;
+  - the founding of the Kazakh Khanate: 1465, 1470–71 or 1458;
+  - the Anyrakay battle;
+  - the reigns of Tauke, Kasym and Yesim;
+  - the "namesake trap": two different khans called Abulkhair.
+- **Time machine map** (Leaflet). It shows:
+  - 161 monuments, placed by coordinates from the Margulan Institute of Archaeology;
+  - finds from each era;
+  - state borders from the Cliopatria dataset, only for eras that agree with our sources;
+  - historical routes and atlas-style labels.
+- **Games.** "Myth or fact?" and the quest "A journey across the Great Steppe". Every answer reveals the evidence from a source, and there is a leaderboard.
+- **Export.** A shareable image card with the verdict and quote (translated into the answer's language), or the answer text with source links.
+- **Source library.** Every document in the base, with its reliability tier, author, licence, languages and number of fragments.
+- **Term tooltips.** Underlined terms explain their meaning in the current language.
+- **Works offline for saved answers.** Cached answers, disputes, the library and language switching work without internet. A new question explains that the network is unavailable and still shows the retrieved quotes.
+
+### Reliability tiers
+
+| Tier | Sources | Count |
+|---|---|---|
+| 1 | UNESCO World Heritage and Intangible Cultural Heritage | 18 |
+| 2 | Scientific and museum institutions: Margulan Institute of Archaeology (Archaeology.kz), Otrar State Archaeological Museum-Reserve, peer-reviewed articles | 162 |
+| 3 | Encyclopedia (Wikipedia, supporting role, always labelled) | 2 |
+
+In total there are 182 sources, split into 4,242 fragments. Every fragment is labelled as **fact** or **legend**, so folk legends are never presented as facts. When sources disagree, the model relies on tiers 1–2.
+
+## Architecture (RAG)
 
 ```
-data/sources/*.txt ─► фрагменты + метка fact/legend ─► SQLite ─► multilingual-e5-small ─► FAISS
-Вопрос ─► словарь kk/ru/en + смысловой и лексический поиск ─► фрагменты на языке вопроса ─►
-        Claude (Citations API) ─► ответ со сносками ─► сверка дат и чисел с цитатами ─► кэш
+data/sources/*.txt ─► fragments + fact/legend label ─► SQLite ─► multilingual-e5-small ─► FAISS
+Question ─► kk/ru/en term dictionary + semantic and lexical search ─► fragments ─►
+          Claude (Citations API) ─► answer with footnotes ─► date/number check against quotes ─► cache
 ```
 
-| Компонент | Технология |
+| Component | Technology |
 |---|---|
-| Сервер и API | Python, FastAPI (`app/server.py`), потоковые ответы (NDJSON) |
-| Интерфейс | HTML/JS без сборки (`static/`), карта — Leaflet |
-| Смысловой поиск | `intfloat/multilingual-e5-small` + FAISS, трёхъязычный словарь терминов |
-| Языковая модель | Claude (`claude-opus-5-5`), Citations API |
-| Хранилище | SQLite (фрагменты, таблица лидеров), JSON-кэш ответов |
+| Server and API | Python, FastAPI (`app/server.py`), streaming answers (NDJSON) |
+| Frontend | Plain HTML/JS, no build step (`static/`); map with Leaflet |
+| Semantic search | `intfloat/multilingual-e5-small` + FAISS, trilingual term dictionary, lexical boost for rare names (hybrid search) |
+| Language model | Claude (`claude-opus-5-5`) with the Citations API |
+| Storage | SQLite (fragments, leaderboard), JSON answer cache |
 
-## Запуск локально (Windows / PowerShell)
+Key modules:
+
+| File | Role |
+|---|---|
+| `app/retriever.py` | Hybrid search across the three languages |
+| `app/llm.py` | Grounded generation with citations |
+| `app/verify.py` | Checks dates and numbers against quotes |
+| `app/cache.py` | Saved answers |
+| `app/limits.py` | Rate limits that protect the API budget |
+| `app/lang.py` | Language detection |
+
+## Running locally (Windows / PowerShell)
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\pip install -r requirements.txt
-copy .env.example .env        # вставьте ANTHROPIC_API_KEY в .env
+copy .env.example .env        # put your ANTHROPIC_API_KEY into .env
 .venv\Scripts\python scripts\build_index.py
 .venv\Scripts\python -m uvicorn app.server:app --port 8000    # http://localhost:8000
 ```
 
-Без ключа приложение работает в **офлайн-режиме**: показывает найденные фрагменты источников без генерации ответа.
+On macOS or Linux, use `.venv/bin/` instead of `.venv\Scripts\`. Loading the search model takes 30–60 seconds on first start.
 
-## Docker
+Without an API key the app runs in **offline mode**: it shows the retrieved source fragments without generating an answer.
+
+### Docker
 
 ```powershell
 docker build -t mura-ai .
 docker run -p 8000:8000 --env-file .env mura-ai
 ```
 
-## Защита баланса API
+### Protecting the API budget
 
-Сохранённые ответы не расходуют API. Новые вопросы ограничены (`app/limits.py`): `MURA_PER_IP_PER_MIN` (по умолчанию 6 в минуту с одного адреса) и `MURA_DAILY_LLM_LIMIT` (300 в сутки на сайт; 0 — без лимита). При исчерпании лимита Mura показывает найденные фрагменты источников.
-Заранее получить ответы на популярные вопросы: `scripts\warm_cache.py` (сухой прогон, бесплатно) и `scripts\warm_cache.py --yes` (платно). Аудит сохранённых ответов: `scripts\audit_cache.py`.
+Saved answers cost nothing. New questions are rate-limited in `app/limits.py`:
 
-## Проверка качества
+| Variable | Default | Meaning |
+|---|---|---|
+| `MURA_PER_IP_PER_MIN` | 6 | New questions per minute from one address |
+| `MURA_DAILY_LLM_LIMIT` | 300 | New questions per day for the whole site; `0` means no limit |
+
+When a limit is reached, Mura AI shows the retrieved source fragments instead of a generated answer.
+
+To pre-answer popular questions, run `scripts\warm_cache.py`. Without flags it is a free dry run that lists what is missing; with `--yes` it makes paid API calls. To audit saved answers, run `scripts\audit_cache.py`.
+
+## Quality checks
 
 ```powershell
-.venv\Scripts\python -m pytest -q                              # автотесты
-.venv\Scripts\python scripts\eval.py --retrieval               # поиск: основной набор, бесплатно
-.venv\Scripts\python scripts\eval.py --retrieval --set parallel  # одинаковые вопросы на kk/ru/en
-.venv\Scripts\python scripts\eval_factcheck.py                 # «Проверить текст»: находятся ли опровержения
+.venv\Scripts\python -m pytest -q                                # 105 automated tests
+.venv\Scripts\python scripts\eval.py --retrieval                 # retrieval, main set (free)
+.venv\Scripts\python scripts\eval.py --retrieval --set parallel  # the same questions in kk/ru/en
+.venv\Scripts\python scripts\eval_factcheck.py                   # fact-check: are refutations found?
 ```
 
-## Источники
+The tests also verify that every quote in the curated claim registry (`data/claims.yaml`) appears verbatim in its source text.
 
-1. **ЮНЕСКО**: Мавзолей Ходжи Ахмеда Ясави, Шёлковый путь (Чанъань — Тянь-Шань), Петроглифы Танбалы (Тамгалы), Скальные мечети Мангистау (2026) — CC-BY-SA IGO 3.0; 14 элементов нематериального наследия с участием Казахстана.
-2. **Институт археологии им. А. Х. Маргулана**, каталог Archaeology.kz — описания памятников с авторами и изданием («География сакральных мест Казахстана», 2017); `scripts/fetch_archaeology.py`.
-3. **Музей-заповедник «Отырар»** — Арыстан баб.
-4. **Научная статья** (CC BY): Билялова Г. А. Некоторые аспекты истории образования казахского ханства // Народы и религии Евразии. 2018. DOI 10.14258/nreur(2018)1-01; `scripts/import_cyberleninka.py`.
-5. **Википедия** (CC BY-SA 4.0, уровень 3): «Казахское ханство», «Саки» на kk/ru/en — выбранные разделы дословно; `scripts/import_wiki.py`.
-6. **Границы государств**: Cliopatria — Seshat Global History Databank (CC BY 4.0; Scientific Data, 2025, doi:10.1038/s41597-025-04516-9); `scripts/check_cliopatria.py`, `scripts/build_borders_cliopatria.py`, `static/borders/SOURCE.txt`.
+## Sources and licences
 
-**Тексты каталога Archaeology.kz не хранятся в репозитории** (на сайте указано «Все права защищены»). Собрать их локально:
+1. **UNESCO** World Heritage, CC-BY-SA IGO 3.0:
+   - Mausoleum of Khoja Ahmed Yasawi;
+   - Silk Roads: the Chang'an–Tianshan Corridor;
+   - Petroglyphs of Tanbaly (Tamgaly);
+   - Underground mosques of Mangystau.
+
+   Also 14 Intangible Cultural Heritage elements involving Kazakhstan.
+2. **Margulan Institute of Archaeology**, Archaeology.kz catalogue: monument descriptions with authors and publication ("Geography of Sacred Places of Kazakhstan", 2017). Collected with `scripts/fetch_archaeology.py`.
+3. **Otrar State Archaeological Museum-Reserve**: Arystan Bab.
+4. **Peer-reviewed article** (CC BY): Bilyalova G. A., "Some aspects of the history of the formation of the Kazakh Khanate", *Peoples and Religions of Eurasia*, 2018, DOI 10.14258/nreur(2018)1-01. Imported with `scripts/import_cyberleninka.py`.
+5. **Wikipedia** (CC BY-SA 4.0, tier 3): "Kazakh Khanate" and "Saka" in kk/ru/en, selected sections verbatim. Imported with `scripts/import_wiki.py`.
+6. **State borders**: Cliopatria, Seshat Global History Databank (CC BY 4.0; *Scientific Data*, 2025, doi:10.1038/s41597-025-04516-9). Processed with:
+   - `scripts/check_cliopatria.py`;
+   - `scripts/build_borders_cliopatria.py`;
+   - `static/borders/SOURCE.txt`.
+
+**Archaeology.kz catalogue texts are not stored in this repository**, because the site states "All rights reserved". To build them locally:
 
 ```powershell
 .venv\Scripts\python scripts\fetch_archaeology.py catalog
@@ -83,8 +144,14 @@ docker run -p 8000:8000 --env-file .env mura-ai
 .venv\Scripts\python scripts\build_index.py
 ```
 
-Перед публичным размещением сайта нужно письменное разрешение Института археологии им. А. Х. Маргулана на использование описаний каталога.
+Hosting the site publicly requires written permission from the Margulan Institute of Archaeology to use the catalogue descriptions. Textbooks without a licence are not used.
 
-## Применение генеративного ИИ
+## Use of generative AI
 
-ChatGPT помог структурировать концепцию и презентацию. Код написан с помощью Claude Code. В самом приложении Claude формулирует ответы только по найденным фрагментам; отбор источников, разметку преданий, смысл утверждений и перевод проверяет автор.
+| Tool | How it was used |
+|---|---|
+| ChatGPT | Helped structure the concept and the presentation |
+| Claude Code | Used to write the code |
+| Claude, inside the app | Phrases answers only from the retrieved fragments |
+
+The author selects the sources, labels legends and checks the meaning of claims and the translations. No historical facts are generated: every claim comes from a cited source.
