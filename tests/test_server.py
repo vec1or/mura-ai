@@ -1,5 +1,6 @@
 """API веб-сервера с подменой Claude: без сети и затрат. Кэш ответов — во временной папке."""
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -59,6 +60,13 @@ def test_ask_streams_and_returns_evidence(client, monkeypatch):
     # повторный такой же вопрос — из кэша, без вызова модели
     events2 = read_stream(client.post("/api/ask", json={"q": "По чьему приказу строили мавзолей Ясави?", "lang": "ru"}))
     assert events2[-1]["answer"]["cached"] and len(calls) == 1
+    # и посреди разговора (есть история) — тоже сохранённый ответ: без платного вызова и без подмешивания прошлой темы
+    hist = [{"role": "user", "content": "Что такое айтыс?"}, {"role": "assistant", "content": "Айтыс — состязание акынов."}]
+    events3 = read_stream(client.post("/api/ask", json={"q": "По чьему приказу строили мавзолей Ясави?", "lang": "ru", "history": hist}))
+    assert events3[-1]["answer"]["cached"] and len(calls) == 1
+    # уточнение без сохранённого ответа идёт в модель вместе с историей
+    read_stream(client.post("/api/ask", json={"q": "А почему именно он?", "lang": "ru", "history": hist}))
+    assert len(calls) == 2 and calls[1]["history"] == hist
 
 
 def test_factcheck_mode_uses_claim_search_and_no_history(client, monkeypatch):
@@ -144,7 +152,8 @@ def test_answer_language_follows_question_not_interface(client, monkeypatch):
     monkeypatch.setattr(server.config, "has_api_key", lambda: True)
     q = "What was the significance of the Battle of Anyrakai?"
     ans = read_stream(client.post("/api/ask", json={"q": q, "lang": "ru"}))[-1]["answer"]
-    assert calls[-1]["lang"] == "en" and ans["lang"] == "en"
+    # ответ может прийти из кэша тестов (такой же вопрос уже задавали) — тогда модель не вызывается
+    assert ans["lang"] == "en" and all(c["lang"] == "en" for c in calls)
 
 
 def test_parallel_sentence_from_same_article():
@@ -292,15 +301,16 @@ def test_registry_hints():
     assert any(w in h.chunk.text for h in hits for w in ("Kerei", "Керей"))
 
 
-def test_term_tooltips_quote_sources(client):
+def test_term_tooltips_explain_meaning(client):
     terms = client.get("/api/terms").json()
     assert len(terms) >= 15
     for tm in terms:
         d = client.get(f"/api/term/{tm['id']}?lang=kk").json()
         assert set(d["names"]) == {"kk", "ru", "en"}
-        assert d["quotes"], tm["id"]  # у каждого термина есть хотя бы одна цитата (на kk или другом языке)
-        for q in d["quotes"]:
-            assert q["url"] and q["title"] and len(q["text"]) >= 50
+        for lg in ("kk", "ru", "en"):  # пояснение на каждом языке, на своём алфавите
+            text = client.get(f"/api/term/{tm['id']}?lang={lg}").json()["def"]
+            assert 15 <= len(text) <= 220, (tm["id"], lg)
+            assert bool(re.search(r"[A-Za-z]{3}", re.sub(r"\b[IVXLC]+\b", "", text))) == (lg == "en"), (tm["id"], lg, text)
     # названия мест и омонимы не считаются терминами
     tamga = next(t for t in server.terms() if t["id"] == "tamga")
     assert server.term_regex(tamga).search("урочище Тамгалы") is None

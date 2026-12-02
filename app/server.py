@@ -388,7 +388,10 @@ def ask(body: AskIn, request: Request):
         if not hits:
             yield final(Answer([], []))
             return
-        cached = cache().get(cache_q, lang, None) if not history else None
+        # сохранённый ответ есть только у самостоятельных демо-вопросов — отдаём его и посреди разговора:
+        # иначе второй вопрос коллекции на защите генерировался заново (платно, с риском сбоя и подмешивания
+        # прошлой темы). История нужна лишь уточнениям вроде «а почему?» — у них сохранённого ответа нет.
+        cached = cache().get(cache_q, lang, None)
         if cached:
             yield final(cached)
             return
@@ -465,36 +468,6 @@ def term_regex(term: dict, lang: str | None = None):
     return re.compile(rf"(?<!\w){excl}(?:{alt})[\w-]*", re.IGNORECASE)
 
 
-@lru_cache(maxsize=512)
-def term_quotes(tid: str, lang: str, n: int = 2) -> tuple:
-    """До n дословных предложений с термином из разных источников: сначала предложения-определения
-    («Кесене – …»), затем по надёжности (ЮНЕСКО, научные/музейные), затем — где термин ближе к началу."""
-    import re
-    term = next((t for t in terms() if t["id"] == tid), None)
-    rx = term and term_regex(term, lang)
-    if not rx:
-        return ()
-    best: dict[str, tuple] = {}
-    for c in retriever().chunks:
-        if c.lang != lang or (c.type == "legend" and tid != "legend"):
-            continue
-        for sent in re.split(r"(?<=[.!?…])\s+", c.text):
-            m = rx.search(sent)
-            if not m or not 50 <= len(sent) <= 280:
-                continue
-            # предложение-определение («Кесене – …», «Aitys is a …», «Жырау — это …») — первым
-            defin = m.start() < 3 and re.match(r"\s*(?:\([^)]*\)\s*)?(?:[–—-]|is |are |was |were |это |—)", sent[m.end():]) is not None
-            key = (not defin, sources()[c.source_id].tier, m.start() / len(sent), abs(len(sent) - 150))
-            if c.source_id not in best or key < best[c.source_id][0]:
-                best[c.source_id] = (key, sent.strip(), c)
-    out = []
-    for _, sent, c in sorted(best.values(), key=lambda x: x[0])[:n]:
-        src = sources()[c.source_id]
-        out.append({"text": sent, "source_id": src.id, "title": src.title_for(c.lang), "author": src.author,
-                    "tier": src.tier, "lang": c.lang, "url": src.url_for(c.lang)})
-    return tuple(out)
-
-
 @app.get("/api/terms")
 def api_terms():
     """Список терминов для подсветки: основы на всех языках (текст ответа и цитат бывает на разных языках)."""
@@ -508,10 +481,8 @@ def api_term(tid: str, lang: str = "ru"):
     term = next((t for t in terms() if t["id"] == tid), None)
     if term is None:
         raise HTTPException(404)
-    quotes = list(term_quotes(tid, lang))
-    if not quotes:  # на языке сайта цитаты нет — берём на другом (язык помечен в карточке)
-        quotes = next((list(q) for lg in config.LANGS if lg != lang and (q := term_quotes(tid, lg, 1))), [])
-    return {"id": tid, "names": term["name"], "quotes": quotes}
+    # что слово значит — коротко, на языке ответа (data/terms.yaml, def)
+    return {"id": tid, "names": term["name"], "def": term["def"][lang]}
 
 
 # ---------------- библиотека источников (прозрачность базы) ----------------

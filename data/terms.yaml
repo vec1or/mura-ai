@@ -1,66 +1,141 @@
 # Термины для подсказок в ответах и цитатах (наведение / нажатие на подчёркнутое слово).
 # name — как термин пишется на каждом языке; forms — основы для поиска в тексте (нижний регистр, совпадение по началу слова);
 # exclude — слова, которые начинаются так же, но термином не являются (названия мест и т.п.).
-# Пояснение не пишется вручную: подсказка показывает 1–2 дословные цитаты из источников, где термин встречается
-# (сначала ЮНЕСКО, затем научные и музейные источники) — тот же принцип «только по источникам».
-# Термины подобраны по частоте в корпусе (есть цитаты на всех трёх языках); проверка — tests/test_content.py.
+# def — короткое пояснение, что слово значит (на трёх языках); подсказка показывает только его.
+# Термины подобраны по частоте в корпусе; проверка — tests/test_server.py (test_term_tooltips_explain_meaning).
 terms:
   - id: kesene
     name: {kk: кесене, ru: мавзолей, en: mausoleum}
+    def:
+      kk: "Әулиеге, билеушіге немесе атақты адамға арналып, қабірінің үстіне салынған монументалды ғимарат."
+      ru: "Монументальное сооружение над могилой святого, правителя или знатного человека."
+      en: "A monumental building erected over the grave of a saint, ruler or notable person."
     forms: {kk: [кесене], ru: [мавзоле], en: [mausoleum]}
   - id: korym
     name: {kk: қорым, ru: могильник, en: burial ground}
+    def:
+      kk: "Бір жерде шоғырланған көптеген ежелгі жерлеулер (қабірлер, қорғандар) — ескі зират."
+      ru: "Место, где сосредоточено много древних погребений (могил, курганов), — древнее кладбище."
+      en: "A place with many ancient burials (graves, kurgans) grouped together; an ancient cemetery."
     forms: {kk: [қорым], ru: [могильник, некропол], en: [necropolis, burial ground]}
   - id: kurgan
     name: {kk: қорған (оба), ru: курган, en: kurgan}
+    def:
+      kk: "Ежелгі жерлеудің үстіне топырақ пен тастан үйілген төбе (оба)."
+      ru: "Насыпь из земли и камней над древним погребением."
+      en: "A mound of earth and stones raised over an ancient burial."
     forms: {kk: [қорған, обасы], ru: [курган], en: [kurgan, barrow]}
     exclude: [қорғаныс, қорғау, қорғал, қорғай, қорғаушы]   # «оборона, защищать» — не курган
   - id: tamga
     name: {kk: таңба (тамға), ru: тамга, en: tamga}
+    def:
+      kk: "Ру немесе әулеттің белгісі; малға, мүлікке, жартасқа және теңгеге басылған."
+      ru: "Родовой или династический знак; его ставили на скот, имущество, скалы и монеты."
+      en: "A clan or dynastic mark, placed on livestock, property, rocks and coins."
     forms: {kk: [тамға, таңба], ru: [тамг], en: [tamga]}
     exclude: [тамғалы, таңбалы, тамгалы, тамгалин, tamgaly, таңбалау]   # названия урочища и «таңбалау» (маркировка) — не термин
   - id: petroglyph
     name: {kk: петроглиф, ru: петроглиф, en: petroglyph}
+    def:
+      kk: "Жартасқа қашалған немесе ойылған ежелгі сурет."
+      ru: "Древнее изображение, выбитое или процарапанное на скале."
+      en: "An ancient image pecked or carved into rock."
     forms: {kk: [петроглиф], ru: [петроглиф], en: [petroglyph]}
   - id: kumbez
     name: {kk: күмбез, ru: купол, en: dome}
+    def:
+      kk: "Ғимараттың жартышар тәрізді дөңес төбесі."
+      ru: "Полусферическое (выпуклое) перекрытие здания."
+      en: "A rounded, hemispherical roof of a building."
     forms: {kk: [күмбез], ru: [купол], en: [dome]}
   - id: meshit
     name: {kk: мешіт, ru: мечеть, en: mosque}
+    def:
+      kk: "Мұсылмандардың намаз оқитын ғибадат үйі."
+      ru: "Здание для молитвы у мусульман."
+      en: "A building where Muslims pray."
     forms: {kk: [мешіт], ru: [мечет], en: [mosque]}
   - id: dzungar
     name: {kk: жоңғарлар, ru: джунгары, en: Dzungars}
+    def:
+      kk: "XVII–XVIII ғасырлардағы ойрат-моңғол тайпаларының одағы және олардың мемлекеті — Жоңғар хандығы; қазақтармен ұзақ соғысқан."
+      ru: "Союз ойрат-монгольских племён и их государство XVII–XVIII веков — Джунгарское ханство; долго воевали с казахами."
+      en: "A union of Oirat Mongol tribes and their 17th–18th-century state, the Dzungar Khanate; long at war with the Kazakhs."
     forms: {kk: [жоңғар], ru: [джунгар, жонгар], en: [dzungar, jungar, zhungar]}
   - id: kontaishi
     name: {kk: қоңтайшы, ru: контайши (хунтайджи), en: kontaishi}
+    def:
+      kk: "Жоңғар билеушісінің атағы."
+      ru: "Титул правителя Джунгарского ханства."
+      en: "The title of the ruler of the Dzungar Khanate."
     forms: {kk: [қоңтайшы], ru: [контайш, хунтайдж], en: [kontaishi, khuntaiji]}
   - id: zhuz
     name: {kk: жүз, ru: жуз, en: zhuz}
+    def:
+      kk: "Қазақтардың үш ірі тайпалық-аумақтық бірлестігінің бірі: Ұлы, Орта және Кіші жүз."
+      ru: "Одно из трёх крупных племенных и территориальных объединений казахов: Старший, Средний и Младший жуз."
+      en: "One of the three large tribal and territorial divisions of the Kazakhs: the Elder, Middle and Junior zhuz."
     forms: {kk: [кіші жүз, орта жүз, ұлы жүз, үш жүз], ru: [жуз], en: [zhuz]}   # одно «жүз» — ещё и «сто»
   - id: zhyrau
     name: {kk: жырау, ru: жырау, en: zhyrau}
+    def:
+      kk: "Халықтың ақын-жыршысы әрі ақылгөйі; хандардың кеңесшісі болған, өлеңдерін жатқа шығарған."
+      ru: "Народный поэт-сказитель и мудрец; был советником ханов, слагал стихи наизусть."
+      en: "A poet, storyteller and sage who composed verse orally and often advised khans."
     forms: {kk: [жырау], ru: [жырау], en: [zhyrau]}
   - id: batyr
     name: {kk: батыр, ru: батыр, en: batyr}
+    def:
+      kk: "Батыр — ерлігімен танылған жауынгер, әскер басшысы."
+      ru: "Батыр — воин, прославившийся храбростью, военный предводитель."
+      en: "A warrior renowned for bravery; a military leader."
     forms: {kk: [батыр], ru: [батыр], en: [batyr]}
   - id: aktaban
     name: {kk: Ақтабан шұбырынды, ru: Актабан шубырынды, en: Aktaban Shubyryndy}
+    def:
+      kk: "1723 жылғы жоңғар шапқыншылығынан кейінгі қазақтардың жаппай босуы мен апаты; «табаны ағарғанша қашу» дегенді білдіреді."
+      ru: "Массовое бегство и бедствие казахов после джунгарского нашествия 1723 года; буквально «бегство до побеления пяток»."
+      en: "The mass flight and disaster of the Kazakhs after the Dzungar invasion of 1723; literally \"fleeing till the soles turned white\"."
     forms: {kk: [ақтабан шұбырынды], ru: [актабан шубырынды], en: [aktaban shubyryndy]}
   - id: kurultai
     name: {kk: құрылтай, ru: курултай, en: kurultai}
+    def:
+      kk: "Хандар, билер мен батырлар маңызды мәселелерді шешу үшін жиналатын үлкен жиын."
+      ru: "Большой съезд ханов, биев и батыров для решения важных дел."
+      en: "A great assembly of khans, judges and warriors to decide important matters."
     forms: {kk: [құрылтай], ru: [курултай], en: [kurultai, qurultai]}
   - id: ulus
     name: {kk: ұлыс, ru: улус, en: ulus}
+    def:
+      kk: "Түркі-моңғол дәстүріндегі билеушіге бағынған ел мен оның жері; иелік."
+      ru: "В тюрко-монгольской традиции — народ и земли, подвластные правителю; удел."
+      en: "In Turco-Mongol tradition, the people and lands under a ruler; an appanage."
     forms: {kk: [ұлыс], ru: [улус], en: [ulus]}
   - id: aitys
     name: {kk: айтыс, ru: айтыс, en: aitys}
+    def:
+      kk: "Екі ақынның домбыра сүйемелдеуімен суырыпсалма өлеңмен жарысуы."
+      ru: "Состязание двух поэтов-импровизаторов в стихах под домбру."
+      en: "A contest of two improvising poets singing verse to the dombra."
     forms: {kk: [айтыс], ru: [айтыс], en: [aitys, aytys]}
   - id: saka
     name: {kk: сақтар, ru: саки, en: Saka}
+    def:
+      kk: "Б.з.д. I мыңжылдықта Қазақстан даласын мекендеген көшпелі иран тілдес тайпалар."
+      ru: "Кочевые ираноязычные племена, жившие в степях Казахстана в I тысячелетии до н. э."
+      en: "Nomadic Iranian-speaking tribes of the Kazakh steppe in the 1st millennium BC."
     forms: {kk: [сақтар, сақтард, сақтың], ru: [саки, саков, сакск], en: [sakas, saka tribe, saka period, saka culture, saka burial, saka kurgan, saka era]}   # одно «saka» — ещё и бита в асыках
   - id: zheti_zhargy
     name: {kk: Жеті жарғы, ru: Жеты жаргы, en: Zheti Zhargy}
+    def:
+      kk: "Тәуке хан тұсында құрастырылған қазақтың әдет-ғұрып заңдарының жинағы."
+      ru: "Свод казахского обычного права, составленный при Тауке-хане."
+      en: "The code of Kazakh customary law compiled under Tauke Khan."
     forms: {kk: [жеті жарғы], ru: [жеты жаргы, жеті жарғы], en: [zheti zhargy, jeti zhargy, zhety zhargy]}
   - id: legend
     name: {kk: аңыз, ru: предание (легенда), en: legend}
+    def:
+      kk: "Ауыздан-ауызға тараған әңгіме; онда тарихи шындық пен қиял араласады, сондықтан дерек ретінде емес, халық жады ретінде беріледі."
+      ru: "Устный рассказ, передававшийся из поколения в поколение; в нём история смешана с вымыслом, поэтому это память народа, а не доказанный факт."
+      en: "An oral story passed down the generations; it mixes history with imagination, so it is folk memory, not a proven fact."
     forms: {kk: [аңыз], ru: [предани, легенд], en: [legend]}

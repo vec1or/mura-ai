@@ -18,7 +18,43 @@
     if (st.game) loadGame(true);
     if (st.quest) loadQuest(true);
   }
-  $$(".langs button").forEach((b) => b.onclick = () => { st.lang = b.dataset.lang; localStorage.setItem("mura_lang", st.lang); applyLang(); });
+  $$(".langs button").forEach((b) => b.onclick = () => { st.lang = b.dataset.lang; localStorage.setItem("mura_lang", st.lang); applyLang(); relangTurns(); });
+
+  // ---------------- ответы при смене языка ----------------
+  // Тот же вопрос на другом языке: вопросы коллекций выровнены по позициям, пресеты проверки — по ключу.
+  const normQ = (s) => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  function sameQuestion(q, mode, lang) {
+    const n = normQ(q);
+    if (mode === "factcheck") {
+      for (const k of ["example_check", "example_exam", "example_post"]) {
+        const v = I18N[k] || {};
+        if (Object.values(v).some((x) => normQ(x) === n)) return v[lang] || null;
+      }
+      return null;
+    }
+    for (const c of (st.meta && st.meta.collections) || []) {
+      for (const qs of Object.values(c.questions)) {
+        const i = qs.findIndex((x) => normQ(x) === n);
+        if (i >= 0) return (c.questions[lang] || [])[i] || null;
+      }
+    }
+    return null;
+  }
+  // Ответы не на языке сайта: готовый вопрос (демо) — сразу заменяем ответом на новом языке (из кэша);
+  // свой вопрос — полоска «Этот ответ на английском · Ответить на русском» (новый запрос — только по нажатию).
+  async function relangTurns() {
+    for (const turn of $$("#thread .turn")) {
+      const old = $(".relang", turn); if (old) old.outerHTML = "";
+      const { q, mode, lang } = turn.dataset;
+      if (!q || !lang || lang === st.lang) continue;
+      const same = sameQuestion(q, mode, st.lang);
+      if (same && !st.busy) { await ask(same, { replace: turn, mode }); continue; }
+      const bar = document.createElement("div"); bar.className = "relang";
+      bar.innerHTML = `<span>${esc(t("relang_from_" + lang))}</span> <button class="btn ghost" type="button">${esc(t("relang_btn"))}</button>`;
+      $("button", bar).onclick = () => ask(q, { replace: turn, mode });
+      $(".qbubble", turn).after(bar);
+    }
+  }
 
   function route() {
     const v = (location.hash || "#ask").slice(1);
@@ -167,21 +203,23 @@
   $("#send").onclick = () => ask(qEl.value);
 
   // ---------------- вопрос → потоковый ответ ----------------
-  async function ask(q) {
+  async function ask(q, opts = {}) {
     q = (q || "").trim(); if (!q || st.busy) return;
     if (!st.ready) { st.queued = q; $("#warming").classList.remove("hidden"); return; }
     st.busy = true; $("#send").disabled = true; qEl.value = ""; grow();
     $("#landing").classList.add("hidden"); $("#landing2").classList.add("hidden");
     $("#composer").classList.add("docked");
+    const mode = opts.mode || st.mode;
     const turn = document.createElement("div"); turn.className = "turn";
-    const modeTag = st.mode === "factcheck" ? `<small>${esc(t("mode_check").replace(/^\S+\s/, ""))}</small>` : "";
+    const modeTag = mode === "factcheck" ? `<small>${esc(t("mode_check").replace(/^\S+\s/, ""))}</small>` : "";
     turn.innerHTML = `<div class="qbubble">${modeTag}${esc(q)}</div>
       <div class="grid2"><div class="left"><div class="thinking"><span class="dots"><span></span><span></span><span></span></span><span class="status">${esc(t("searching"))}</span></div><div class="answer"></div></div><div class="right"></div></div>`;
-    $("#thread").appendChild(turn);
-    turn.scrollIntoView({ behavior: "smooth", block: "start" });
-    const mode = st.mode;
+    turn.dataset.q = q; turn.dataset.mode = mode;
+    // ответ на другом языке встаёт на место старого, страница не прыгает
+    if (opts.replace && opts.replace.isConnected) opts.replace.replaceWith(turn);
+    else { $("#thread").appendChild(turn); turn.scrollIntoView({ behavior: "smooth", block: "start" }); }
     let text = "";
-    const follow = followText(turn);
+    const follow = opts.replace ? { step() {}, stop() {} } : followText(turn);
     try {
       const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q, lang: st.lang, mode, history: mode === "answer" ? st.history.slice(-4) : [] }) });
@@ -194,10 +232,10 @@
           const ev = JSON.parse(line);
           if (ev.type === "sources") $(".status", turn).textContent = t("writing", { n: ev.count });
           else if (ev.type === "delta") { $(".thinking", turn)?.remove(); text += ev.text; const a = $(".answer", turn); a.classList.add("typing"); a.innerHTML = decorate(esc(text)); follow.step(a); }
-          else if (ev.type === "final") renderAnswer(turn, ev.answer, mode);
+          else if (ev.type === "final") { turn.dataset.lang = ev.answer.lang || st.lang; renderAnswer(turn, ev.answer, mode); }
         }
       }
-      if (mode === "answer" && turn.isConnected) st.history.push({ role: "user", content: q }, { role: "assistant", content: text });
+      if (mode === "answer" && turn.isConnected && !opts.replace) st.history.push({ role: "user", content: q }, { role: "assistant", content: text });
     } catch (e) {
       $(".left", turn).innerHTML = `<div class="note">${esc(t("err"))}</div>`;
     }
@@ -325,7 +363,9 @@
   // а не интерфейса: спросили по-русски на казахском сайте — и ответ, и подписи к нему по-русски
   function renderAnswer(turn, a, mode) {
     const ui = st.lang;
-    if (a.lang && a.lang !== ui) { st.lang = a.lang; turn.setAttribute("lang", a.lang); }
+    // язык ответа помечаем всегда: после смены языка сайта подсказки терминов в нём остаются на языке ответа
+    if (a.lang) turn.setAttribute("lang", a.lang);
+    if (a.lang && a.lang !== ui) st.lang = a.lang;
     try { renderAnswerIn(turn, a, mode); } finally { st.lang = ui; }
   }
   function renderAnswerIn(turn, a, mode) {
@@ -851,12 +891,8 @@
     const key = el.dataset.term + "|" + lg;
     if (!termCache.has(key)) termCache.set(key, fetch(`/api/term/${encodeURIComponent(el.dataset.term)}?lang=${lg}`).then((r) => r.json()).catch(() => null));
     const d = await termCache.get(key); if (tipFor !== el || !d) return;
-    tip.innerHTML = inLang(lg, () => `<div class="tt-names">${["kk", "ru", "en"].map((l) => `<span><small>${l.toUpperCase()}</small> ${esc(d.names[l])}</span>`).join("")}</div>
-      <div class="tt-h">${esc(t("term_sources"))}</div>
-      ${d.quotes.length ? d.quotes.map((q) => `<div class="tt-q"><blockquote>${esc(q.text)}</blockquote>
-        <div class="tt-src"><span class="tag t${q.tier}">${esc(t("t" + q.tier))}</span> <span class="tag tlang">${esc(q.lang.toUpperCase())}</span>
-        ${esc(q.title)} · <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div></div>`).join("")
-        : `<p class="hint">${esc(t("term_none"))}</p>`}`);
+    tip.innerHTML = `<div class="tt-names">${["kk", "ru", "en"].map((l) => `<span><small>${l.toUpperCase()}</small> ${esc(d.names[l])}</span>`).join("")}</div>
+      <p class="tt-def">${esc(d.def)}</p>`;
     tip.classList.remove("hidden");
     const r = el.getBoundingClientRect(), w = Math.min(400, innerWidth - 24);
     tip.style.width = w + "px";

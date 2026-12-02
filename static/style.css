@@ -314,9 +314,7 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 50p
 .term-tip { position: absolute; z-index: 80; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 32px rgba(22,48,47,.18); font-size: .88rem; color: var(--ink); max-height: 60vh; overflow: auto; }
 .tt-names { display: flex; gap: 12px; flex-wrap: wrap; font-weight: 700; margin-bottom: 8px; }
 .tt-names small { color: var(--muted); font-weight: 600; font-size: .68rem; }
-.tt-h { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 4px 0 6px; }
-.tt-q blockquote { margin: 0 0 4px; padding: 6px 10px; border-left: 3px solid var(--gold); background: #FBF6EC; font-family: var(--serif); line-height: 1.45; }
-.tt-src { font-size: .76rem; color: var(--ink2); margin-bottom: 10px; }
+.tt-def { margin: 6px 0 2px; font-family: var(--serif); font-size: .98rem; line-height: 1.5; color: var(--ink); }
 
 
 /* =====================================================================
@@ -501,7 +499,7 @@ header { z-index: 1100; }
 
 /* мелкий золотой текст на пергаменте — тёмное золото (контраст ≥ 4.5:1, WCAG AA); светлое золото — только линии и знаки */
 :root { --gold-text: #85600F; }
-.evh, .dyk b, .tt-h, .dz-note b { color: var(--gold-text); }
+.evh, .dyk b, .dz-note b { color: var(--gold-text); }
 .dyk button { color: var(--gold-text); }
 :root { --muted: #5F6C69; }  /* подсказки и подписи: контраст ≥ 4.5:1 на пергаменте */
 
@@ -854,3 +852,5 @@ html[lang="en"] #map::before { content: "N"; }
 .ev .full-tr { font-style: italic; }
 .ev .acts .gtr { color: var(--teal); }
 .dv blockquote.mt { font-style: italic; }
+.relang { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -6px 0 14px; padding: 8px 14px; border: 1px dashed var(--gold); border-radius: 10px; background: var(--gold-bg); font-size: .9rem; color: var(--ink2); }
+.relang .btn { padding: 5px 14px; font-size: .85rem; }
