@@ -174,6 +174,12 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    # браузеры запрашивают /favicon.ico напрямую — отдаём знак Mura AI вместо 404
+    return FileResponse(STATIC / "mark.svg", media_type="image/svg+xml")
+
+
 @app.get("/api/health")
 def health():
     ready = bool(_ret)
