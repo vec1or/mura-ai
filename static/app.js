@@ -334,9 +334,12 @@
       x.fillStyle = "#C9973B"; x.fillRect(P, boxTop, 8, 330);
       x.fillStyle = "#8A6A1F"; x.font = "bold 24px sans-serif"; x.fillText(`${t("t" + ev.tier).toUpperCase()} · ${t("evidence").toUpperCase()}`, P + 32, boxTop + 46);
       x.fillStyle = "#16302F"; x.font = "italic 30px Georgia, serif"; let yy = boxTop + 96;
-      wrapLines(x, "«" + (ev.quotes[0] || ev.text).trim() + "»", W - 2 * P - 64, 4).forEach((l) => { x.fillText(l, P + 32, yy); yy += 42; });
+      // цитата на языке ответа: перевод издателя или Mura AI, если источник на другом языке; оригинал — по ссылке
+      const lang = a.lang || st.lang, tr = ev.lang !== lang && ev.parallel && ev.parallel.lang === lang ? ev.parallel.text : null;
+      wrapLines(x, "«" + (tr || ev.quotes[0] || ev.text).trim() + "»", W - 2 * P - 64, 4).forEach((l) => { x.fillText(l, P + 32, yy); yy += 42; });
       x.fillStyle = "#4B6261"; x.font = "24px sans-serif";
-      wrapLines(x, `${ev.author} — ${ev.title}`, W - 2 * P - 64, 2).forEach((l) => { x.fillText(l, P + 32, yy + 12); yy += 32; });
+      const note = tr ? ` · ${t(ev.parallel.mt ? "card_tr_mt" : "card_tr_pub", { l: ev.lang.toUpperCase() })}` : "";
+      wrapLines(x, `${ev.author} — ${ev.title}${note}`, W - 2 * P - 64, 2).forEach((l) => { x.fillText(l, P + 32, yy + 12); yy += 32; });
       y = boxTop + 360;
     }
     x.fillStyle = "#8A9897"; x.font = "22px sans-serif";

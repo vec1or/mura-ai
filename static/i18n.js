@@ -35,6 +35,8 @@ window.I18N = {
   relang_from_en: { kk: "Бұл жауап ағылшын тілінде.", ru: "Этот ответ на английском.", en: "This answer is in English." },
   relang_from_ru: { kk: "Бұл жауап орыс тілінде.", ru: "Этот ответ на русском.", en: "This answer is in Russian." },
   relang_from_kk: { kk: "Бұл жауап қазақ тілінде.", ru: "Этот ответ на казахском.", en: "This answer is in Kazakh." },
+  card_tr_mt: { kk: "Mura AI аудармасы, түпнұсқасы: {l}", ru: "перевод Mura AI, оригинал: {l}", en: "Mura AI translation, original: {l}" },
+  card_tr_pub: { kk: "баспа аудармасы, түпнұсқасы: {l}", ru: "перевод издателя, оригинал: {l}", en: "publisher's translation, original: {l}" },
   relang_btn: { kk: "Қазақша жауап беру", ru: "Ответить на русском", en: "Answer in English" },
   show_orig: { kk: "Түпнұсқаны көрсету", ru: "Показать оригинал", en: "Show original" },
   show_tr: { kk: "Аударманы көрсету", ru: "Показать перевод", en: "Show translation" },
