@@ -9,11 +9,12 @@
   function applyLang() {
     document.documentElement.lang = st.lang;
     document.title = t("page_title");
+    $("#send").setAttribute("aria-label", t("send_lbl")); $("#send").title = t("send_lbl");
     $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     $$(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === st.lang));
     setMode(st.mode);
     renderStats(); renderColls(); loadDyk(); renderAbout(); renderEras(); loadDisputes(); renderLibrary();
-    if (map) { eraKey = undefined; loadPlaces(); loadRoutes(); if (window.MuraGeo) MuraGeo.lang(st.lang); }
+    if (map) { eraKey = undefined; loadPlaces().then(() => { const p = chosen && st.places.find((x) => x.id === chosen); if (p) showPlace(p); }); loadRoutes(); if (window.MuraGeo) MuraGeo.lang(st.lang); }
     if (st.game) loadGame(true);
     if (st.quest) loadQuest(true);
   }
@@ -67,8 +68,10 @@
     const box = $("#library"); if (!box) return;
     libData = await (await fetch(`/api/sources?lang=${st.lang}`)).json();
     const draw = () => {
-      const q = ($("#libQ")?.value || "").toLowerCase(), tier = $("#libTier")?.value || "";
-      const rows = libData.filter((s) => (!tier || String(s.tier) === tier) && (!q || (s.title + " " + s.author).toLowerCase().includes(q)));
+      // поиск без учёта регистра и лишних пробелов, по названиям на всех языках и автору; все слова запроса должны найтись
+      const words = ($("#libQ")?.value || "").toLowerCase().replace(/ё/g, "е").split(/\s+/).filter(Boolean), tier = $("#libTier")?.value || "";
+      const hay = (s) => `${s.title} ${s.names || ""} ${s.author}`.toLowerCase().replace(/ё/g, "е");
+      const rows = libData.filter((s) => (!tier || String(s.tier) === tier) && words.every((w) => hay(s).includes(w)));
       $("#libList").innerHTML = rows.map((s) => `<div class="lib-row"><span class="tag t${s.tier}">${esc(t("t" + s.tier))}</span>
         <div class="lib-main"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><small>${esc(s.author)} · ${esc(s.license)}</small></div>
         <span class="lib-meta">${s.langs.map((l) => l.toUpperCase()).join(" · ")} · ${s.fragments}</span>
@@ -117,7 +120,7 @@
       box.innerHTML = items.map((d) => disputeBlock(d, false)).join("") +
         `<button class="btn ghost dz-more" id="dzMore">⟳ ${esc(t("dz_more"))}</button>`;
       $$(".dz-ask", box).forEach((b) => b.onclick = () => askAbout(b.dataset.q));
-      $("#dzMore").onclick = (e) => { e.target.disabled = true; e.target.textContent = "⟳ …"; box.style.opacity = ".55"; loadDisputes(true); };
+      $("#dzMore").onclick = (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = "⟳ …"; box.style.opacity = ".55"; loadDisputes(true); };
     } catch { box.innerHTML = ""; }
   }
 
@@ -125,9 +128,10 @@
     try {
       const d = await (await fetch(`/api/didyouknow?lang=${st.lang}`)).json();
       $("#dyk").innerHTML = `<div class="ic">💡</div><div><b>${t("dyk")}</b><div class="txt">${esc(d.text)}</div>
-        <div class="src">${esc(d.explain)}</div></div><button title="↻" aria-label="next">↻</button>`;
+        <div class="src">${esc(d.explain)}</div></div><button title="${esc(t("dyk_next"))}" aria-label="${esc(t("dyk_next"))}">↻</button>`;
       $("#dyk button").onclick = loadDyk;
-    } catch { $("#dyk").classList.add("hidden"); }
+    } catch { $("#dyk").classList.add("hidden"); return; }
+    $("#dyk").classList.remove("hidden");
   }
 
   // ---------------- поле ввода ----------------
@@ -179,7 +183,7 @@
           else if (ev.type === "final") renderAnswer(turn, ev.answer, mode);
         }
       }
-      if (mode === "answer") st.history.push({ role: "user", content: q }, { role: "assistant", content: text });
+      if (mode === "answer" && turn.isConnected) st.history.push({ role: "user", content: q }, { role: "assistant", content: text });
     } catch (e) {
       $(".left", turn).innerHTML = `<div class="note">${esc(t("err"))}</div>`;
     }
@@ -293,9 +297,10 @@
       link.download = "mura-ai-" + Date.now() + ".png"; link.href = inLang(a.lang, () => cardImage(q, a, mode)).toDataURL("image/png"); link.click();
     };
     $("[data-act=copy]", row).onclick = async (e) => {
-      try { await navigator.clipboard.writeText(inLang(a.lang, () => answerText(q, a))); e.target.textContent = "✓ " + inLang(a.lang, () => t("share_copied")); }
-      catch { e.target.textContent = "✗"; }
-      setTimeout(() => { e.target.textContent = "📋 " + inLang(a.lang, () => t("share_copy")); }, 1800);
+      const btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(inLang(a.lang, () => answerText(q, a))); btn.textContent = "✓ " + inLang(a.lang, () => t("share_copied")); }
+      catch { btn.textContent = "✗"; }
+      setTimeout(() => { btn.textContent = "📋 " + inLang(a.lang, () => t("share_copy")); }, 1800);
     };
     el.appendChild(row);
   }
@@ -325,7 +330,7 @@
     }
     ans.innerHTML = a.segments.map((s) => {
       const cites = s.cites.map((n) => `<button class="cite" data-n="${n}">${n}</button>`).join("");
-      const tip = s.unmatched.length ? ` title="${esc(t("verify_bad", { n: 1 }))}: ${esc(s.unmatched.join(", "))}"` : "";
+      const tip = s.unmatched.length ? ` title="${esc(t("verify_seg"))}: ${esc(s.unmatched.join(", "))}"` : "";
       return `<span class="seg${s.ok ? "" : " bad"}" data-c=",${s.cites.join(",")},"${tip}>${decorate(esc(s.text))}</span>${cites}`;
     }).join("");
     if (a.disputes && a.disputes.length) left.insertAdjacentHTML("beforeend", a.disputes.map((d) => disputeBlock(d, true)).join(""));
@@ -416,7 +421,7 @@
     </div>`;
   }
   const videoBlock = (v) => v && /^[A-Za-z0-9_-]{11}$/.test(v.youtube) ? `<div class="evh">▶ ${esc(t("video"))}</div>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0" title="${esc(t("video"))}" loading="lazy" allowfullscreen></iframe></div>
     <div class="hint" style="margin:4px 0 14px">${esc(v.credit || "UNESCO")} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : "";
   const bindCards = (root) => {
     $$(".ev .tg", root).forEach((b) => b.onclick = () => b.closest(".ev").classList.toggle("open"));
@@ -466,9 +471,13 @@
     for (const q of p.slice().reverse()) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
     return lo.slice(0, -1).concat(up.slice(0, -1)).map(([x, y]) => [y, x]);
   }
-  const fmtRange = (r) => `${fmtYear(r[0])} — ${fmtYear(r[1])}`;
+  // в каталоге встречается обратный порядок; «0» в конце означает «конец не указан» → «с 4000 до н.э.»
+  const fmtRange = (r) => {
+    if (r[1] === 0 && r[0] < 0) return t("since_year", { y: fmtYear(r[0]) });
+    const [a, b] = [...r].sort((x, y) => x - y); return `${fmtYear(a)} — ${fmtYear(b)}`;
+  };
   async function drawEra(year) {
-    if (!eraData) eraData = await (await fetch("/static/eras.json?v=2")).json();
+    if (!eraData) { try { eraData = await (await fetch("/static/eras.json?v=2")).json(); } catch { return; } }
     let key = null;
     if (year !== null) {
       const keys = Object.keys(eraData.eras).map(Number);
@@ -509,7 +518,8 @@
     borderYear = y;
     if (borderLayer) { map.removeLayer(borderLayer); borderLayer = null; }
     if (y === null) return;
-    const data = borderCache[y] || (borderCache[y] = await (await fetch(`/static/borders/${y}.geojson?v=3`)).json());
+    let data = borderCache[y];
+    if (!data) { try { data = borderCache[y] = await (await fetch(`/static/borders/${y}.geojson?v=3`)).json(); } catch { return; } }
     if (borderYear !== y) return;
     borderLayer = L.geoJSON(data, {
       filter: (f) => f.properties.name,
@@ -660,27 +670,32 @@
     layer.clearLayers();
     shown.forEach((p) => {
       const m = L.circleMarker([p.lat, p.lon], { radius: p.tier === 1 ? 9 : 6, color: "#fff", weight: 1.5, fillColor: p.tier === 1 ? "#C9973B" : "#1F7A73", fillOpacity: .9 });
-      m.bindTooltip(`<b>${esc(p.title)}</b>${p.period_text ? `<br><small>${esc(p.period_text)}</small>` : ""}<br><small>${esc(t("tip_click"))}</small>`);
+      const per = p.period ? (p.period[0] === p.period[1] ? fmtYear(p.period[0]) : fmtRange(p.period)) : "";
+      m.bindTooltip(`<b>${esc(p.title)}</b>${per ? `<br><small>${esc(per)}</small>` : ""}<br><small>${esc(t("tip_click"))}</small>`);
       m.on("click", () => showPlace(p)); m.addTo(layer);
     });
     updateEraLabel(); renderLegend();
   }
   function showPlace(p) {
     chosen = p.id;
-    $("#placePanel").innerHTML = `<div class="place">${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<div class="body">
+    $("#placePanel").innerHTML = `<div class="place">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : ""}<div class="body">
       <h3>${esc(p.title)}</h3><div class="meta"><b>${esc(t("region"))}:</b> ${esc(p.region || "—")}<br><b>${esc(t("period"))}:</b> ${esc(p.period ? (p.period[0] === p.period[1] ? fmtYear(p.period[0]) : fmtRange(p.period)) : (p.period_text || "—"))}<br><b>${esc(t("type"))}:</b> ${esc(p.type || "—")}</div>
       ${p.image ? `<div class="hint">${esc(t("photo"))}</div>` : ""}
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="tell">${esc(t("tell_me"))}</button><a class="btn ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>
       <div id="placeAns" style="margin-top:14px"></div></div></div>`;
     $("#tell").onclick = async () => {
       const box = $("#placeAns"); box.innerHTML = `<div class="thinking"><span class="dots"><span></span><span></span><span></span></span>${esc(t("searching"))}</div>`;
-      const id = p.id; const a = await (await fetch(`/api/place/${encodeURIComponent(id)}?lang=${st.lang}`)).json();
-      if (chosen !== id) return;
+      const id = p.id; let a;
+      try {
+        const r = await fetch(`/api/place/${encodeURIComponent(id)}?lang=${st.lang}`);
+        a = await r.json();
+      } catch { a = { segments: [], related: [], error: navigator.onLine === false ? "connection" : "unexpected" }; }  // без вечного «ищу…»
+      if (chosen !== id || !box.isConnected) return;
       // панель одной высоты с картой: фото сжимается, панель прокручивается к началу объяснения
-      const pl = $("#placePanel .place"); pl.classList.add("has-ans");
-      setTimeout(() => pl.scrollTo({ top: Math.max(0, box.offsetTop - 12), behavior: "smooth" }), 60);
+      const pl = $("#placePanel .place"); if (pl) pl.classList.add("has-ans");
+      if (pl) setTimeout(() => pl.scrollTo({ top: Math.max(0, box.offsetTop - 12), behavior: "smooth" }), 60);
       box.innerHTML = `<div class="answer" style="font-size:.98rem"></div><div class="right" style="margin-top:12px"></div>`;
-      const fake = document.createElement("div"); fake.innerHTML = `<div class="left"></div>`;
+      a.segments = a.segments || []; a.related = a.related || []; a.evidence = a.evidence || [];
       if (a.segments.length) {
         $(".answer", box).innerHTML = a.segments.map((s) => `<span>${esc(s.text)}</span>${s.cites.map((n) => `<span class="cite">${n}</span>`).join("")}`).join("");
         $(".right", box).innerHTML = a.evidence.slice(0, 2).map((c) => card(c)).join(""); bindCards(box);
@@ -707,7 +722,8 @@
   async function loadGame(keep) {
     const keepIds = keep && st.game ? st.game.items.map((x) => x.id) : null;
     const items = await fetchRound("game", "/api/game", keepIds);
-    st.game = { items, i: 0, score: 0, streak: 0, answered: null, t0: Date.now() };
+    const old = keep && st.game ? st.game : null;
+    st.game = old ? { ...old, items } : { items, i: 0, score: 0, streak: 0, answered: null, t0: Date.now() };
     drawGame();
   }
   function drawGame() {
@@ -757,9 +773,12 @@
       e.preventDefault();
       const name = $("input", box).value.trim(); if (!name) return;
       localStorage.setItem("mura_name", name);
-      const r = await fetch("/api/score", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ game, name, score, total, seconds }) });
-      if (!r.ok) return;
+      let r;
+      try {
+        r = await fetch("/api/score", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ game, name, score, total, seconds }) });
+      } catch { r = null; }
+      if (!r || !r.ok) { const f = $(".lb-form", box); if (f && !$(".lb-err", f)) f.insertAdjacentHTML("beforeend", `<small class="lb-err">${esc(t("err_net_short"))}</small>`); return; }
       const d = await r.json();
       $(".lb-form", box).outerHTML = `<p class="lb-done">${esc(t("lb_place", { r: d.rank }))}</p>`;
       show(d.top, d.rank);
@@ -862,7 +881,8 @@
   async function loadQuest(keep) {
     const keepIds = keep && st.quest ? st.quest.tasks.map((x) => x.id) : null;
     const q = await fetchRound("quest", "/api/quest", keepIds);
-    st.quest = { ...q, i: 0, score: 0, picked: null, t0: Date.now() };
+    const old = keep && st.quest ? st.quest : null;
+    st.quest = old ? { ...q, i: old.i, score: old.score, picked: old.picked, t0: old.t0 } : { ...q, i: 0, score: 0, picked: null, t0: Date.now() };
     drawQuest();
   }
   function drawQuest() {

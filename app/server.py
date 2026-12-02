@@ -212,7 +212,8 @@ def prepare(q: str, ui: str, mode: str) -> tuple[str, list, str]:
     # вопрос о спорной теме: добавляем фрагменты-доказательства всех версий спора (проверенные цитаты) —
     # модель видит, что источники расходятся, а не судит по одной версии («1465 — противоречит, ведь 1458»)
     have = {h.chunk.id for h in hits}
-    extra = [v["evidence"] for d in disputes() if d["id"] in matching_disputes(q) for v in d["versions"]]
+    spots = set(matching_disputes(q))
+    extra = [v["evidence"] for d in disputes() if d["id"] in spots for v in d["versions"]]
     # реестр тезисов: если поиск не нашёл ни одной подтверждающей цитаты тезиса по теме вопроса,
     # добавляем проверенные цитаты «поддерживает / оспаривает» (только режим ответа: у проверки текста свой поиск)
     if mode == "answer":
@@ -411,7 +412,9 @@ def api_sources(lang: str = "ru"):
         langs.setdefault(sid, {})[lg] = n
     out = []
     for s in sources().values():
-        out.append({"id": s.id, "title": s.title_for(lang), "author": s.author, "tier": s.tier, "license": s.license,
+        # поиск по библиотеке — по названиям на всех языках («Taraz» находит «Тараз» на русском сайте)
+        names = " ".join(dict.fromkeys(s.title_for(lg) for lg in config.LANGS))
+        out.append({"id": s.id, "title": s.title_for(lang), "names": names, "author": s.author, "tier": s.tier, "license": s.license,
                     "url": s.url_for(lang), "langs": sorted(langs.get(s.id, {})), "fragments": sum(langs.get(s.id, {}).values()),
                     "has_place": (s.meta or {}).get("lat") not in (None, "")})
     out.sort(key=lambda x: (x["tier"], x["title"]))
@@ -531,6 +534,7 @@ def api_places(lang: str = "ru"):
 @app.get("/api/place/{source_id}")
 def api_place(source_id: str, request: Request, lang: str = "ru"):
     """Рассказ о памятнике — ответ только по его собственному источнику."""
+    lang = lang if lang in config.LANGS else "ru"
     if source_id not in sources():
         raise HTTPException(404)
     s = sources()[source_id]

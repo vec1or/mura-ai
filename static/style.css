@@ -696,13 +696,6 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12p
 /* рамка атласа: пергаментная окантовка, золотая нить, тень */
 #map { border: 0; box-shadow: 0 0 0 1px rgba(185, 134, 40, .55), 0 0 0 6px var(--paper), 0 0 0 7px rgba(185, 134, 40, .35), 0 16px 34px rgba(14, 34, 33, .14); }
 .explore-grid { position: relative; gap: 26px; padding: 7px; }
-/* роза ветров в левом нижнем углу карты (буква севера — по языку) */
-.explore-grid::before { content: ""; position: absolute; left: 22px; top: calc(7px + 520px - 112px); width: 96px; height: 96px; z-index: 450;
-  background: url("/static/compass.svg") center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(14, 34, 33, .25)); }
-.explore-grid::after { content: "С"; position: absolute; left: 22px; width: 96px; top: calc(7px + 520px - 112px - 6px); text-align: center; z-index: 451;
-  font-family: var(--serif); font-weight: 700; font-size: .78rem; color: var(--gold-text); pointer-events: none; }
-html[lang="en"] .explore-grid::after { content: "N"; }
-@media (max-width: 900px) { .explore-grid::before, .explore-grid::after { display: none; } }
 
 /* кнопки масштаба — тёмные с золотом */
 .leaflet-control-zoom { border: 0 !important; box-shadow: 0 4px 12px rgba(14, 34, 33, .25) !important; border-radius: 8px !important; overflow: hidden; }
@@ -807,11 +800,7 @@ nav a:hover { text-shadow: 0 0 12px rgba(226, 184, 92, .55); }
 
 /* ===== «Исследовать»: карта едет рядом с длинным объяснением памятника, справа не остаётся пустоты слева ===== */
 .explore-grid { align-items: start; }
-@media (min-width: 901px) {
-  #map { position: sticky; top: 78px; }
-}
 /* роза ветров — внутри карты (двигается вместе с ней), над плитками, но под кнопками и легендой */
-.explore-grid::before, .explore-grid::after { content: none; }
 #map::after { content: ""; position: absolute; left: 14px; bottom: 16px; width: 92px; height: 92px; z-index: 650;
   background: url("/static/compass.svg") center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(14, 34, 33, .25)); }
 #map::before { content: "С"; position: absolute; left: 14px; width: 92px; bottom: 108px; text-align: center; z-index: 651;
@@ -843,3 +832,17 @@ html[lang="en"] #map::before { content: "N"; }
   box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(217, 169, 74, .9); animation: placeDot 3.2s ease forwards; }
 @keyframes placePulse { 0% { transform: scale(.6); opacity: .95; } 100% { transform: scale(3.2); opacity: 0; } }
 @keyframes placeDot { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+/* подпись ряда вмещает и казахское «Маршруттар» */
+.row-lbl { width: 100px; letter-spacing: .08em; }
+.era, .routes { padding-left: 108px; }
+@media (max-width: 640px) { .era, .routes { padding-left: 0; } .row-lbl { width: 100%; } }
+
+/* ===== правки по чекапу ===== */
+/* клик по значку внутри кнопки — это клик по кнопке */
+.ico-wrap { pointer-events: none; }
+/* роза ветров — над плитками, но под метками памятников (у Leaflet метки — 600) */
+#map::after { z-index: 450; }
+#map::before { z-index: 451; }
+/* длинные названия в библиотеке переносятся, а не обрезаются */
+.lib-main a { overflow-wrap: anywhere; }
+.lb-err { display: block; width: 100%; color: var(--bad); margin-top: 4px; }

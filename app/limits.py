@@ -30,6 +30,9 @@ def allow(ip: str, now: float | None = None) -> str | None:
             _day.update(date=today, count=0)
         if DAILY_LIMIT and _day["count"] >= DAILY_LIMIT:
             return "daily"
+        if len(_recent) > 1000:  # редкая уборка старых посетителей
+            for k in [k for k, v in _recent.items() if not v or now - v[-1] > 60]:
+                del _recent[k]
         q = _recent[ip or "?"]
         while q and now - q[0] > 60:
             q.popleft()
