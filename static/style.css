@@ -854,3 +854,7 @@ html[lang="en"] #map::before { content: "N"; }
 .dv blockquote.mt { font-style: italic; }
 .relang { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -6px 0 14px; padding: 8px 14px; border: 1px dashed var(--gold); border-radius: 10px; background: var(--gold-bg); font-size: .9rem; color: var(--ink2); }
 .relang .btn { padding: 5px 14px; font-size: .85rem; }
+
+/* подвал всегда внизу окна: на коротких страницах («Ищу в источниках…») он не поднимается к середине */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
