@@ -283,7 +283,8 @@ class AskIn(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC / "index.html")
+    # no-cache: после обновления сайта браузер сразу берёт новую страницу (и новые ?v= у стилей и скриптов)
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/favicon.ico", include_in_schema=False)
