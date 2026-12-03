@@ -858,3 +858,14 @@ html[lang="en"] #map::before { content: "N"; }
 /* подвал всегда внизу окна: на коротких страницах («Ищу в источниках…») он не поднимается к середине */
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+
+/* спорные точки: версии листаются вбок, а не уходят вниз */
+.dz-scroll { position: relative; }
+.dz-scroll .dz-versions { display: flex; grid-template-columns: none; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; padding: 2px 0 8px; scroll-padding: 0; scrollbar-width: thin; }
+.dz-scroll .dv { flex: 0 0 calc((100% - 10px) / 2); scroll-snap-align: start; box-sizing: border-box; }
+@media (max-width: 640px) { .dz-scroll .dv { flex-basis: 86%; } }
+.dz-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(185, 134, 40, .55); background: var(--paper, #FFFBF1); color: var(--gold-text, #85600F); font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(14, 34, 33, .14); display: flex; align-items: center; justify-content: center; padding: 0 0 2px; }
+.dz-nav.prev { left: -12px; }
+.dz-nav.next { right: -12px; }
+.dz-nav:disabled { opacity: 0; pointer-events: none; }
+.dz-fit .dz-nav { display: none; }

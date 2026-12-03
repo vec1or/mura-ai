@@ -149,7 +149,7 @@
         <div class="dv-src"><span class="tag tlang">${esc(e.lang.toUpperCase())}</span> ${esc(e.title)} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("open_src"))}</a></div>` : ""}</div>`;
     }).join("");
     return `<details class="dispute k-${esc(d.kind)}"${open ? " open" : ""}><summary><span class="dz-tag">${esc(t(d.kind === "namesake" ? "dz_namesake" : "dz_date"))}</span> ${esc(d.title)}</summary>
-      <p class="dz-note">${esc(d.note)}</p><div class="dz-versions">${vs}</div>
+      <p class="dz-note">${esc(d.note)}</p><div class="dz-scroll"><button class="dz-nav prev" type="button" aria-label="‹" disabled>‹</button><div class="dz-versions">${vs}</div><button class="dz-nav next" type="button" aria-label="›">›</button></div>
       <button class="btn ghost dz-ask" data-q="${esc(d.title)}">💬 ${esc(t("dig_deeper"))}</button></details>`;
   }
   // «Показать оригинал / перевод» в спорных точках (и в ленте, и в ответе) — одним делегированным обработчиком
@@ -159,6 +159,25 @@
     const showOrig = or.classList.contains("hidden"); or.classList.toggle("hidden", !showOrig); tr.classList.toggle("hidden", showOrig);
     b.textContent = showOrig ? t("show_tr") : `${t("show_orig")} (${b.dataset.l})`;
   });
+  // версии спора листаются вбок стрелками (или свайпом), а не уходят вниз
+  const dzNavSync = (row) => {
+    const w = row.closest(".dz-scroll"); if (!w || !row.clientWidth) return; // ещё не показан — размеров нет
+    const max = row.scrollWidth - row.clientWidth;
+    w.classList.toggle("dz-fit", max <= 4);
+    $(".dz-nav.prev", w).disabled = row.scrollLeft <= 4;
+    $(".dz-nav.next", w).disabled = row.scrollLeft >= max - 4;
+  };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".dz-nav"); if (!b) return;
+    const row = $(".dz-versions", b.closest(".dz-scroll")), card = $(".dv", row);
+    const step = card ? card.getBoundingClientRect().width + 10 : row.clientWidth;
+    row.scrollBy({ left: b.classList.contains("prev") ? -step : step, behavior: "smooth" });
+  });
+  document.addEventListener("scroll", (ev) => { if (ev.target.classList && ev.target.classList.contains("dz-versions")) dzNavSync(ev.target); }, true);
+  // стрелки пересчитываются, когда блок раскрыли, показали или изменилась ширина окна
+  const dzRO = new ResizeObserver((es) => es.forEach((e) => dzNavSync(e.target)));
+  new MutationObserver(() => $$(".dz-versions:not([data-ro])").forEach((r) => { r.dataset.ro = "1"; dzRO.observe(r); }))
+    .observe(document.body, { childList: true, subtree: true });
   let dzShown = null;
   async function loadDisputes(next) {
     const box = $("#disputes"); if (!box) return;
